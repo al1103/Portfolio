@@ -51,22 +51,41 @@
             color: gray;
         }
         .section {
-            min-height: 100vh;
+
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             position: relative;
-            padding: 20px;
+            padding: 50px;
             transition: transform 0.3s ease;
         }
-        .text{
-            font-size: 10em;
+        .text {
+            font-size: 4em;
             text-align: center;
-            margin-bottom: 20px;
-            transition: transform 0.3s ease;
+            margin: 20px 60px;
+            transition: transform 0.3s ease, color 0.3s ease;
             z-index: 1;
             font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .text a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .text a:hover {
+            color: #00ffff;
+        }
+        .text .accent {
+            display: inline-block;
+            transform: translateY(5px);
+            transition: transform 0.3s ease;
+        }
+        .text:hover .accent {
+            transform: translateY(0);
         }
         .home h1 {
             font-size: 12em;
@@ -98,7 +117,7 @@
             color: #ff4500;
         }
         .description {
-            font-size: 0.9em;
+            font-size: 1em;
             line-height: 1.6;
             opacity: 0.7;
             max-width: 100%;
@@ -120,23 +139,17 @@
         }
         .background-text {
             position: fixed;
-            font-size: 15vw;
+            
+            font-size: 13em;
             font-weight: 900;
             color: rgba(255, 255, 255, 0.03);
             white-space: nowrap;
-            transform: rotate(325deg) translate(-40%, -30%);
+            
+            transform: rotate(325deg) translate(-30%, -160%);
             transform-origin: center;
             left: 50%;
+            top: 50%;
             z-index: 2;
-            width: 100vh;
-            max-width: 100vh;
-            min-width: 100vh;
-            height: 100vh;
-            min-height: 100vh;
-            max-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             transition: transform 0.3s ease;
         }
         .background-lines {
@@ -151,7 +164,7 @@
             pointer-events: none;
         }
         .line {
-            width: 1px;
+            width: 3px;
             height: 100%;
             background-color: rgba(0, 0, 0, 0.3);
             transition: transform 0.3s ease;
@@ -197,11 +210,6 @@
             gap: 20px;
             padding: 20px 0;
             width: 100%;
-        }
-        .skill {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
         }
         .skill-level {
             width: 80px;
@@ -269,13 +277,10 @@
             background-color: #1a1a1a;
             border-radius: 25%;
         }
-        .hover-effect {
-                transition: all 0.3s ease;
-            }
-            .hover-effect:hover .accent{
-                color: red;
-                text-decoration: auto;
-            }
+    
+        .job-title, .company, .date {
+            margin-bottom: 10px;
+        }
         @media (min-width: 768px) {
             header {
                 flex-direction: row;
@@ -299,7 +304,7 @@
                 text-align: center;
             }
             .about-logo {
-                font-size: 12em;
+                font-size: 10em;
                 margin-bottom: 0;
             }
             .description {
@@ -322,12 +327,12 @@
                 justify-content: center;
             }
             .skills-logo {
-                font-size: 12em;
+                font-size: 10em;
                 text-align: center;
                 margin-bottom: 20px;
             }
             .skills-container-wrapper {
-                width: 60%;
+                width: 40%;
             }
             .skills-container {
                 flex-wrap: nowrap;
@@ -347,7 +352,7 @@
             }
         }
   
-        .skills {
+        .skills ,.skills-container{
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
@@ -358,19 +363,26 @@
         .skill {
             background-color: #d4d4d4;
             padding: 10px 15px;
+            color: #1a1a1a;
             border-radius: 25px;
+            font-weight: 500;
             font-size: 0.9em;
         }
        
         @media (max-width: 767px) {
             .home h1 {
-                font-size: 3em;
+                font-size: 2.5em;
+            }
+            .skills{
+                display: flex;
+                flex-direction: column-reverse;
+                align-items: center;
             }
             .about-logo, .skills-logo {
-                font-size: 4em;
+                font-size: 3em;
             }
             .description {
-                font-size: 0.8em;
+                font-size: 0.9em;
             }
             .skills-container-wrapper {
                 width: 90%;
@@ -380,10 +392,10 @@
                 height: 60px;
             }
             .skill-icon {
-                font-size: 1.5em;
+                font-size: 1.2em;
             }
             .skill-name {
-                font-size: 0.7em;
+                font-size: 0.8em;
             }
             .nav {
                 flex-direction: row;
@@ -392,11 +404,35 @@
                 width: auto;
             }
             .nav a {
-                font-size: 0.7em;
+                font-size: 0.8em;
                 margin: 0 5px;
             }
+            .text {
+                font-size: 2em;
+            }
         }
-      
+        .footer {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+        }
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            white-space: nowrap;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: line-through;
+        }
+        .heart {
+            font-size: 14px;
+            font-weight: bold;
+            writing-mode: vertical-lr !important;
+            text-orientation: sideways;
+            color: red;
+        }
     </style>
 </head>
 <body>
@@ -425,60 +461,50 @@
         <section class="section about">
             <div class="about-logo">
                 Ab_<span class="accent-dot">.</span><br>
-                out<span class="period">.</span>
+                out<span class="period">:</span>
             </div>
             <div class="description">
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Adipisci, sed? In ipsum quibusdam perferendis debitis, repellat obcaecati adipisci laudantium beatae velit, veritatis porro quod laborum quam nulla voluptate? Amet officia atque eum, beatae aliquam porro quidem sapiente nulla ratione perspiciatis dolorem perferendis vel, autem consectetur? Qui id asperiores eligendi at nihil voluptatum iure est voluptate autem sequi? Alias aliquid vero ad molestias reiciendis quae tempore sunt animi praesentium, nam aliquam quidem vitae possimus facere nisi ex, cupiditate quam. Aut labore magni obcaecati et atque veniam adipisci, doloribus eaque itaque reiciendis! Ipsum error, consequuntur beatae unde hic quibusdam voluptatibus sint illum.
+                Hello! I'm Zilong, a passionate and motivated Flutter developer. I recently started my journey in mobile app development and have been focusing on building cross-platform applications using Flutter. I enjoy learning new technologies and solving problems through clean, efficient code. While I am at the beginning of my career, I have a strong foundation in Dart, UI design, and integrating APIs to create responsive and user-friendly apps. I'm always excited to take on new challenges and contribute to innovative projects!
             </div>
         </section>
         <section class="section skills">
-            <div class="skills-logo">
-                Ski_<span class="accent-dot">.</span><br>
-                lls<span class="period">.</span>
-            </div>
             <div class="skills-container-wrapper">
                 <div class="skills-container">
                     <div class="left-column">
                         <h2>What Skills I Have</h2>
-                        <div class="skills">
+                        <div class="skills-container">
                             <span class="skill">Dart</span>
                             <span class="skill">Flutter</span>
-                            <span class="skill">Xamarin</span>
-                            <span class="skill">Reactive Programming</span>
-                            <span class="skill">Jenkins</span>
+                            <span class="skill">Nodejs</span>
+                            <span class="skill">ReactJs</span>
                             <span class="skill">Photoshop</span>
-                            <span class="skill">JFrog Artifactory</span>
-                            <span class="skill">Code Magic</span>
+                            <span class="skill">C,C++</span>
                         </div>
                         <h2>Experience</h2>
                         <div class="experience">
                             <div class="job">
-                                <div class="job-title">Sr. Software Engineer</div>
-                                <div class="company">Embrace-it Pakistan</div>
-                                <div class="date">Apr 2018-Present</div>
-                            </div>
-                            <div class="job">
-                                <div class="job-title">Sr. Software Engineer</div>
-                                <div class="company">TEO International</div>
-                                <div class="date">Apr 2016-Apr 2018</div>
-                            </div>
-                            <div class="job">
-                                <div class="job-title">Software Engineer</div>
-                                <div class="company">Citrusbits</div>
-                                <div class="date">July 2014-March 2016</div>
+                                <div class="job-title">Mobile App Developer</div>
+                                <div class="company">HBLAB</div>
+                                <div class="date">May 2024-Present</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <div class="skills-logo">
+                Ski_<span class="accent-dot">.</span><br>
+                lls<span class="period">.</span>
+            </div>
         </section>
     </div>
     <div>
-        <section class="section text hover-effect" >
+        <section class="section text hover-effect">
+            <a href="mailto:phamtuan72az@gmail.com">
             I'm always interested about cool stuff. Are you
-            minding a project? <span class="accent" style="text-decoration: line-through;">
+            minding a project? <span class="accent hover-text">
                 Let's talk.
             </span> 
+            </a>
         </section>
     </div>
     <div class="background-shapes">
@@ -492,27 +518,37 @@
                 <div class="square"></div>
             </div>
         </div>
-        <div class="shape"><div class="circle">
-            <div class="square"></div>
-        </div></div>
-        <div class="shape"><div class="circle">
-            <div class="square"></div>
-        </div></div>
+        <div class="shape">
+            <div class="circle">
+                <div class="square"></div>
+            </div>
+        </div>
+        <div class="shape">
+            <div class="circle">
+                <div class="square"></div>
+            </div>
+        </div>
     </div>
     <nav class="nav">
-        <a href="#" class="accent">KITGIN</a>
-        <a href="#">GITHUB</a>
-        <a href="#">LINKEDIN</a>
-        <a href="#">TWITTER</a>
-        <a href="#">FACEBOOK</a>
+        <a href="https://github.com/al1103">GITHUB</a>
+        <a href="https://www.linkedin.com/in/hizilong/">LINKEDIN</a>
+        <a href="https://www.youtube.com/watch?v=xvFZjo5PgG0">TWITTER</a>
+        <a href="https://www.facebook.com/zilong1103/">FACEBOOK</a>
     </nav>
-    
+    <div class="footer">
+        <div class="vertical-text">
+            made with <span class="heart">❤️</span> <span class="color-gray">by Zilong</span>
+        </div>
+    </div>
+
     <script>
         let isDown = false;
         let startX, startY, scrollLeft, scrollTop;
         let lastX, lastY;
         let rafId = null;
-        const scrollMultiplier = 1.0; // Increase this value to make the scroll distance longer
+        let velocity = { x: 0, y: 0 };
+        const scrollMultiplier = 0.5; // Giảm tốc độ cuộn
+        const friction = 0.95;
 
         window.addEventListener('mousedown', (e) => {
             isDown = true;
@@ -521,26 +557,22 @@
             scrollLeft = window.scrollX;    
             scrollTop = window.scrollY;
             document.body.style.cursor = 'grabbing';
+            velocity = { x: 0, y: 0 };
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
         });
 
         window.addEventListener('mouseleave', () => {
             isDown = false;
             document.body.style.cursor = 'grab';
-            if (rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-            }
-            resetElements();
         });
 
         window.addEventListener('mouseup', () => {
             isDown = false;
             document.body.style.cursor = 'grab';
-            if (rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-            }
-            resetElements();
+            animateScroll();
         });
 
         window.addEventListener('mousemove', (e) => {
@@ -553,29 +585,45 @@
             lastX = e.pageX;
             lastY = e.pageY;
             
-            if (rafId) {
-                cancelAnimationFrame(rafId);
-            }
+            velocity.x = dx;
+            velocity.y = dy;
             
-            rafId = requestAnimationFrame(() => {
-                const newScrollY = window.scrollY - dy;
-                const maxScrollY = document.documentElement.scrollHeight - window.innerHeight;
-                
-                if (newScrollY <= 0) {
-                    // At the top, only allow scrolling down
-                    window.scrollBy(-dx, Math.max(0, -dy));
-                } else if (newScrollY >= maxScrollY) {
-                    // At the bottom, only allow scrolling up
-                    window.scrollBy(-dx, Math.min(0, -dy));
-                } else {
-                    // In between, allow scrolling in both directions
-                    window.scrollBy(-dx, -dy);
-                }
-
-                // Apply parallax effect
-                applyParallaxEffect(dx, dy);
-            });
+            requestAnimationFrame(() => scrollWithBoundaries(-dx, -dy));
         });
+
+        function scrollWithBoundaries(dx, dy) {
+            const newScrollY = window.scrollY + dy;
+            const maxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+            
+            if (newScrollY <= 0) {
+                window.scrollBy(dx, Math.max(0, dy));
+            } else if (newScrollY >= maxScrollY) {
+                window.scrollBy(dx, Math.min(0, dy));
+            } else {
+                window.scrollBy(dx, dy);
+            }
+
+            applyParallaxEffect(dx, dy);
+        }
+
+        function animateScroll() {
+            if (Math.abs(velocity.x) > 0.1 || Math.abs(velocity.y) > 0.1) {
+                requestAnimationFrame(() => {
+                    scrollWithBoundaries(-velocity.x, -velocity.y);
+                    velocity.x *= friction;
+                    velocity.y *= friction;
+                    animateScroll();
+                });
+            }
+        }
+
+        function applyParallaxEffect(dx, dy) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                const depth = 0.1 * (index + 1);
+                section.style.transform = `translate(${dx * depth}px, ${dy * depth}px)`;
+            });
+        }
 
     </script>
 </body>
