@@ -447,9 +447,172 @@
             text-orientation: sideways;
             color: red;
         }
-    </style>
+
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    background-color: rgba(0, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: float 15s infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    25% { transform: translateY(-30px) translateX(30px); }
+    50% { transform: translateY(-60px) translateX(-30px); }
+    75% { transform: translateY(-30px) translateX(60px); }
+}
+
+/* Thêm hiệu ứng hover cho các phần tử */
+.section, .skill, .nav a {
+    transition: all 0.3s ease;
+}
+
+.typing-effect {
+    overflow: hidden;
+    border-right: .15em solid #00ffff;
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: .15em;
+    animation: 
+        typing 3.5s steps(40, end),
+        blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #00ffff; }
+}
+
+/* Thêm hiệu ứng nhạc nhảy */
+.music-bars {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 50px;
+    margin-top: 20px;
+}
+
+.bar {
+    width: 10px;
+    background-color: #00ffff;
+    margin: 0 5px;
+    animation: music-dance 1.5s ease-in-out infinite;
+}
+
+.bar:nth-child(1) { animation-delay: 0s; }
+.bar:nth-child(2) { animation-delay: 0.2s; }
+.bar:nth-child(3) { animation-delay: 0.4s; }
+.bar:nth-child(4) { animation-delay: 0.6s; }
+.bar:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes music-dance {
+    0%, 100% { height: 10px; }
+    50% { height: 50px; }
+}
+
+/* Thêm hiệu ứng ngày giờ */
+.date-time {
+    font-size: 1.2em;
+    text-align: center;
+    margin-top: 20px;
+    color: #00ffff;
+}
+
+/* Thêm hiệu ứng neon */
+.neon-text {
+    text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff, 0 0 20px #00ffff;
+    animation: neon-glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neon-glow {
+    from {
+        text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff, 0 0 20px #00ffff;
+    }
+    to {
+        text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff, 0 0 40px #00ffff;
+    }
+}
+
+/* Thêm hiệu ứng parallax cho background */
+.parallax-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('path/to/your/background-image.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    transform: translateZ(-1px) scale(2);
+}
+
+/* Thêm hiệu ứng 3D cho các phần tử */
+.three-d-element {
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.three-d-element:hover {
+    transform: rotateY(10deg) rotateX(10deg);
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(31px, 9999px, 94px, 0);
+    }
+    20% {
+        clip: rect(62px, 9999px, 30px, 0);
+    }
+    40% {
+        clip: rect(35px, 9999px, 56px, 0);
+    }
+    60% {
+        clip: rect(92px, 9999px, 75px, 0);
+    }
+    80% {
+        clip: rect(82px, 9999px, 29px, 0);
+    }
+    100% {
+        clip: rect(5px, 9999px, 52px, 0);
+    }
+}
+
+/* Thêm style cho đồng hồ */
+.clock {
+    font-size: 2em;
+    text-align: center;
+    margin-top: 20px;
+    color: #00ffff;
+    font-family: 'Digital', sans-serif;
+    text-shadow: 0 0 10px #00ffff;
+}
+</style>
 </head>
 <body>
+<div class="parallax-bg"></div>
+<div class="particles">
+<div class="particle" style="left: 10%; top: 20%; width: 8px; height: 8px;"></div>
+<div class="particle" style="left: 25%; top: 60%; width: 12px; height: 12px;"></div>
+<div class="particle" style="left: 75%; top: 30%; width: 10px; height: 10px;"></div>
+<div class="particle" style="left: 90%; top: 80%; width: 6px; height: 6px;"></div>
+<div class="particle" style="left: 50%; top: 50%; width: 15px; height: 15px;"></div>
+</div>
     <div class="background-lines">
         <div class="line"></div>
         <div class="line"></div>
@@ -460,7 +623,7 @@
     <div class="background-text">DEVELOPER</div>
     <div class="container">
         <header>
-            <div class="logo">Portfolio</div>
+            <div class="logo neon-text">Portfolio</div>
             <div class="cookie-notice">
                 <img src="./assets/images/cookies.png" alt="cookies" width="20" height="20">
                 <span class="color-gray">Yes this website uses f***ing 
@@ -468,11 +631,20 @@
                 </span>
             </div>
         </header>
-        <section class="section home">
-            <h1>Hello<span class="accent">.</span><br>I am<br>Zilong<span class="period">.</span></h1>
-            <p class="description">Mobile App Developer </p>
+        <section class="section home three-d-element">
+            <h1 class="glitch">Hello<span class="accent">.</span><br>I am<br>Zilong<span class="period">.</span></h1>
+            <p class="description typing-effect">Mobile App Developer </p>
+            <div class="music-bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <div class="date-time neon-text" id="dateTime"></div>
+            <div class="clock neon-text" id="clock"></div>
         </section>
-        <section class="section about">
+        <section class="section about three-d-element">
             <div class="about-logo">
                 Ab_<span class="accent-dot">.</span><br>
                 out<span class="period">:</span>
@@ -481,39 +653,39 @@
                 Hello! I'm Zilong, a passionate and motivated Flutter developer. I recently started my journey in mobile app development and have been focusing on building cross-platform applications using Flutter. I enjoy learning new technologies and solving problems through clean, efficient code. While I am at the beginning of my career, I have a strong foundation in Dart, UI design, and integrating APIs to create responsive and user-friendly apps. I'm always excited to take on new challenges and contribute to innovative projects!
             </div>
         </section>
-        <section class="section skills">
+        <section class="section skills three-d-element">
             <div class="skills-container-wrapper">
                 <div class="skills-container">
                     <div class="left-column">
-                        <h2>What Skills I Have</h2>
+                        <h2 >What Skills I Have</h2>
                         <div class="skills-container">
-                            <span class="skill">Dart</span>
-                            <span class="skill">Flutter</span>
-                            <span class="skill">Nodejs</span>
-                            <span class="skill">ReactJs</span>
-                            <span class="skill">Photoshop</span>
-                            <span class="skill">C,C++</span>
+                            <span class="skill ">Dart</span>
+                            <span class="skill ">Flutter</span>
+                            <span class="skill ">Nodejs</span>
+                            <span class="skill ">ReactJs</span>
+                            <span class="skill ">Photoshop</span>
+                            <span class="skill ">C,C++</span>
                         </div>
-                        <h2>Experience</h2>
+                        <h2 >Experience</h2>
                         <div class="experience">
                             <div class="job">
                                 <div class="job-title">Mobile App Developer</div>
                                 <div class="company">HBLAB</div>
-                                <div class="date">May 2024-Present</div>
+                                <div class="date ">May 2024-Present</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="skills-logo">
+            <div class="skills-logo ">
                 Ski_<span class="accent-dot">.</span><br>
                 lls<span class="period">.</span>
             </div>
         </section>
     </div>
     <div>
-        <section class="section text hover-effect">
-            <a href="mailto:phamtuan72az@gmail.com">
+        <section class="section text hover-effect three-d-element">
+            <a href="mailto:phamtuan72az@gmail.com" class="neon-text">
             I'm always interested about cool stuff. Are you
             minding a project? <span class="accent hover-text">
                 Let's talk.
@@ -544,13 +716,13 @@
         </div>
     </div>
     <nav class="nav">
-        <a href="https://github.com/al1103">GITHUB</a>
-        <a href="https://www.linkedin.com/in/hizilong/">LINKEDIN</a>
-        <a href="https://www.youtube.com/watch?v=xvFZjo5PgG0">TWITTER</a>
-        <a href="https://www.facebook.com/zilong1103/">FACEBOOK</a>
+        <a href="https://github.com/al1103" class="neon-text">GITHUB</a>
+        <a href="https://www.linkedin.com/in/hizilong/" class="neon-text">LINKEDIN</a>
+        <a href="https://www.youtube.com/watch?v=xvFZjo5PgG0" class="neon-text">TWITTER</a>
+        <a href="https://www.facebook.com/zilong1103/" class="neon-text">FACEBOOK</a>
     </nav>
     <div class="footer">
-        <div class="vertical-text">
+        <div class="vertical-text neon-text">
             made with <span class="heart">❤️</span> <span class="color-gray">by Zilong</span>
         </div>
     </div>
@@ -639,6 +811,44 @@
             });
         }
 
+        // Thêm hàm cập nhật ngày giờ
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('dateTime').textContent = now.toLocaleDateString('vi-VN', options);
+        }
+
+        // Cập nhật ngày giờ mỗi giây
+        setInterval(updateDateTime, 1000);
+
+        // Gọi hàm lần đầu để hiển thị ngay lập tức
+        updateDateTime();
+
+        // Thêm hiệu ứng parallax cho background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxBg = document.querySelector('.parallax-bg');
+            parallaxBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Thêm hiệu ứng 3D cho các phần tử khi di chuột
+        const threeDElements = document.querySelectorAll('.three-d-element');
+        threeDElements.forEach(element => {
+            element.addEventListener('mousemove', (e) => {
+                const rect = element.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                element.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            element.addEventListener('mouseleave', () => {
+                element.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
     </script>
 </body>
 </html>     
