@@ -30,6 +30,7 @@
             overflow-x: hidden;
             user-select: none;
             cursor: grab;
+
         }
         .container {
             max-width: 100%;
@@ -68,6 +69,7 @@
             position: relative;
             padding: 50px;
             transition: transform 0.3s ease;
+            overflow-x: hidden;
         }
         .text {
             font-size: 4em;
@@ -657,7 +659,7 @@
     </div>
     <div>
         <section class="section text hover-effect three-d-element">
-            <a href="mailto:phamtuan72az@gmail.com" class="neon-text">
+            <a href="mailto:phamtuan72az@gmail.com" >
             I'm always interested about cool stuff. Are you
             minding a project? <span class="accent hover-text">
                 Let's talk.
@@ -688,10 +690,10 @@
         </div>
     </div>
     <nav class="nav">
-        <a href="https://github.com/al1103" class="neon-text">GITHUB</a>
-        <a href="https://www.linkedin.com/in/hizilong/" class="neon-text">LINKEDIN</a>
-        <a href="https://www.youtube.com/watch?v=xvFZjo5PgG0" class="neon-text">TWITTER</a>
-        <a href="https://www.facebook.com/zilong1103/" class="neon-text">FACEBOOK</a>
+        <a href="https://github.com/al1103" >GITHUB</a>
+        <a href="https://www.linkedin.com/in/hizilong/" >LINKEDIN</a>
+        <a href="https://www.youtube.com/watch?v=xvFZjo5PgG0" >TWITTER</a>
+        <a href="https://www.facebook.com/zilong1103/" >FACEBOOK</a>
     </nav>
     <div class="footer">
         <div class="vertical-text neon-text">
@@ -787,7 +789,7 @@
         function updateDateTime() {
             const now = new Date();
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-            document.getElementById('dateTime').textContent = now.toLocaleDateString('vi-VN', options);
+            document.getElementById('dateTime').textContent = now.toLocaleDateString('en-US', options);
         }
 
         // Cập nhật ngày giờ mỗi giây
