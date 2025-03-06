@@ -1,0 +1,277 @@
+/* Cinematic Screen Transitions */
+
+.cinematic-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+/* Transition 1: Horizontal Bars */
+.transition-bars .bar {
+  position: absolute;
+  width: 100%;
+  background: #000;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.transition-bars .bar:nth-child(1) {
+  height: 20%;
+  top: 0;
+}
+.transition-bars .bar:nth-child(2) {
+  height: 20%;
+  top: 20%;
+}
+.transition-bars .bar:nth-child(3) {
+  height: 20%;
+  top: 40%;
+}
+.transition-bars .bar:nth-child(4) {
+  height: 20%;
+  top: 60%;
+}
+.transition-bars .bar:nth-child(5) {
+  height: 20%;
+  top: 80%;
+}
+
+.transition-bars.active .bar:nth-child(1) {
+  animation: slideRightBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0s;
+}
+.transition-bars.active .bar:nth-child(2) {
+  animation: slideRightBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.1s;
+}
+.transition-bars.active .bar:nth-child(3) {
+  animation: slideRightBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.2s;
+}
+.transition-bars.active .bar:nth-child(4) {
+  animation: slideRightBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.3s;
+}
+.transition-bars.active .bar:nth-child(5) {
+  animation: slideRightBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.4s;
+}
+
+.transition-bars.reverse .bar:nth-child(1) {
+  animation: slideLeftBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.4s;
+}
+.transition-bars.reverse .bar:nth-child(2) {
+  animation: slideLeftBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.3s;
+}
+.transition-bars.reverse .bar:nth-child(3) {
+  animation: slideLeftBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.2s;
+}
+.transition-bars.reverse .bar:nth-child(4) {
+  animation: slideLeftBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0.1s;
+}
+.transition-bars.reverse .bar:nth-child(5) {
+  animation: slideLeftBars 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 0s;
+}
+
+/* For transition-bars */
+@keyframes slideRightBars {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  30% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  70% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+@keyframes slideLeftBars {
+  0% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+/* Transition 2: Radial Wipe */
+.transition-radial {
+  background: #000;
+  clip-path: circle(0% at center);
+}
+
+.transition-radial.active {
+  animation: radialWipeIn 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.transition-radial.reverse {
+  clip-path: circle(150% at center);
+  animation: radialWipeOut 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes radialWipeIn {
+  0% {
+    clip-path: circle(0% at center);
+  }
+  40% {
+    clip-path: circle(75% at center);
+  }
+  100% {
+    clip-path: circle(150% at center);
+  }
+}
+
+@keyframes radialWipeOut {
+  0% {
+    clip-path: circle(150% at center);
+  }
+  50% {
+    clip-path: circle(75% at center);
+  }
+  100% {
+    clip-path: circle(0% at center);
+  }
+}
+
+/* Transition 3: Matrix Rain */
+.transition-matrix {
+  background: rgba(0, 0, 0, 0.95); /* Darker background */
+  overflow: hidden;
+  opacity: 0;
+}
+
+.transition-matrix.active {
+  opacity: 1;
+  animation: fadeInOut 3s ease forwards;
+}
+
+.matrix-rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.matrix-column {
+  position: absolute;
+  top: -100px;
+  width: 20px;
+  color: #0f0; /* Brighter green */
+  font-family: monospace;
+  font-size: 24px; /* Larger font size */
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 0 8px #0f0; /* Add glow */
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Transition 4: Glitch Effect */
+.transition-glitch {
+  background: #000;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.transition-glitch.active {
+  animation: glitchFadeIn 2s ease forwards;
+}
+
+.transition-glitch.reverse {
+  opacity: 1;
+  animation: glitchFadeOut 2s ease forwards;
+}
+
+.glitch-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: monospace;
+  font-size: 6em; /* Larger text */
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff; /* Stronger glow */
+  letter-spacing: 8px; /* More spacing between letters */
+}
+
+@keyframes glitchFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes glitchFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.glitch-effect {
+  animation: glitch 1s linear infinite; /* Slower glitch animation */
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-5px, 5px);
+  }
+  40% {
+    transform: translate(-5px, -5px);
+  }
+  60% {
+    transform: translate(5px, 5px);
+  }
+  80% {
+    transform: translate(5px, -5px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
