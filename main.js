@@ -16,81 +16,81 @@
   }
 
   // Kiểm tra DevTools thường xuyên
-  setInterval(checkDevTools, 1000);
+  // setInterval(checkDevTools, 1000);
 
-  // Vô hiệu hóa phím tắt
-  window.addEventListener(
-    "keydown",
-    function (e) {
-      // Chặn tất cả các phím tắt sử dụng Ctrl
-      if (e.ctrlKey) {
-        e.preventDefault();
-        redirect();
-        return false;
-      }
+  // // Vô hiệu hóa phím tắt
+  // window.addEventListener(
+  //   "keydown",
+  //   function (e) {
+  //     // Chặn tất cả các phím tắt sử dụng Ctrl
+  //     if (e.ctrlKey) {
+  //       e.preventDefault();
+  //       redirect();
+  //       return false;
+  //     }
 
-      // Chặn các phím tắt cụ thể
-      if (e.keyCode == 123) {
-        // F12
-        redirect();
-        return false;
-      }
-      if (e.shiftKey && e.keyCode == "I".charCodeAt(0)) {
-        // Shift+I
-        redirect();
-        return false;
-      }
-      if (e.shiftKey && e.keyCode == "C".charCodeAt(0)) {
-        // Shift+C
-        redirect();
-        return false;
-      }
-      if (e.shiftKey && e.keyCode == "J".charCodeAt(0)) {
-        // Shift+J
-        redirect();
-        return false;
-      }
-    },
-    true
-  );
+  //     // Chặn các phím tắt cụ thể
+  //     if (e.keyCode == 123) {
+  //       // F12
+  //       redirect();
+  //       return false;
+  //     }
+  //     if (e.shiftKey && e.keyCode == "I".charCodeAt(0)) {
+  //       // Shift+I
+  //       redirect();
+  //       return false;
+  //     }
+  //     if (e.shiftKey && e.keyCode == "C".charCodeAt(0)) {
+  //       // Shift+C
+  //       redirect();
+  //       return false;
+  //     }
+  //     if (e.shiftKey && e.keyCode == "J".charCodeAt(0)) {
+  //       // Shift+J
+  //       redirect();
+  //       return false;
+  //     }
+  //   },
+  //   true
+  // );
 
-  // Vô hiệu hóa chuột phải
-  document.addEventListener("contextmenu", function (e) {
-    e.preventDefault();
-    redirect();
-  });
+  // // Vô hiệu hóa chuột phải
+  // document.addEventListener("contextmenu", function (e) {
+  //   e.preventDefault();
+  //   redirect();
+  // });
 
-  // Thêm sự kiện resize để kiểm tra khi cửa sổ thay đổi kích thước
-  window.addEventListener("resize", checkDevTools);
+  // // Thêm sự kiện resize để kiểm tra khi cửa sổ thay đổi kích thước
+  // window.addEventListener("resize", checkDevTools);
 
-  // Add these enhanced visual effects at the end of the self-executing function
-  window.addEventListener("load", () => {
-    // Create background particles
-    createParticles();
+  // // Add these enhanced visual effects at the end of the self-executing function
+  // window.addEventListener("load", () => {
+  //   // Create background particles
+  //   createParticles();
 
-    // Initialize smooth scroll effects
-    initializeSmoothScroll();
+  //   // Initialize smooth scroll effects
+  //   initializeSmoothScroll();
 
-    // Add 3D tilt effect to skill cards
-    addTiltEffectToElements(".skill");
+  //   // Add 3D tilt effect to skill cards
+  //   addTiltEffectToElements(".skill");
 
-    // Initialize typing animation
-    initializeTypingAnimation();
+  //   // Initialize typing animation
+  //   initializeTypingAnimation();
 
-    // Start the clock
-    startClock();
+  //   // Start the clock
+  //   startClock();
 
-    // Initialize skill progress animation
-    initializeSkillProgress();
+  //   // Initialize skill progress animation
+  //   initializeSkillProgress();
 
-    // Add scroll reveal animations
-    initScrollReveal();
+  //   // Add scroll reveal animations
+  //   initScrollReveal();
 
-    // Hide loading screen after everything is initialized
-    setTimeout(() => {
-      document.querySelector(".loading").classList.add("hidden");
-    }, 1500);
-  });
+  //   // Hide loading screen after everything is initialized
+  //   setTimeout(() => {
+  //     document.querySelector(".loading").classList.add("hidden");
+  //   }, 1500);
+  // });
 
   // Create animated background particles
   function createParticles() {
@@ -285,34 +285,55 @@
 })();
 
 // Add section transition navigation
-document.addEventListener("DOMContentLoaded", function () {
-  // Get all navigation links
-  const navLinks = document.querySelectorAll("nav a");
+// document.addEventListener("DOMContentLoaded", function () {
+//   // Get all navigation links
+//   const navLinks = document.querySelectorAll("nav a");
 
+//   navLinks.forEach((link) => {
+//     link.addEventListener("click", function (e) {
+//       e.preventDefault();
+
+//       // Get the target section from href (e.g., #projects)
+//       const targetSection = this.getAttribute("href").replace("#", "");
+
+//       // Use the cinematic transition
+//       if (window.cinematicTransitions) {
+//         window.cinematicTransitions.transitionToSection(targetSection);
+//       }
+//     });
+//   });
+
+//   // Optional: Add section IDs to your sections if they don't have them
+//   const sections = document.querySelectorAll(".section");
+//   sections.forEach((section, index) => {
+//     if (!section.id) {
+//       const className = section.classList[1];
+//       if (className) {
+//         section.id = className;
+//       } else {
+//         section.id = "section-" + index;
+//       }
+//     }
+//   });
+// });
+// Mobile menu toggle functionality
+const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
+const navMenu = document.querySelector(".nav-menu");
+
+if (mobileMenuToggle) {
+  mobileMenuToggle.addEventListener("click", () => {
+    mobileMenuToggle.classList.toggle("active");
+    navMenu.classList.toggle("active");
+    document.body.classList.toggle("menu-open");
+  });
+
+  // Close menu when clicking on a nav link
+  const navLinks = document.querySelectorAll(".nav-link");
   navLinks.forEach((link) => {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-
-      // Get the target section from href (e.g., #projects)
-      const targetSection = this.getAttribute("href").replace("#", "");
-
-      // Use the cinematic transition
-      if (window.cinematicTransitions) {
-        window.cinematicTransitions.transitionToSection(targetSection);
-      }
+    link.addEventListener("click", () => {
+      mobileMenuToggle.classList.remove("active");
+      navMenu.classList.remove("active");
+      document.body.classList.remove("menu-open");
     });
   });
-
-  // Optional: Add section IDs to your sections if they don't have them
-  const sections = document.querySelectorAll(".section");
-  sections.forEach((section, index) => {
-    if (!section.id) {
-      const className = section.classList[1];
-      if (className) {
-        section.id = className;
-      } else {
-        section.id = "section-" + index;
-      }
-    }
-  });
-});
+}

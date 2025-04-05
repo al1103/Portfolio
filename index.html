@@ -3,1877 +3,578 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="author" content="Zilong" />
-    <meta property="og:title" content="Zilong" />
+    <meta property="og:title" content="Zilong | Future Tech Developer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio of Zilong, a mobile app developer specializing in Flutter and Dart. Explore my skills, projects, and experience in mobile app development. Zilong Dev"
+      content="Portfolio of Zilong, next-gen mobile app developer specializing in Flutter and emerging technologies. Explore innovative solutions for tomorrow's challenges."
     />
     <meta
       name="keywords"
-      content="Zilong,Zilong Dev, Portfolio Zilong, Zilong developer,Zilong portfolio, Zilong App, Zilong mobile app, Zilong Flutter, Zilong Dart, Zilong UI design, Zilong API integration, Zilong cross-platform apps, Zilong pham tuan, Zilong mobile development, Flutter developer Zilong, Dart specialist Zilong"
+      content="Zilong, Future Tech, Metaverse Developer, Flutter Engineer, Zilong AI, Zilong portfolio, Next-gen apps, Web3 Flutter, Neural interfaces, Quantum-ready code, Zilong pham tuan, Augmented Reality, Flutter Metaverse developer"
     />
     <meta
       property="og:description"
-      content="Explore the portfolio of Zilong, a skilled mobile app developer specializing in Flutter and Dart. View projects, skills, and experience."
+      content="Explore the portfolio of Zilong, a developer building interfaces for the future. Specializing in Flutter and next-gen technologies."
     />
     <meta
       property="og:image"
-      content="https://zilongpro.me/assets/images/favicon.jpg"
+      content="https://zilongpro.me/assets/images/tech-preview.jpg"
     />
     <meta property="og:url" content="https://zilongpro.me" />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="cinematic-transitions.css" />
+    <link rel="stylesheet" href="neo-future.css" />
     <link rel="icon" href="https://zilongpro.me/assets/images/favicon.jpg" />
     <link rel="canonical" href="https://zilongpro.me" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css" />
     <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="https://zilongpro.me/assets/images/favicon.jpg"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
     />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="512x512"
-      href="https://zilongpro.me/assets/images/favicon.jpg"
-    />
-    <title>Zilong Dev</title>
-    <style>
-      @font-face {
-        font-family: "AquateScript";
-        src: url(./assets/fonts/AquateScript.ttf) format("truetype");
-      }
-
-      body {
-        font-family: Arial, sans-serif;
-        background-color: #1a1a1a;
-        color: white;
-        margin: 0;
-        padding: 20px;
-        overflow-x: hidden;
-        user-select: none;
-        cursor: grab;
-      }
-      .container {
-        max-width: 100%;
-        margin: 0 auto;
-        position: relative;
-        overflow-x: hidden;
-      }
-      header {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-bottom: 30px;
-        position: relative;
-        z-index: 4;
-      }
-      .logo {
-        font-weight: bold;
-        font-size: 1.5em;
-        font-family: "AquateScript";
-        margin-bottom: 10px;
-      }
-      .cookie-notice {
-        font-size: 0.7em;
-        opacity: 0.7;
-        text-align: center;
-      }
-      .color-gray {
-        color: gray;
-      }
-      .section {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-        padding: 50px;
-        transition: transform 0.3s ease;
-        overflow-x: hidden;
-      }
-      .text {
-        font-size: 4em;
-        text-align: center;
-        margin: 20px 60px;
-        transition: transform 0.3s ease, color 0.3s ease;
-        z-index: 1;
-        font-weight: 900;
-        line-height: 1.2;
-        letter-spacing: 2px;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-      }
-      .text a {
-        color: white;
-        text-decoration: none;
-        transition: color 0.3s ease;
-      }
-      .text a:hover {
-        color: #00ffff;
-      }
-      .text .accent {
-        display: inline-block;
-        transform: translateY(5px);
-        transition: transform 0.3s ease;
-      }
-      .text:hover .accent {
-        transform: translateY(0);
-      }
-      .home h1 {
-        font-size: 12em;
-        text-align: center;
-        margin-bottom: 20px;
-      }
-      .about {
-        text-align: center;
-      }
-      .about-logo {
-        font-size: 3em;
-        font-weight: bold;
-        line-height: 1.2;
-        text-align: center;
-      }
-      .accent {
-        color: #00ffff;
-      }
-      .color-white {
-        color: white;
-        text-decoration: line-through;
-      }
-      .accent-dot {
-        color: #00ffff;
-        font-size: 0.5em;
-        vertical-align: super;
-      }
-      .period {
-        color: #ff4500;
-      }
-      .description {
-        font-size: 1em;
-        line-height: 1.6;
-        opacity: 0.7;
-        max-width: 100%;
-      }
-      .nav {
-        display: flex;
-        justify-content: center;
-        position: fixed;
-        bottom: 20px;
-        right: 0;
-        z-index: 4;
-        width: 20px;
-      }
-      .nav a {
-        color: white;
-        text-decoration: none;
-        margin: 0 10px;
-        font-size: 0.8em;
-      }
-      .background-text {
-        position: fixed;
-
-        font-size: 13em;
-        font-weight: 900;
-        color: rgba(255, 255, 255, 0.03);
-        white-space: nowrap;
-
-        transform: rotate(325deg) translate(-30%, -160%);
-        transform-origin: center;
-        left: 50%;
-        top: 50%;
-        z-index: 2;
-        transition: transform 0.3s ease;
-      }
-      .background-lines {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        display: flex;
-        justify-content: space-around;
-        z-index: -1;
-        pointer-events: none;
-      }
-      .line {
-        width: 3px;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.3);
-        transition: transform 0.3s ease;
-      }
-      .background-shapes {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 3;
-        pointer-events: none;
-      }
-      .shape {
-        position: absolute;
-        transition: transform 0.3s ease;
-      }
-      .shape:nth-child(1) {
-        top: 10%;
-        left: 5%;
-      }
-      .shape:nth-child(2) {
-        top: 30%;
-        right: 10%;
-      }
-      .shape:nth-child(3) {
-        bottom: 20%;
-        left: 15%;
-      }
-      .shape:nth-child(4) {
-        top: 50%;
-        right: 5%;
-      }
-      .skills {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        overflow: hidden;
-      }
-      .skills-logo {
-        font-size: 3em;
-        font-weight: bold;
-        line-height: 1.2;
-        text-align: center;
-        margin-bottom: 20px;
-      }
-      .skills-container-wrapper {
-        width: 100%;
-        overflow: hidden;
-      }
-      .skills-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 20px;
-        padding: 20px 0;
-        width: 100%;
-      }
-      .skill-level {
-        width: 80px;
-        height: 80px;
-        background-color: rgba(0, 255, 255, 0.1);
-        border-radius: 50%;
-        position: relative;
-        overflow: hidden;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .skill-level::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: rgba(0, 255, 255, 0.3);
-        clip-path: polygon(
-          0 100%,
-          100% 100%,
-          100% calc(100% - var(--level)),
-          0 calc(100% - var(--level))
-        );
-        transition: clip-path 0.5s ease;
-      }
-      .skill-icon {
-        font-size: 2em;
-        z-index: 2;
-        transition: transform 0.3s ease;
-      }
-      .skill-name {
-        font-size: 0.8em;
-        margin-top: 10px;
-        color: #ffffff;
-        text-align: center;
-        font-weight: bold;
-        opacity: 0.8;
-        transition: opacity 0.3s ease;
-      }
-      .skill:hover .skill-level {
-        transform: scale(1.1);
-        box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
-      }
-      .skill:hover .skill-level::before {
-        clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 0);
-      }
-      .skill:hover .skill-icon {
-        transform: scale(1.2);
-      }
-      .skill:hover .skill-name {
-        opacity: 1;
-      }
-      .circle {
-        width: 50px;
-        height: 50px;
-        background-color: #008183;
-        border-radius: 30%;
-        position: relative;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .square {
-        width: 25px;
-        height: 25px;
-        background-color: #1a1a1a;
-        border-radius: 25%;
-      }
-
-      .job-title,
-      .company,
-      .date {
-        margin-bottom: 10px;
-      }
-      @media (min-width: 768px) {
-        header {
-          flex-direction: row;
-          justify-content: space-between;
-          align-items: center;
-        }
-        .logo {
-          font-size: 2em;
-          margin-bottom: 0;
-        }
-        .cookie-notice {
-          font-size: 0.8em;
-        }
-        .home h1 {
-          font-size: 10em;
-          text-align: center;
-        }
-        .about {
-          flex-direction: row;
-          justify-content: space-around;
-          text-align: center;
-        }
-        .about-logo {
-          font-size: 10em;
-          margin-bottom: 0;
-        }
-        .description {
-          max-width: 40%;
-          text-align: justify;
-        }
-        .nav {
-          writing-mode: vertical-rl;
-          text-orientation: mixed;
-          right: 20px;
-          top: 50%;
-          bottom: auto;
-          transform: translateY(-50%);
-        }
-        .nav a {
-          margin: 10px 0;
-          font-size: 1em;
-        }
-        .skills {
-          flex-direction: column;
-          justify-content: center;
-        }
-        .skills-logo {
-          font-size: 10em;
-          text-align: center;
-          margin-bottom: 20px;
-        }
-        .skills-container-wrapper {
-          width: 40%;
-        }
-        .skills-container {
-          flex-wrap: nowrap;
-          justify-content: center;
-          overflow-x: auto;
-        }
-        .skill-level {
-          width: 100px;
-          height: 100px;
-        }
-        .skill-icon {
-          font-size: 2.5em;
-        }
-        .skill-name {
-          font-size: 1em;
-          margin-top: 15px;
-        }
-      }
-
-      .skills,
-      .skills-container {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-evenly;
-        gap: 10px;
-        margin-bottom: 20px;
-      }
-      .skills-container {
-        justify-content: flex-start;
-      }
-      .skill {
-        background-color: #d4d4d4;
-        padding: 10px 15px;
-        color: #1a1a1a;
-        border-radius: 25px;
-        font-weight: 500;
-        font-size: 0.9em;
-      }
-
-      @media (max-width: 767px) {
-        .home h1 {
-          font-size: 2.5em;
-        }
-        .skills {
-          display: flex;
-          flex-direction: column-reverse;
-          align-items: center;
-        }
-        .about-logo,
-        .skills-logo {
-          font-size: 3em;
-        }
-        .description {
-          font-size: 0.9em;
-        }
-        .skills-container-wrapper {
-          width: 90%;
-        }
-        .skill-level {
-          width: 60px;
-          height: 60px;
-        }
-        .skill-icon {
-          font-size: 1.2em;
-        }
-        .skill-name {
-          font-size: 0.8em;
-        }
-        .nav {
-          flex-direction: row;
-          bottom: 10px;
-          right: 10px;
-          width: auto;
-        }
-        .nav a {
-          font-size: 0.8em;
-          margin: 0 5px;
-        }
-        .text {
-          font-size: 2em;
-        }
-      }
-      .footer {
-        position: fixed;
-        left: 20px;
-        bottom: 20px;
-      }
-      .vertical-text {
-        writing-mode: vertical-rl;
-        text-orientation: mixed;
-        transform: rotate(180deg);
-        white-space: nowrap;
-        font-size: 14px;
-        letter-spacing: 2px;
-        color: rgba(255, 255, 255, 0.7);
-        text-decoration: line-through;
-      }
-      .heart {
-        font-size: 14px;
-        font-weight: bold;
-        writing-mode: vertical-lr !important;
-        text-orientation: sideways;
-        color: red;
-      }
-
-      .particles {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 0;
-      }
-
-      .particle {
-        position: absolute;
-        background-color: rgba(0, 255, 255, 0.5);
-        border-radius: 50%;
-        animation: float 15s infinite;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0) translateX(0) rotate(0deg);
-          opacity: 0.3;
-        }
-        25% {
-          transform: translateY(-30px) translateX(20px) rotate(90deg);
-          opacity: 0.8;
-        }
-        50% {
-          transform: translateY(-10px) translateX(-20px) rotate(180deg);
-          opacity: 0.5;
-        }
-        75% {
-          transform: translateY(-25px) translateX(10px) rotate(270deg);
-          opacity: 0.7;
-        }
-      }
-
-      /* Add loading animation */
-      .loading {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: #1a1a1a;
-        z-index: 9999;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        transition: opacity 0.5s ease, visibility 0.5s ease;
-      }
-
-      .loading.hidden {
-        opacity: 0;
-        visibility: hidden;
-      }
-
-      .loading-logo {
-        font-family: "AquateScript";
-        font-size: 4em;
-        color: #00ffff;
-        letter-spacing: 5px;
-        position: relative;
-        animation: pulse 1.5s infinite;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          transform: scale(1);
-          text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
-        }
-        50% {
-          transform: scale(1.1);
-          text-shadow: 0 0 15px #00ffff, 0 0 20px #00ffff;
-        }
-      }
-
-      .section,
-      .skill,
-      .nav a {
-        transition: all 0.3s ease;
-      }
-
-      .typing-effect {
-        overflow: hidden;
-        border-right: 0.15em solid #00ffff;
-        white-space: nowrap;
-        margin: 0 auto;
-        letter-spacing: 0.15em;
-        animation: typing 3.5s steps(40, end),
-          blink-caret 0.75s step-end infinite;
-      }
-
-      @keyframes typing {
-        from {
-          width: 0;
-        }
-        to {
-          width: 100%;
-        }
-      }
-
-      @keyframes blink-caret {
-        from,
-        to {
-          border-color: transparent;
-        }
-        50% {
-          border-color: #00ffff;
-        }
-      }
-
-      .date-time {
-        font-size: 1.2em;
-        text-align: center;
-        margin-top: 20px;
-        color: #00ffff;
-      }
-
-      /* Thêm hiệu ứng neon */
-      .neon-text {
-        text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff,
-          0 0 20px #00ffff;
-        animation: neon-glow 1.5s ease-in-out infinite alternate;
-      }
-
-      @keyframes neon-glow {
-        from {
-          text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff,
-            0 0 20px #00ffff;
-        }
-        to {
-          text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff,
-            0 0 40px #00ffff;
-        }
-      }
-
-      /* Thêm hiệu ứng parallax cho background */
-      .parallax-bg {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-image: url("path/to/your/background-image.jpg");
-        background-size: cover;
-        background-position: center;
-        z-index: -1;
-        transform: translateZ(-1px) scale(2);
-      }
-
-      .clock {
-        font-size: 2em;
-        text-align: center;
-        margin-top: 20px;
-        color: #00ffff;
-        font-family: "Digital", sans-serif;
-        text-shadow: 0 0 10px #00ffff;
-      }
-
-      /* Add to your existing CSS */
-      .three-js-background {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -2;
-        pointer-events: none;
-      }
-
-      /* Add to your existing CSS */
-      .projects {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-      }
-
-      .projects-logo {
-        font-size: 3em;
-        font-weight: bold;
-        line-height: 1.2;
-        text-align: center;
-      }
-
-      .projects-container {
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-        width: 100%;
-        max-width: 800px;
-      }
-
-      .project-card {
-        display: flex;
-        flex-direction: column;
-        border-radius: 15px;
-        overflow: hidden;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .project-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
-      }
-
-      .project-image {
-        height: 200px;
-        overflow: hidden;
-        position: relative;
-      }
-
-      .project-thumbnail {
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 100, 100, 0.2);
-        position: relative;
-        transition: transform 0.5s ease;
-      }
-
-      .project-card:hover .project-thumbnail {
-        transform: scale(1.05);
-      }
-
-      .project-info {
-        padding: 20px;
-      }
-
-      .project-info h3 {
-        font-size: 1.5em;
-        margin-bottom: 10px;
-        color: #00ffff;
-      }
-
-      .project-info p {
-        margin-bottom: 15px;
-        opacity: 0.8;
-      }
-
-      .project-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 15px;
-      }
-
-      .tag {
-        background-color: rgba(0, 255, 255, 0.15);
-        color: #00ffff;
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 0.8em;
-      }
-
-      .project-links {
-        display: flex;
-        gap: 10px;
-      }
-
-      .btn {
-        background-color: transparent;
-        border: 1px solid #00ffff;
-        color: #00ffff;
-        padding: 8px 15px;
-        border-radius: 5px;
-        text-decoration: none;
-        transition: all 0.3s ease;
-      }
-
-      .btn:hover {
-        background-color: #00ffff;
-        color: #1a1a1a;
-      }
-
-      /* Navigation dots for section transitions */
-      .nav-dots {
-        position: fixed;
-        right: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        z-index: 1000;
-      }
-
-      .nav-dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background-color: rgba(255, 255, 255, 0.3);
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .nav-dot.active {
-        background-color: #00ffff;
-        box-shadow: 0 0 10px #00ffff;
-      }
-
-      /* Section transition animations */
-      .section {
-        transition: transform 0.8s ease, opacity 0.8s ease;
-      }
-
-      .slide-out-up {
-        animation: slideOutUp 0.8s forwards;
-      }
-
-      .slide-out-down {
-        animation: slideOutDown 0.8s forwards;
-      }
-
-      .slide-in-up {
-        animation: slideInUp 0.8s forwards;
-      }
-
-      .slide-in-down {
-        animation: slideInDown 0.8s forwards;
-      }
-
-      /* @keyframes slideOutUp {
-        from {
-          transform: translateY(0);
-          opacity: 1;
-        }
-        to {
-          transform: translateY(-100%);
-          opacity: 0;
-        }
-      }
-
-      @keyframes slideOutDown {
-        from {
-          transform: translateY(0);
-          opacity: 1;
-        }
-        to {
-          transform: translateY(100%);
-          opacity: 0;
-        }
-      }
-
-      @keyframes slideInUp {
-        from {
-          transform: translateY(100%);
-          opacity: 0;
-        }
-        to {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
-
-      @keyframes slideInDown {
-        from {
-          transform: translateY(-100%);
-          opacity: 0;
-        }
-        to {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
-
-      @media (min-width: 768px) {
-        .project-card {
-          flex-direction: row;
-        }
-
-        .project-image {
-          width: 40%;
-          height: auto;
-        }
-
-        .project-info {
-          width: 60%;
-        }
-
-        .projects-logo {
-          font-size: 10em;
-        }
-      }
-
-      /* Add to your existing CSS */
-      .education {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-      }
-
-      .education-logo {
-        font-size: 3em;
-        font-weight: bold;
-        line-height: 1.2;
-        text-align: center;
-      }
-
-      .education-container {
-        display: flex;
-        flex-direction: column;
-        gap: 50px;
-        width: 100%;
-        max-width: 800px;
-      }
-
-      /* Timeline styles */
-      .timeline {
-        position: relative;
-      }
-
-      .timeline::before {
-        content: "";
-        position: absolute;
-        width: 2px;
-        background-color: rgba(0, 255, 255, 0.3);
-        top: 0;
-        bottom: 0;
-        left: 20px;
-      }
-
-      .timeline-item {
-        position: relative;
-        margin-bottom: 30px;
-        padding-left: 45px;
-      }
-
-      .timeline-dot {
-        position: absolute;
-        width: 16px;
-        height: 16px;
-        background-color: #00ffff;
-        border-radius: 50%;
-        left: 13px;
-        top: 15px;
-        z-index: 1;
-        box-shadow: 0 0 10px #00ffff;
-      }
-
-      .timeline-content {
-        padding: 20px;
-        border-radius: 15px;
-      }
-
-      .timeline-content h3 {
-        color: #00ffff;
-        margin-bottom: 5px;
-      }
-
-      .timeline-date {
-        font-size: 0.9em;
-        color: #00ffff;
-        opacity: 0.7;
-        margin-bottom: 10px;
-      }
-
-      /* Certificates styles */
-      .certificates h2 {
-        color: #00ffff;
-        margin-bottom: 20px;
-        text-align: center;
-      }
-
-      .certificates-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .certificate-card {
-        display: flex;
-        padding: 15px;
-        border-radius: 15px;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .certificate-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
-      }
-
-      .certificate-logo {
-        width: 60px;
-        height: 60px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-right: 15px;
-      }
-
-      .certificate-logo img {
-        max-width: 100%;
-        max-height: 100%;
-      }
-
-      .certificate-info h3 {
-        font-size: 1.1em;
-        color: #00ffff;
-        margin-bottom: 5px;
-      }
-
-      .certificate-date {
-        font-size: 0.8em;
-        color: rgba(255, 255, 255, 0.6);
-      }
-
-      @media (min-width: 768px) {
-        .education-logo {
-          font-size: 10em;
-        }
-
-        .timeline::before {
-          left: 50%;
-        }
-
-        .timeline-item {
-          padding-left: 0;
-          width: 100%;
-        }
-
-        .timeline-item:nth-child(odd) {
-          padding-right: 50%;
-          text-align: right;
-        }
-
-        .timeline-item:nth-child(even) {
-          padding-left: 50%;
-          text-align: left;
-        }
-
-        .timeline-dot {
-          left: 50%;
-          margin-left: -8px;
-        }
-
-        .timeline-content {
-          width: 90%;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-          margin-right: 20px;
-        }
-
-        .timeline-item:nth-child(even) .timeline-content {
-          margin-left: 20px;
-        }
-
-        .certificates-grid {
-          grid-template-columns: repeat(3, 1fr);
-        }
-      }
-
-      /* Starfield Background styles */
-      .starfield-background {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -3;
-        pointer-events: none;
-      }
-      .wave-background {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -1;
-        pointer-events: none;
-      }
-
-      /* Add this to your existing style section */
-      .animated-logo-container {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        z-index: 5000;
-        pointer-events: none;
-        opacity: 0;
-        animation: fadeInLogoContainer 1s ease forwards;
-        animation-delay: 5s; /* Show after all transitions */
-      }
-
-      @keyframes fadeInLogoContainer {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-
-      /* Add these custom animations for the 3D text */
-      @keyframes floatAnimation {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-20px);
-        }
-      }
-
-      @keyframes glowAnimation {
-        0%,
-        100% {
-          opacity: 0.8;
-          filter: drop-shadow(0 0 5px #00ffff);
-        }
-        50% {
-          opacity: 1;
-          filter: drop-shadow(0 0 20px #00ffff);
-        }
-      }
-
-      /* Skills showcase modal */
-      .skills-showcase-modal {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.95);
-        z-index: 10000;
-        display: none;
-        justify-content: center;
-        align-items: center;
-        opacity: 0;
-        transition: opacity 0.5s ease;
-      }
-
-      .skills-showcase-modal.active {
-        opacity: 1;
-        display: flex;
-      }
-
-      .skills-modal-content {
-        width: 80%;
-        max-width: 800px;
-        background: rgba(0, 20, 20, 0.8);
-        border: 1px solid #00ffff;
-        border-radius: 10px;
-        padding: 30px;
-        box-shadow: 0 0 30px #00ffff;
-        animation: modalPulse 2s infinite alternate;
-      }
-
-      @keyframes modalPulse {
-        from {
-          box-shadow: 0 0 30px #00ffff;
-        }
-        to {
-          box-shadow: 0 0 50px #00ffff, 0 0 80px rgba(0, 255, 255, 0.5);
-        }
-      }
-
-      .skills-modal-header {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 20px;
-      }
-
-      .close-modal {
-        font-size: 2em;
-        color: #00ffff;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .close-modal:hover {
-        color: #ff4500;
-        transform: rotate(90deg);
-      }
-
-      .skills-visualization {
-        height: 400px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-      }
-
-      .skill-node {
-        padding: 15px 25px;
-        background: rgba(0, 255, 255, 0.2);
-        border: 2px solid #00ffff;
-        border-radius: 50px;
-        font-weight: bold;
-        box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-        transition: all 0.3s ease;
-        position: relative;
-        z-index: 2;
-      }
-
-      .skill-node.main-node {
-        font-size: 2em;
-        background: rgba(0, 255, 255, 0.3);
-        margin-bottom: 80px;
-        animation: mainNodePulse 2s infinite alternate;
-      }
-
-      @keyframes mainNodePulse {
-        from {
-          transform: scale(1);
-          box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-        }
-        to {
-          transform: scale(1.1);
-          box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
-        }
-      }
-
-      .skill-nodes {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 20px;
-        width: 100%;
-      }
-
-      .skill-connection {
-        position: absolute;
-        top: 50%;
-        width: 80%;
-        height: 150px;
-        background: radial-gradient(
-          ellipse at center,
-          rgba(0, 255, 255, 0.3) 0%,
-          rgba(0, 0, 0, 0) 70%
-        );
-        z-index: 1;
-      }
-
-      .showcase-trigger {
-        position: fixed;
-        bottom: 30px;
-        left: 30px;
-        z-index: 1000;
-      }
-
-      .showcase-button {
-        background: rgba(0, 255, 255, 0.2);
-        color: #00ffff;
-        border: 2px solid #00ffff;
-        padding: 10px 20px;
-        border-radius: 30px;
-        font-size: 0.9em;
-        font-weight: bold;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-      }
-
-      .showcase-button:hover {
-        background: rgba(0, 255, 255, 0.4);
-        box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
-        transform: translateY(-5px);
-      }
-
-      /* Skill node animations for dramatic reveal */
-      .skill-node {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-
-      .skills-showcase-modal.active .main-node {
-        animation: fadeInUp 0.5s forwards;
-      }
-
-      .skills-showcase-modal.active .skill-nodes .skill-node:nth-child(1) {
-        animation: fadeInUp 0.5s forwards 0.3s;
-      }
-
-      .skills-showcase-modal.active .skill-nodes .skill-node:nth-child(2) {
-        animation: fadeInUp 0.5s forwards 0.4s;
-      }
-
-      .skills-showcase-modal.active .skill-nodes .skill-node:nth-child(3) {
-        animation: fadeInUp 0.5s forwards 0.5s;
-      }
-
-      .skills-showcase-modal.active .skill-nodes .skill-node:nth-child(4) {
-        animation: fadeInUp 0.5s forwards 0.6s;
-      }
-
-      .skills-showcase-modal.active .skill-nodes .skill-node:nth-child(5) {
-        animation: fadeInUp 0.5s forwards 0.7s;
-      }
-
-      .skills-showcase-modal.active .skill-nodes .skill-node:nth-child(6) {
-        animation: fadeInUp 0.5s forwards 0.8s;
-      }
-
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-    </style>
+    <title>ZILONG // FUTURE TECH DEVELOPER</title>
   </head>
-  <body>
-    <div id="animated-logo-container" class="animated-logo-container"></div>
-    <canvas id="background-canvas" class="three-js-background"></canvas>
-    <div class="loading">
-      <div class="loading-logo">Zilong</div>
+
+  <body class="neo-future-theme">
+    <!-- Neural interface visualization -->
+    <div class="neural-interface">
+      <canvas id="neural-network"></canvas>
     </div>
-    <div class="parallax-bg"></div>
-    <div class="particles">
-      <div
-        class="particle"
-        style="left: 10%; top: 20%; width: 8px; height: 8px"
-      ></div>
-      <div
-        class="particle"
-        style="left: 25%; top: 60%; width: 12px; height: 12px"
-      ></div>
-      <div
-        class="particle"
-        style="left: 75%; top: 30%; width: 10px; height: 10px"
-      ></div>
-      <div
-        class="particle"
-        style="left: 90%; top: 80%; width: 6px; height: 6px"
-      ></div>
-      <div
-        class="particle"
-        style="left: 50%; top: 50%; width: 15px; height: 15px"
-      ></div>
-    </div>
-    <div class="background-lines">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-    </div>
-    <div class="background-text">DEVELOPER</div>
-    <div class="container">
-      <header>
-        <div class="logo neon-text">Portfolio</div>
-        <div class="cookie-notice">
-          <img
-            src="./assets/images/cookies.png"
-            alt="cookies"
-            width="20"
-            height="20"
-          />
-          <span class="color-gray"
-            >Yes this website uses f***ing
-            <span class="color-white">cookies</span>
-          </span>
-        </div>
-      </header>
-      <section class="section home three-d-element">
-        <h1 class="glitch">
-          Hello<span class="accent">.</span><br />I am<br />Zilong<span
-            class="period"
-            >.</span
-          >
-        </h1>
-        <p class="description typing-effect">Mobile App Developer</p>
-        <div class="music-bars">
-          <div class="bar"></div>
-          <div class="bar"></div>
-          <div class="bar"></div>
-          <div class="bar"></div>
-          <div class="bar"></div>
-        </div>
-        <div class="date-time neon-text" id="dateTime"></div>
-        <div class="clock neon-text" id="clock"></div>
-      </section>
-      <section class="section about three-d-element">
-        <div class="about-logo">
-          Ab_<span class="accent-dot">.</span><br />
-          out<span class="period">:</span>
-        </div>
-        <div class="description">
-          Hello! I'm Zilong, a passionate and motivated Flutter developer. I
-          recently started my journey in mobile app development and have been
-          focusing on building cross-platform applications using Flutter. I
-          enjoy learning new technologies and solving problems through clean,
-          efficient code. While I am at the beginning of my career, I have a
-          strong foundation in Dart, UI design, and integrating APIs to create
-          responsive and user-friendly apps. I'm always excited to take on new
-          challenges and contribute to innovative projects!
-        </div>
-      </section>
-      <section class="section education three-d-element">
-        <div class="education-logo">
-          Edu_<span class="accent-dot">.</span><br />
-          cation<span class="period">:</span>
-        </div>
-        <div class="education-container">
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content glassmorphism">
-                <h3>University of Computer Science</h3>
-                <p class="timeline-date">2020 - 2024</p>
-                <p>Bachelor's Degree in Computer Science</p>
-                <p>Specialized in Mobile Application Development</p>
-              </div>
-            </div>
 
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content glassmorphism">
-                <h3>Flutter Development Bootcamp</h3>
-                <p class="timeline-date">2023</p>
-                <p>Intensive 12-week program focused on Flutter framework</p>
-              </div>
-            </div>
+    <!-- Holographic overlay -->
+    <div class="holographic-overlay"></div>
 
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content glassmorphism">
-                <h3>Web Development Course</h3>
-                <p class="timeline-date">2022</p>
-                <p>Full-stack web development with React and Node.js</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="certificates">
-            <h2>Certificates</h2>
-            <div class="certificates-grid">
-              <div class="certificate-card glassmorphism">
-                <div class="certificate-logo">
-                  <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png"
-                    alt="Flutter Certificate"
-                  />
-                </div>
-                <div class="certificate-info">
-                  <h3>Flutter Development</h3>
-                  <p>Google Developers</p>
-                  <p class="certificate-date">2023</p>
-                </div>
-              </div>
-
-              <div class="certificate-card glassmorphism">
-                <div class="certificate-logo">
-                  <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg"
-                    alt="Node.js Certificate"
-                  />
-                </div>
-                <div class="certificate-info">
-                  <h3>Node.js Development</h3>
-                  <p>Udemy</p>
-                  <p class="certificate-date">2022</p>
-                </div>
-              </div>
-
-              <div class="certificate-card glassmorphism">
-                <div class="certificate-logo">
-                  <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
-                    alt="React Certificate"
-                  />
-                </div>
-                <div class="certificate-info">
-                  <h3>React Frontend Development</h3>
-                  <p>Coursera</p>
-                  <p class="certificate-date">2022</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section skills three-d-element">
-        <div class="skills-container-wrapper">
-          <div class="skills-container">
-            <div class="left-column">
-              <h2>What Skills I Have</h2>
-              <div class="skills-container">
-                <span class="skill">Dart</span>
-                <span class="skill">Flutter</span>
-                <span class="skill">Nodejs</span>
-                <span class="skill">ReactJs</span>
-                <span class="skill">Photoshop</span>
-                <span class="skill">C,C++</span>
-              </div>
-              <h2>Experience</h2>
-              <div class="experience">
-                <div class="job">
-                  <div class="job-title">Mobile App Developer</div>
-                  <div class="company">HBLAB</div>
-                  <div class="date">May 2024-Present</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="skills-logo">
-          Ski_<span class="accent-dot">.</span><br />
-          lls<span class="period">.</span>
-        </div>
-      </section>
-      <!-- Add this after your skills section -->
-      <div id="skills-showcase-modal" class="skills-showcase-modal">
-        <div class="skills-modal-content">
-          <div class="skills-modal-header">
-            <h2 class="neon-text">CORE COMPETENCIES</h2>
-            <span class="close-modal">&times;</span>
-          </div>
-          <div class="skills-visualization">
-            <div class="skill-node main-node">ZILONG</div>
-            <div class="skill-connection"></div>
-            <div class="skill-nodes">
-              <div class="skill-node">Flutter</div>
-              <div class="skill-node">Dart</div>
-              <div class="skill-node">API</div>
-              <div class="skill-node">ReactJS</div>
-              <div class="skill-node">NodeJS</div>
-              <div class="skill-node">C++</div>
-            </div>
-          </div>
-        </div>
+    <!-- Navigation interface -->
+    <nav class="neo-nav">
+      <div class="nav-logo">Z/</div>
+      <div class="nav-menu">
+        <a href="#home" class="nav-link" data-section="home">HOME</a>
+        <a href="#about" class="nav-link" data-section="about">ABOUT</a>
+        <a href="#skills" class="nav-link" data-section="skills">SKILLS</a>
+        <a href="#projects" class="nav-link" data-section="projects"
+          >PROJECTS</a
+        >
+        <a href="#contact" class="nav-link" data-section="contact">CONTACT</a>
       </div>
-
-      <!-- Add a button to trigger the modal -->
-      <div class="showcase-trigger">
-        <button id="show-skills" class="showcase-button">
-          SHOWCASE SKILLS
-        </button>
-      </div>
-      <section class="section projects three-d-element">
-        <div class="projects-logo">
-          Pro_<span class="accent-dot">.</span><br />
-          jects<span class="period">:</span>
-        </div>
-        <div class="projects-container">
-          <div class="project-card glassmorphism">
-            <div class="project-image">
-              <div class="project-thumbnail" id="project1-preview"></div>
-            </div>
-            <div class="project-info">
-              <h3>Flutter Shopping App</h3>
-              <p>
-                A cross-platform e-commerce application built with Flutter and
-                Firebase.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">Firebase</span>
-                <span class="tag">Dart</span>
-              </div>
-              <div class="project-links">
-                <a href="#" class="btn">View Project</a>
-                <a href="#" class="btn">Source Code</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card glassmorphism">
-            <div class="project-image">
-              <div class="project-thumbnail" id="project2-preview"></div>
-            </div>
-            <div class="project-info">
-              <h3>Task Management App</h3>
-              <p>
-                A productivity app for managing daily tasks with cloud
-                synchronization.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">MongoDB</span>
-              </div>
-              <div class="project-links">
-                <a href="#" class="btn">View Project</a>
-                <a href="#" class="btn">Source Code</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card glassmorphism">
-            <div class="project-image">
-              <div class="project-thumbnail" id="project3-preview"></div>
-            </div>
-            <div class="project-info">
-              <h3>Weather Forecast App</h3>
-              <p>
-                Real-time weather forecasting with beautiful UI and animations.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">RESTful API</span>
-                <span class="tag">Animations</span>
-              </div>
-              <div class="project-links">
-                <a href="#" class="btn">View Project</a>
-                <a href="#" class="btn">Source Code</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-    <div>
-      <section class="section text hover-effect three-d-element">
-        <a href="mailto:phamtuan72az@gmail.com">
-          I'm always interested about cool stuff. Are you minding a project?
-          <span class="accent hover-text"> Let's talk. </span>
-        </a>
-      </section>
-    </div>
-    <div class="background-shapes">
-      <div class="shape">
-        <div class="circle">
-          <div class="square"></div>
-        </div>
-      </div>
-      <div class="shape">
-        <div class="circle">
-          <div class="square"></div>
-        </div>
-      </div>
-      <div class="shape">
-        <div class="circle">
-          <div class="square"></div>
-        </div>
-      </div>
-      <div class="shape">
-        <div class="circle">
-          <div class="square"></div>
-        </div>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="https://github.com/al1103">GITHUB</a>
-      <a href="https://www.linkedin.com/in/hizilong/">LINKEDIN</a>
-      <a href="https://www.youtube.com/watch?v=xvFZjo5PgG0">TWITTER</a>
-      <a href="https://www.facebook.com/zilong1103/">FACEBOOK</a>
+      <div class="nav-indicator"></div>
     </nav>
-    <div class="footer">
-      <div class="vertical-text neon-text">
-        made with <span class="heart">❤️</span>
-        <span class="color-gray">by Zilong</span>
+
+    <!-- Main content wrapper -->
+    <div class="content-wrapper">
+      <!-- Home section with futuristic intro -->
+      <section id="home" class="section neo-section">
+        <div class="section-grid">
+          <div class="intro-content">
+            <div class="neo-glitch-container">
+              <h1 class="neo-glitch" data-text="ZILONG">ZILONG</h1>
+            </div>
+            <div class="intro-subtitle">
+              <div class="typing-container">
+                <span class="typing-prefix">&gt;</span>
+                <span class="typing-text"></span>
+                <span class="typing-cursor">_</span>
+              </div>
+            </div>
+            <div class="intro-description">
+              Building interfaces for
+              <span class="highlight">tomorrow's</span> challenges
+            </div>
+          </div>
+          <div class="model-container">
+            <div id="holographic-model"></div>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <div class="mouse-icon">
+            <div class="mouse-wheel"></div>
+          </div>
+          <div class="scroll-text">SCROLL TO EXPLORE</div>
+        </div>
+      </section>
+
+      <!-- About section with data panels -->
+      <section id="about" class="section neo-section">
+        <div class="section-header">
+          <div class="section-title-container">
+            <h2 class="section-title">ABOUT</h2>
+            <div class="section-decor"></div>
+          </div>
+          <div class="section-subtitle">// SYSTEM PROFILE</div>
+        </div>
+
+        <div class="data-panels">
+          <div class="data-panel">
+            <div class="panel-header">
+              <div class="panel-icon"><i class="icon-user"></i></div>
+              <div class="panel-title">IDENTITY</div>
+            </div>
+            <div class="panel-content">
+              <p>
+                Hello! I'm Zilong, a next-generation developer focused on
+                creating seamless interfaces between humans and technology. My
+                mission is to build applications that anticipate the needs of
+                tomorrow while delivering exceptional experiences today.
+              </p>
+            </div>
+          </div>
+
+          <div class="data-panel">
+            <div class="panel-header">
+              <div class="panel-icon"><i class="icon-code"></i></div>
+              <div class="panel-title">CORE DIRECTIVES</div>
+            </div>
+            <div class="panel-content">
+              <ul class="directive-list">
+                <li>
+                  Build cross-platform solutions for evolving tech landscapes
+                </li>
+                <li>Create interfaces optimized for human experience</li>
+                <li>Develop systems ready for AI integration</li>
+                <li>Engineer performance-focused applications</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="data-panel">
+            <div class="panel-header">
+              <div class="panel-icon"><i class="icon-target"></i></div>
+              <div class="panel-title">TRAJECTORY</div>
+            </div>
+            <div class="panel-content timeline">
+              <!-- <div class="timeline-item">
+                <div class="timeline-mark"></div>
+                <div class="timeline-content">
+                  <div class="timeline-date">2020-2024</div>
+                  <div class="timeline-title">Computer Science</div>
+                  <div class="timeline-desc">
+                    Specialized in Mobile/AR Development
+                  </div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-mark"></div>
+                <div class="timeline-content">
+                  <div class="timeline-date">2023</div>
+                  <div class="timeline-title">Flutter Engineer</div>
+                  <div class="timeline-desc">
+                    Advanced cross-platform architecture
+                  </div>
+                </div>
+              </div> -->
+              <div class="timeline-item">
+                <div class="timeline-mark"></div>
+                <div class="timeline-content">
+                  <div class="timeline-date">2024-PRESENT</div>
+                  <div class="timeline-title">Mobile App Developer</div>
+                  <div class="timeline-desc">HBLAB JSC</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills section with 3D skill visualization -->
+      <section id="skills" class="section neo-section">
+        <div class="section-header">
+          <div class="section-title-container">
+            <h2 class="section-title">SKILLS</h2>
+            <div class="section-decor"></div>
+          </div>
+          <div class="section-subtitle">// SYSTEM CAPABILITIES</div>
+        </div>
+
+        <div class="skills-interface">
+          <div class="skills-grid">
+            <div class="skill-category">
+              <div class="category-header">
+                <h3>CORE SYSTEMS</h3>
+                <div class="category-progress">
+                  <div class="progress-bar" data-progress="92"></div>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-item" data-level="95">
+                  <div class="skill-name">Flutter</div>
+                  <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                  </div>
+                </div>
+                <div class="skill-item" data-level="90">
+                  <div class="skill-name">Dart</div>
+                  <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                  </div>
+                </div>
+                <div class="skill-item" data-level="85">
+                  <div class="skill-name">API Integration</div>
+                  <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="category-header">
+                <h3>FRONTEND SYSTEMS</h3>
+                <div class="category-progress">
+                  <div class="progress-bar" data-progress="85"></div>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-item" data-level="88">
+                  <div class="skill-name">ReactJS</div>
+                  <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                  </div>
+                </div>
+                <div class="skill-item" data-level="82">
+                  <div class="skill-name">UI/UX Design</div>
+                  <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                  </div>
+                </div>
+                <div class="skill-item" data-level="80">
+                  <div class="skill-name">WebGL/Three.js</div>
+                  <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="category-header">
+                <h3>BACKEND SYSTEMS</h3>
+                <div class="category-progress">
+                  <div class="progress-bar" data-progress="80"></div>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-item" data-level="83">
+                  <div class="skill-name">NodeJS</div>
+                  <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                  </div>
+                </div>
+                <div class="skill-item" data-level="78">
+                  <div class="skill-name">Firebase</div>
+                  <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                  </div>
+                </div>
+                <div class="skill-item" data-level="75">
+                  <div class="skill-name">MongoDB</div>
+                  <div class="skill-bar">
+                    <div class="skill-progress"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-visualization">
+            <div id="skill-orb-container"></div>
+            <div class="visualization-controls">
+              <button id="rotate-skills" class="neo-button">ROTATE VIEW</button>
+              <button id="expand-skills" class="neo-button">
+                EXPAND NODES
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects section with interactive showcases -->
+      <section id="projects" class="section neo-section">
+        <div class="section-header">
+          <div class="section-title-container">
+            <h2 class="section-title">PROJECTS</h2>
+            <div class="section-decor"></div>
+          </div>
+          <div class="section-subtitle">// SYSTEM DEPLOYMENTS</div>
+        </div>
+
+        <div class="projects-showcase">
+          <div class="projects-filter">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="mobile">MOBILE</button>
+            <button class="filter-btn" data-filter="web">WEB</button>
+            <button class="filter-btn" data-filter="experimental">
+              EXPERIMENTAL
+            </button>
+          </div>
+
+          <div class="projects-grid">
+            <div class="project-card" data-category="mobile">
+              <div class="project-hologram">
+                <div class="project-preview" id="project1-preview"></div>
+                <div class="hologram-effect"></div>
+              </div>
+              <div class="project-details">
+                <h3 class="project-title">NEXUS COMMERCE</h3>
+                <div class="project-specs">
+                  <div class="spec">
+                    <span class="spec-label">TYPE</span>
+                    <span class="spec-value">E-COMMERCE</span>
+                  </div>
+                  <div class="spec">
+                    <span class="spec-label">STACK</span>
+                    <span class="spec-value">FLUTTER / FIREBASE</span>
+                  </div>
+                </div>
+                <p class="project-description">
+                  Next-generation shopping platform with AR product previews and
+                  AI-powered recommendations.
+                </p>
+                <div class="project-actions">
+                  <a href="#" class="neo-button">VIEW PROJECT</a>
+                  <a href="#" class="neo-button secondary">SOURCE CODE</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card" data-category="mobile">
+              <div class="project-hologram">
+                <div class="project-preview" id="project2-preview"></div>
+                <div class="hologram-effect"></div>
+              </div>
+              <div class="project-details">
+                <h3 class="project-title">QUANTUM TASK</h3>
+                <div class="project-specs">
+                  <div class="spec">
+                    <span class="spec-label">TYPE</span>
+                    <span class="spec-value">PRODUCTIVITY</span>
+                  </div>
+                  <div class="spec">
+                    <span class="spec-label">STACK</span>
+                    <span class="spec-value">FLUTTER / NODEJS / MONGODB</span>
+                  </div>
+                </div>
+                <p class="project-description">
+                  Task management system with neural algorithm for optimizing
+                  productivity flows and time allocation.
+                </p>
+                <div class="project-actions">
+                  <a href="#" class="neo-button">VIEW PROJECT</a>
+                  <a href="#" class="neo-button secondary">SOURCE CODE</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card" data-category="experimental">
+              <div class="project-hologram">
+                <div class="project-preview" id="project3-preview"></div>
+                <div class="hologram-effect"></div>
+              </div>
+              <div class="project-details">
+                <h3 class="project-title">ATMOSPHERE</h3>
+                <div class="project-specs">
+                  <div class="spec">
+                    <span class="spec-label">TYPE</span>
+                    <span class="spec-value">ENVIRONMENTAL</span>
+                  </div>
+                  <div class="spec">
+                    <span class="spec-label">STACK</span>
+                    <span class="spec-value">FLUTTER / THREE.JS / API</span>
+                  </div>
+                </div>
+                <p class="project-description">
+                  Immersive weather forecasting with interactive 3D
+                  visualizations and environmental simulations.
+                </p>
+                <div class="project-actions">
+                  <a href="#" class="neo-button">VIEW PROJECT</a>
+                  <a href="#" class="neo-button secondary">SOURCE CODE</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact section with futuristic form -->
+      <section id="contact" class="section neo-section">
+        <div class="section-header">
+          <div class="section-title-container">
+            <h2 class="section-title">CONTACT</h2>
+            <div class="section-decor"></div>
+          </div>
+          <div class="section-subtitle">// INIT CONNECTION</div>
+        </div>
+
+        <div class="contact-interface">
+          <div class="contact-message">
+            <h3>ESTABLISH COMMUNICATION</h3>
+            <p>
+              Ready to collaborate on next-generation solutions? Initiate
+              contact sequence below.
+            </p>
+          </div>
+
+          <div class="contact-form-container">
+            <div class="form-field">
+              <label for="contact-name">IDENTITY</label>
+              <input
+                type="text"
+                id="contact-name"
+                class="neo-input"
+                placeholder="Enter your name"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">COMM CHANNEL</label>
+              <input
+                type="email"
+                id="contact-email"
+                class="neo-input"
+                placeholder="Enter your email"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">TRANSMISSION</label>
+              <textarea
+                id="contact-message"
+                class="neo-input"
+                placeholder="Enter your message"
+              ></textarea>
+            </div>
+
+            <button class="neo-button submit-btn">
+              <span class="btn-text">TRANSMIT</span>
+              <div class="btn-loading">
+                <span class="loading-dot"></span>
+                <span class="loading-dot"></span>
+                <span class="loading-dot"></span>
+              </div>
+            </button>
+          </div>
+
+          <div class="contact-direct">
+            <div class="contact-channel">
+              <div class="channel-icon"><i class="icon-mail"></i></div>
+              <a href="mailto:phamtuan72az@gmail.com" class="channel-link"
+                >phamtuan72az@gmail.com</a
+              >
+            </div>
+
+            <div class="social-grid">
+              <a href="https://github.com/al1103" class="social-link">
+                <div class="social-icon">GH</div>
+                <div class="social-name">GITHUB</div>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/hizilong/"
+                class="social-link"
+              >
+                <div class="social-icon">LI</div>
+                <div class="social-name">LINKEDIN</div>
+              </a>
+              <a
+                href="https://www.facebook.com/zilong1103/"
+                class="social-link"
+              >
+                <div class="social-icon">FB</div>
+                <div class="social-name">FACEBOOK</div>
+              </a>
+              <a
+                href="https://www.youtube.com/watch?v=xvFZjo5PgG0"
+                class="social-link"
+              >
+                <div class="social-icon">TW</div>
+                <div class="social-name">TWITTER</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Terminal overlay -->
+    <div class="terminal-overlay">
+      <div class="terminal-header">
+        <div class="terminal-title">TERMINAL</div>
+        <div class="terminal-controls">
+          <button class="terminal-btn minimize"></button>
+          <button class="terminal-btn maximize"></button>
+          <button
+            class="terminal-btn close"
+            title="Close terminal"
+            onclick="closeTerminal()"
+          ></button>
+        </div>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-output">
+          <div class="line">$ System initializing...</div>
+          <div class="line">$ Loading portfolio components...</div>
+          <div class="line">$ Neural network established</div>
+          <div class="line">$ Welcome to Zilong's interface</div>
+          <div class="line">$</div>
+        </div>
+        <div class="terminal-input">
+          <span class="prompt">guest@zilong:~$</span>
+          <input
+            type="text"
+            class="command-input"
+            placeholder="Type 'help' for commands..."
+          />
+        </div>
       </div>
     </div>
 
-    <script>
-      let isDown = false;
-      let startX, startY, scrollLeft, scrollTop;
-      let lastX, lastY;
-      let rafId = null;
-      let velocity = { x: 0, y: 0 };
-      const scrollMultiplier = 0.5; // Giảm tốc độ cuộn
-      const friction = 0.95;
+    <!-- Cinematic transitions -->
+    <div id="cinematic-transitions">
+      <div class="cinematic-transition transition-bars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+      <div class="cinematic-transition transition-radial"></div>
+      <div class="cinematic-transition transition-matrix">
+        <div class="matrix-rain"></div>
+      </div>
+      <div class="cinematic-transition transition-glitch">
+        <div class="glitch-text glitch-effect">LOADING</div>
+      </div>
+    </div>
 
-      window.addEventListener("mousedown", (e) => {
-        isDown = true;
-        startX = lastX = e.pageX;
-        startY = lastY = e.pageY;
-        scrollLeft = window.scrollX;
-        scrollTop = window.scrollY;
-        document.body.style.cursor = "grabbing";
-        velocity = { x: 0, y: 0 };
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      });
+    <!-- Loading overlay -->
+    <div class="loading-overlay">
+      <div class="loader-container">
+        <div class="neo-loader">
+          <div class="loader-circle"></div>
+          <div class="loader-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="loading-text">INITIALIZING</div>
+        <div class="loading-progress">
+          <div class="progress-track">
+            <div class="progress-bar"></div>
+          </div>
+          <div class="progress-percentage">0%</div>
+        </div>
+      </div>
+    </div>
 
-      window.addEventListener("mouseleave", () => {
-        isDown = false;
-        document.body.style.cursor = "grab";
-      });
-
-      window.addEventListener("mouseup", () => {
-        isDown = false;
-        document.body.style.cursor = "grab";
-        animateScroll();
-      });
-
-      window.addEventListener("mousemove", (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-
-        const dx = (e.pageX - lastX) * scrollMultiplier;
-        const dy = (e.pageY - lastY) * scrollMultiplier;
-
-        lastX = e.pageX;
-        lastY = e.pageY;
-
-        velocity.x = dx;
-        velocity.y = dy;
-
-        requestAnimationFrame(() => scrollWithBoundaries(-dx, -dy));
-      });
-
-      function scrollWithBoundaries(dx, dy) {
-        const newScrollY = window.scrollY + dy;
-        const maxScrollY =
-          document.documentElement.scrollHeight - window.innerHeight;
-
-        if (newScrollY <= 0) {
-          window.scrollBy(dx, Math.max(0, dy));
-        } else if (newScrollY >= maxScrollY) {
-          window.scrollBy(dx, Math.min(0, dy));
-        } else {
-          window.scrollBy(dx, dy);
-        }
-
-        applyParallaxEffect(dx, dy);
-      }
-
-      function animateScroll() {
-        if (Math.abs(velocity.x) > 0.1 || Math.abs(velocity.y) > 0.1) {
-          requestAnimationFrame(() => {
-            scrollWithBoundaries(-velocity.x, -velocity.y);
-            velocity.x *= friction;
-            velocity.y *= friction;
-            animateScroll();
-          });
-        }
-      }
-
-      function applyParallaxEffect(dx, dy) {
-        const sections = document.querySelectorAll(".section");
-        sections.forEach((section, index) => {
-          const depth = 0.1 * (index + 1);
-          section.style.transform = `translate(${dx * depth}px, ${
-            dy * depth
-          }px)`;
-        });
-      }
-
-      // Thêm hàm cập nhật ngày giờ
-      function updateDateTime() {
-        const now = new Date();
-        const options = {
-          weekday: "long",
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        };
-        document.getElementById("dateTime").textContent =
-          now.toLocaleDateString("en-US", options);
-      }
-
-      // Cập nhật ngày giờ mỗi giây
-      setInterval(updateDateTime, 1000);
-
-      // Gọi hàm lần đầu để hiển thị ngay lập tức
-      updateDateTime();
-
-      // Thêm hiệu ứng parallax cho background
-      window.addEventListener("scroll", () => {
-        const scrolled = window.pageYOffset;
-        const parallaxBg = document.querySelector(".parallax-bg");
-        parallaxBg.style.transform = `translateY(${scrolled * 0.5}px)`;
-      });
-    </script>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-9CF16HP07V"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-9CF16HP07V");
-    </script>
-    <script>
-      // Hide loading screen after page loads
-      window.addEventListener("load", function () {
-        setTimeout(function () {
-          document.querySelector(".loading").classList.add("hidden");
-        }, 1500);
-      });
-    </script>
-
+    <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="three-background.js"></script>
-    <script src="project-previews.js"></script>
-    <script src="main.js"></script>
-    <script src="starfield.js"></script>
-    <script src="3d-logo.js"></script>
-    <!-- Add this before the closing body tag, after your other scripts -->
-    <!-- Add this to your existing scripts section -->
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const showSkillsBtn = document.getElementById("show-skills");
-        const skillsModal = document.getElementById("skills-showcase-modal");
-        const closeModal = document.querySelector(".close-modal");
-
-        // Show modal
-        showSkillsBtn.addEventListener("click", function () {
-          skillsModal.classList.add("active");
-
-          // Create connecting lines animation using canvas
-          setTimeout(function () {
-            const nodes = document.querySelectorAll(".skill-node");
-            const mainNode = document.querySelector(".main-node");
-
-            nodes.forEach((node) => {
-              if (!node.classList.contains("main-node")) {
-                createParticleStream(mainNode, node);
-              }
-            });
-          }, 1000);
-        });
-
-        // Close modal
-        closeModal.addEventListener("click", function () {
-          skillsModal.classList.remove("active");
-        });
-
-        // Close on click outside content
-        skillsModal.addEventListener("click", function (e) {
-          if (e.target === skillsModal) {
-            skillsModal.classList.remove("active");
-          }
-        });
-
-        // Function to create particle stream between nodes
-        function createParticleStream(fromNode, toNode) {
-          const fromRect = fromNode.getBoundingClientRect();
-          const toRect = toNode.getBoundingClientRect();
-
-          const fromX = fromRect.left + fromRect.width / 2;
-          const fromY = fromRect.top + fromRect.height / 2;
-          const toX = toRect.left + toRect.width / 2;
-          const toY = toRect.top + toRect.height / 2;
-
-          for (let i = 0; i < 10; i++) {
-            setTimeout(() => {
-              const particle = document.createElement("div");
-              particle.className = "connection-particle";
-              document.body.appendChild(particle);
-
-              particle.style.cssText = `
-                position: absolute;
-                width: 5px;
-                height: 5px;
-                background: #00ffff;
-                border-radius: 50%;
-                z-index: 10001;
-                box-shadow: 0 0 10px #00ffff;
-                left: ${fromX}px;
-                top: ${fromY}px;
-                transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-              `;
-
-              setTimeout(() => {
-                particle.style.left = `${toX}px`;
-                particle.style.top = `${toY}px`;
-
-                setTimeout(() => {
-                  particle.remove();
-                }, 1000);
-              }, 50);
-            }, i * 200);
-          }
-        }
-      });
-    </script>
+    <script src="cinematic-transitions.js"></script>
+    <script src="holographic-model.js"></script>
+    <script src="terminal-handler.js"></script>
+    <!-- Add these script tags -->
+    <script src="mobile-menu.js"></script>
   </body>
 </html>
