@@ -3711,3 +3711,84 @@ body.terminal-open .terminal-close-area {
 body.menu-open {
   overflow: hidden;
 }
+/* Space Game Styles */
+#space-game {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 50;
+  overflow: hidden;
+}
+
+#space-game.hidden {
+  display: none;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.game-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 51;
+  color: #00e5ff;
+  font-family: "Orbitron", sans-serif;
+}
+
+.game-title {
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px #00e5ff;
+}
+
+.game-score {
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+#exit-game {
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  background-color: rgba(255, 0, 0, 0.3);
+  border: 1px solid #ff0000;
+  color: #ffffff;
+}
+
+#exit-game:hover {
+  background-color: rgba(255, 0, 0, 0.5);
+}
+
+/* Add a hint to let users know they can play */
+.model-container {
+  position: relative;
+}
+
+.model-container:after {
+  content: "Double-click to play Space Defender";
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #00e5ff;
+  font-size: 0.8rem;
+  font-family: "Orbitron", sans-serif;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  text-shadow: 0 0 5px #00e5ff;
+}
+
+.model-container:hover:after {
+  opacity: 1;
+}
