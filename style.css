@@ -3792,3 +3792,85 @@ body.menu-open {
 .model-container:hover:after {
   opacity: 1;
 }
+
+/* Skill Visualization Styles */
+#skill-orb-container {
+  width: 100%;
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.skill-label {
+  position: absolute;
+  background-color: rgba(0, 10, 20, 0.8);
+  border: 1px solid var(--neo-primary);
+  border-radius: 4px;
+  padding: 8px;
+  min-width: 120px;
+  color: white;
+  font-size: 12px;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 10;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+.skill-icon {
+  display: inline-block;
+  background-color: var(--neo-primary);
+  color: black;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  border-radius: 4px;
+  margin-right: 5px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.skill-name {
+  display: inline-block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.skill-meter {
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.skill-fill {
+  height: 100%;
+  background-color: var(--neo-primary);
+}
+
+.visualization-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.visualization-controls .neo-button {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #skill-orb-container {
+    height: 300px;
+  }
+
+  .visualization-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+}
