@@ -381,10 +381,16 @@ const ENCRE_FRAG = /* glsl */`
        normal-shaded one does not. */
     if (uSec > 0.5) {
       vec2 fc = gl_FragCoord.xy;
-      float n = bruit(fc * 0.0115) * 0.52
-              + bruit(fc * 0.0380) * 0.32
-              + bruit(fc * 0.1250) * 0.16;
-      float dens = uDensTete * (0.42 + n * 1.18);   // the tooth of the paper
+      /* broad and quiet. Fine high-contrast noise here reads as gravel or
+         camouflage; the sumi-e pass already lays the paper's tooth over the
+         whole frame, so all this has to do is keep the wash from being a
+         dead flat fill. */
+      float n = bruit(fc * 0.0040) * 0.50
+              + bruit(fc * 0.0130) * 0.32
+              + bruit(fc * 0.0390) * 0.18;
+      /* a wide range on purpose: ink that pooled on one side of the shape and
+         ran dry on the other. Too narrow and a big prop reads as flat card. */
+      float dens = uDensTete * (0.40 + n * 1.30);
       dens = clamp(dens * uOpacite, 0.0, 1.0);
       /* a min blend wants a colour, not a coverage */
       gl_FragColor = vec4(mix(vec3(1.0), uInk, dens), 1.0);
@@ -500,19 +506,22 @@ const PLAT_FRAG = /* glsl */`
 
       for (int i = 0; i < 3; i++) {
         float fi = float(i);
-        float x = 13.0 + fi * 21.0;              // stroke density, non-harmonic
-        float vit = 0.9 + fi * 0.85;             // the near layer falls faster
+        /* The curtain spans the whole viewport, so a frequency of 13 gives
+           strokes 200px wide — a blur, not a brush. These are water, they
+           want to be narrow and numerous. */
+        float x = 74.0 + fi * 61.0;              // stroke density, non-harmonic
+        float vit = 1.15 + fi * 1.05;            // the near layer falls faster
         /* stretched noise = long strokes; two scales so they are not dashes */
-        float n = bruit(vec2(uv.x * x, uv.y * 2.1 - t * vit)) * 0.62
-                + bruit(vec2(uv.x * x * 2.3 + 37.0, uv.y * 0.7 - t * vit * 0.55)) * 0.38;
+        float n = bruit(vec2(uv.x * x, uv.y * 2.6 - t * vit)) * 0.60
+                + bruit(vec2(uv.x * x * 2.3 + 37.0, uv.y * 0.8 - t * vit * 0.55)) * 0.40;
         /* a wet brush edge, never a cut one — but tight enough to read as a
            stroke rather than a gradient */
-        float trait = smoothstep(0.46, 0.70, n);
+        float trait = smoothstep(0.44, 0.63, n);
         /* the loaded middle of the bristle leaves a darker core */
-        float coeur = smoothstep(0.66, 0.86, n);
+        float coeur = smoothstep(0.62, 0.78, n);
         /* and a slow envelope, so some strokes carry more ink than others */
-        float poids = 0.35 + 0.65 * bruit(vec2(uv.x * x * 0.35 + fi * 11.0, t * 0.07));
-        chute += (trait * 0.62 + coeur * 0.72) * poids * (0.30 - fi * 0.075);
+        float poids = 0.30 + 0.70 * bruit(vec2(uv.x * x * 0.30 + fi * 11.0, t * 0.07));
+        chute += (trait * 0.52 + coeur * 1.05) * poids * (0.40 - fi * 0.10);
       }
 
       /* the water arrives at the lip and breaks up at the foot */
@@ -526,7 +535,9 @@ const PLAT_FRAG = /* glsl */`
       float veil = 0.016 * bas * haut;
 
       float bord = smoothstep(0.0, 0.11, uv.x) * smoothstep(1.0, 0.89, uv.x);
-      a = (chute + veil) * bord * haut * mix(0.35, 1.0, bas);
+      /* the chapter's headline and body copy sit on top of this, so the
+         curtain has to stay a wash and never become a wall */
+      a = (chute + veil) * bord * haut * mix(0.35, 1.0, bas) * 0.84;
 
     } else if (uMode == 3) {               // ── caustics on the pond floor
       /* barely there on purpose: this is the floor of the pond, not the
@@ -848,9 +859,10 @@ function matEncre(opts) {
    the silhouette, and a dry-brush break across it. Front faces only — drawing
    the back of a rock through its front is what made it look like a polyhedron
    built out of glass. */
-function matProp() {
+function matProp(densite) {
+  const d = densite || 0.34;
   const m = matEncre({
-    rim: 0, densTete: 0.52, densQueue: 0.52, freq: 0, tLen: 1,
+    rim: 0, densTete: d, densQueue: d, freq: 0, tLen: 1,
     dilue: 0, sec: 1, side: THREE.DoubleSide
   });
   /* min(src, dst): overlapping faces cannot pile up, so the prop is a single
@@ -1028,18 +1040,23 @@ function fusionner(liste) {
 function rocherProcedural(seed) {
   const r = rng(seed);
   const liste = [];
-  const n = 3 + Math.floor(r() * 3);
+  const n = 3 + Math.floor(r() * 2);
   for (let i = 0; i < n; i++) {
-    const g = new THREE.IcosahedronGeometry(0.28 + r() * 0.3, 1);
+    const g = new THREE.IcosahedronGeometry(0.34 + r() * 0.22, 1);
     const p = g.attributes.position;
     for (let v = 0; v < p.count; v++) {
+      /* Keep the jitter small. These blobs are painted as one flat
+         silhouette, so any vertex that sticks out becomes a visible spike on
+         the outline — and a boulder with spikes reads as a shattered crystal,
+         not a rock. Low jitter, heavy overlap, so the union is a round mass
+         with no gaps punched through it. */
       p.setXYZ(v,
-        p.getX(v) * (1 + (r() - 0.5) * 0.55),
-        Math.max(0, p.getY(v)) * (0.55 + r() * 0.5),
-        p.getZ(v) * (1 + (r() - 0.5) * 0.55));
+        p.getX(v) * (1 + (r() - 0.5) * 0.20),
+        Math.max(0, p.getY(v)) * (0.62 + r() * 0.34),
+        p.getZ(v) * (1 + (r() - 0.5) * 0.20));
     }
     g.computeVertexNormals();
-    g.translate((r() - 0.5) * 0.8, 0, (r() - 0.5) * 0.6);
+    g.translate((r() - 0.5) * 0.42, 0, (r() - 0.5) * 0.3);
     liste.push(g);
   }
   return fusionner(liste);
@@ -1154,6 +1171,7 @@ function construireKoi(geo, morph) {
   attrs.aMeta = f(0);
   attrs.aFade = f(0);
   attrs.aFadeOmbre = f(0);
+  attrs.aFadeTache = f(0);
 
   const perInstance = ['aPhase', 'aVitesse', 'aInk', 'aMeta', 'aFade'];
   for (const k of perInstance) geo.setAttribute(k, attrs[k]);
@@ -1231,7 +1249,7 @@ function construireKoi(geo, morph) {
   /* the vermilion bleed — the only colour on the whole site */
   const halo = new THREE.PlaneGeometry(1, 1);
   halo.rotateX(-Math.PI / 2);
-  halo.setAttribute('aFade', attrs.aFade);
+  halo.setAttribute('aFade', attrs.aFadeTache);
   halo.setAttribute('aInk', attrs.aInk);
   koiMesh.bleed = new THREE.InstancedMesh(halo, new THREE.ShaderMaterial({
     vertexShader: BLOB_VERT,
@@ -1424,7 +1442,12 @@ function majBanc(dt) {
     attrs.aInk.setX(i, k.ink);
     attrs.aMeta.setX(i, k.meta);
     attrs.aFade.setX(i, k.fade);
-    attrs.aFadeOmbre.setX(i, k.fade * (1 - THREE.MathUtils.clamp(k.y * 0.35, 0, 0.9)));
+    const noye = 1 - THREE.MathUtils.clamp(k.y * 0.35, 0, 0.9);   // how submerged
+    attrs.aFadeOmbre.setX(i, k.fade * noye);
+    /* the bleed is a stain IN the water: a koi climbing the falls must not
+       drag a red cloud up through the air with it. A quarter of it stays, so
+       the dragon in the sky still carries a breath of vermilion. */
+    attrs.aFadeTache.setX(i, k.fade * (0.25 + 0.75 * noye));
   }
 
   koiMesh.corps.instanceMatrix.needsUpdate = true;
@@ -1435,6 +1458,7 @@ function majBanc(dt) {
   attrs.aMeta.needsUpdate = true;
   attrs.aFade.needsUpdate = true;
   attrs.aFadeOmbre.needsUpdate = true;
+  attrs.aFadeTache.needsUpdate = true;
 
   koiMesh.ombres.material.uniforms.uOpacite.value = doux.ombre * 0.55;
   koiMesh.bleed.material.uniforms.uOpacite.value = 0.34 * (1 - doux.ciel * 0.55);
@@ -1449,6 +1473,11 @@ const bassin = {};
 let decorsActuels = [];
 const chuteInfo = { pos: new THREE.Vector3(0, 0, -6), larg: 6, actif: 0 };
 
+/* how heavily each prop is inked — a lotus pad is a leaf, a rock is a rock */
+const DENSITE = {
+  rocher: 0.31, 'rocher-2': 0.28, nenuphar: 0.21, bambou: 0.26
+};
+
 const PLACEMENT = {
   rocher: 'eau', 'rocher-2': 'eau', nenuphar: 'eau', bambou: 'eau',
   chute: 'billboard', nuage: 'billboard'
@@ -1461,15 +1490,15 @@ function gabarit(kind) {
   if (kind === 'nuage') obj = nuageProcedural(11);
   else if (kind === 'chute') obj = chuteProcedural();
   else if (kind === 'nenuphar') obj = nenupharProcedural(23);
-  else if (kind === 'rocher') obj = habiller(rocherProcedural(3));
-  else if (kind === 'rocher-2') obj = habiller(rocherProcedural(91));
-  else if (kind === 'bambou') obj = habiller(bambouProcedural(41));
+  else if (kind === 'rocher') obj = habiller(rocherProcedural(3), DENSITE.rocher);
+  else if (kind === 'rocher-2') obj = habiller(rocherProcedural(91), DENSITE['rocher-2']);
+  else if (kind === 'bambou') obj = habiller(bambouProcedural(41), DENSITE.bambou);
   modeles[kind] = obj;
   return obj;
 }
 
 /* wrap a raw geometry in the ink material and normalise its footprint */
-function habiller(geo) {
+function habiller(geo, densite) {
   attributsSolo(geo);
   geo.computeBoundingBox();
   const b = geo.boundingBox;
@@ -1478,7 +1507,7 @@ function habiller(geo) {
   const s = new THREE.Vector3();
   geo.boundingBox.getSize(s);
   const grp = new THREE.Group();
-  grp.add(new THREE.Mesh(geo, matProp()));
+  grp.add(new THREE.Mesh(geo, matProp(densite)));
   grp.userData.largeur = Math.max(s.x, s.z, 0.001);
   return grp;
 }
@@ -2113,7 +2142,7 @@ function koiDepuisGLTF(gltf) {
 }
 
 /* a loaded prop, dressed in ink and measured */
-function propDepuisGLTF(gltf) {
+function propDepuisGLTF(gltf, densite) {
   if (!gltf || !gltf.scene) return null;
   gltf.scene.updateMatrixWorld(true);
 
@@ -2146,7 +2175,7 @@ function propDepuisGLTF(gltf) {
   const s = new THREE.Vector3(); geo.boundingBox.getSize(s);
 
   const grp = new THREE.Group();
-  grp.add(new THREE.Mesh(geo, matProp()));
+  grp.add(new THREE.Mesh(geo, matProp(densite)));
   grp.userData.largeur = Math.max(s.x, s.z, 0.001);
   return grp;
 }
@@ -2231,7 +2260,7 @@ async function init(opts) {
     uniforms: {
       uTex: { value: null },
       uRes: { value: new THREE.Vector2(1, 1) },
-      uBord: { value: 0.55 },
+      uBord: { value: 0.74 },
       uGrain: { value: 0.052 }
     }
   });
@@ -2289,7 +2318,7 @@ async function init(opts) {
 
   for (const nom of ['rocher', 'nenuphar', 'bambou']) {
     let prop = null;
-    try { prop = propDepuisGLTF(gltfs[nom]); } catch (err) { prop = null; }
+    try { prop = propDepuisGLTF(gltfs[nom], DENSITE[nom]); } catch (err) { prop = null; }
     if (prop) modeles[nom] = prop;
   }
   /* rocher-2 is the same rock, re-cut, when we have a model for it */

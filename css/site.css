@@ -1558,3 +1558,6 @@ html.sans-webgl header {
 html.sans-webgl #page {
   padding-top: calc(var(--logo) + 2 * var(--coin-marge));
 }
+
+/* The falls run behind this copy: a paper-coloured halo keeps it readable. */
+.ch-cascade .texte p { text-shadow: 0 0 4px var(--papier), 0 0 8px var(--papier), 0 0 14px var(--papier), 0 0 22px var(--papier); }
