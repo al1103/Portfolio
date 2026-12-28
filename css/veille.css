@@ -1,0 +1,35 @@
+/* Commun à tous les tableaux. Le tableau tient dans un écran, sans scroll. Chargé après site.css. */
+body{height:100vh;overflow:hidden;cursor:default}
+#page{position:relative;height:100vh}
+
+/* écran vertical : les variables -p remplacent les autres */
+@media (orientation:portrait){
+  .decor{left:var(--x-p, var(--x, 0));top:var(--y-p, var(--y, 0));width:var(--l-p, var(--l, 30vw))}
+  .decor.droite{left:auto;right:var(--x-p, var(--x, 0))}
+}
+
+/* tableau étalé sur plusieurs écrans : les variables -w. Le même seuil que LARGE dans js/veille.js */
+.decor.large{display:none}
+@media (min-aspect-ratio:5/2){
+  .decor{left:var(--x-w, var(--x, 0));top:var(--y-w, var(--y, 0));width:var(--l-w, var(--l, 30vw))}
+  .decor.droite{left:auto;right:var(--x-w, var(--x, 0))}
+  .decor.large{display:block}
+}
+
+/* l'écran principal : sa place dans le tableau (--ex, --ey, --el, --eh : des parts, voir js/veille.js), 1 % de sa hauteur et de sa largeur, la marge */
+#page{--ev:calc(var(--eh, 1)*1vh);--ew:calc(var(--el, 1)*1vw);--marge:calc(4*var(--ev));
+  --gauche:calc(var(--ex, 0)*100vw);--droite:calc((1 - var(--ex, 0) - var(--el, 1))*100vw);--bas:calc((1 - var(--ey, 0) - var(--eh, 1))*100vh)}
+/* alphabet latin (licence OFL) : 900 pour l'heure, 500 pour la signature */
+@font-face{font-family:"Pathway Extreme";font-weight:900;src:url(pathway-900.woff2) format("woff2")}
+@font-face{font-family:"Pathway Extreme";font-weight:500;src:url(pathway-500.woff2) format("woff2")}
+
+/* l'heure : un titre du site (.titre, un pigment dans l'eau), au milieu de l'écran principal. js/heure.js */
+.heure{--t:min(36*var(--ev), 26*var(--ew));position:absolute;left:calc(var(--gauche) + 50*var(--ew));top:calc(var(--ey, 0)*100vh + 50*var(--ev));
+  transform:translate(-50%, -50%);white-space:nowrap;font-size:var(--t);color:var(--pigment-koi)}
+/* variante « coin » : en noir, plus petite (− 30 %, − 35 %, puis − 50 %), en bas à gauche. Le .04em rattrape le vide sous les chiffres */
+.heure.coin{left:calc(var(--gauche) + var(--marge));top:auto;bottom:calc(var(--bas) + var(--marge) - .04em);transform:none;font-size:calc(.2275*var(--t));color:var(--titre)}
+
+/* la signature, en face de l'heure, dans l'encre elle aussi (js/signature.js). Tout suit font-size */
+.signature{position:absolute;right:calc(var(--droite) + var(--marge));bottom:calc(var(--bas) + var(--marge));display:flex;align-items:center;gap:.48em;white-space:nowrap;
+  font:500 max(2.1*var(--ev), 12px)/1 "Pathway Extreme";letter-spacing:normal;text-transform:none}
+.signature img{width:1.62em;height:1.62em;display:block;visibility:hidden}   /* sa place seulement : c'est l'encre qui le montre */
