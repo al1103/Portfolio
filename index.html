@@ -7,6 +7,9 @@
 <title>Bản thử nội bộ</title>
 <link rel="stylesheet" href="css/site.css">
 <style>
+  /* cho bôi đen và copy chữ; mặt nước xung quanh vẫn không chọn được (css/site.css tắt cho cả #page) */
+  #page .titre{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;cursor:text;width:fit-content}
+  #page .titre::selection{background:rgb(0 0 0/.28)}
   section{position:relative;min-height:160vh;display:flex;flex-direction:column;justify-content:center;padding:0 7vw}
   section.d{align-items:flex-end;text-align:right}
   section.m{align-items:center;text-align:center}
