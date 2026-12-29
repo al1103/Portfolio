@@ -1,5 +1,9 @@
 # Ao cá
 
-Một trang tĩnh, mở `index.html` là chạy.
+Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và bốn bức tranh đều được vẽ bằng code, không dùng ảnh.
 
-Vercel đang tắt tự deploy (`vercel.json`).
+- Tranh nằm trong `PAINT`, mỗi bức một hàm.
+- Chỗ đặt núi, đá, sen, thác nằm trong `place()`.
+- Cá mờ hay rõ: chỉnh `clear` trong `DEF`, hoặc kéo thanh **Độ rõ** ở nút **Chỉnh cá**.
+
+Vercel tự deploy khi `main` thay đổi (`vercel.json`).
