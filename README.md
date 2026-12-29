@@ -7,13 +7,15 @@ Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và b
 - Có hai loại cá, đen và đỏ: chọn con chính ở nút **Chỉnh cá**, đổi sắc đỏ ở `RED`.
 - Da cá vẽ trong `koiSkin()`, thác chảy bằng shader `pFalls`.
 - Ao luôn chuyển động. `gentle` (máy xin giảm chuyển động) bỏ sét, tàn lửa, cuộn trượt, thị sai và hiệu ứng hiện chữ; `calm` là khi người xem bấm nút dừng.
-- Cá lớn tránh chữ và đá: `round_()` ở bốn cảnh đầu trên màn hình lớn (`s.words`, `stones`). Ở Tứ bình cá mờ đi (`hang`).
+- Cá lớn chỉ tránh đá và đầu trang (`round_()`, `stones`), còn chữ thì nó bơi xuyên qua. Ở Tứ bình cá mờ đi (`hang`).
+- Chữ, tranh, sen nhòe như mực: `pTear` ghi chỗ nào đang bị cuốn, `pInk`, `pArt`, `pObj` kéo và rửa nét theo đó, `pDye` lấy mực vừa rời ra làm khói. Độ loang của từng bức nằm trong `INKY`.
+- Mở trang bằng bút lông: `opening()` là nhịp thời gian, `pOpen` là tờ giấy trắng và vệt mực, bút vẽ trong `PAINT.but()`. Chỉ chạy khi vào từ đầu trang, chạm hoặc cuộn thì nhanh hơn, không máy nào phải chờ quá 11 giây.
 - Ánh nước: `pool` và `web` trong `pTop`.
 - Bắt đầu bơi: `swim()` cuộn đều tới cuối, `halt()` dừng khi có người chạm.
 - Chỉ ngắm ao: `gaze()` cho một ngày trôi qua trong 400 giây (`HOURS` là giờ và bảng màu), cứ vài nhịp có một việc nhỏ xảy ra. `gz.plan` xếp lại thuyền, nhạn cho mỗi ngày.
 - Âm thanh: `makeSound()` phát bản thu trong `am-thanh/`, chỉ tải khi người xem bấm **Bật tiếng**. Câu đàn nằm trong `PHRASES`. Nguồn và giấy phép ở `am-thanh/nguon.txt`, đừng xoá vì tiếng mưa bắt buộc ghi công.
 - Ẩn chữ: nút `#mute`, lớp `mute` trên `body`.
-- Tốc độ: nhiễu lấy từ một tấm nướng sẵn (`nz`), tranh vẽ trong worker (`studio_`), máy chậm thì `grade()` hạ độ nét chứ không để trễ khung hình.
+- Tốc độ: nhiễu lấy từ một tấm nướng sẵn (`nz`), tranh vẽ trong worker (`studio_`), máy chậm thì bước xuống thang `RUNGS`: tám mức, mỗi mức nhẹ hơn (`lite`) hoặc mềm nét hơn (`quality`). Mức đang dùng nhớ trong `localStorage` (`ao-nhe`). Máy rất yếu chạy đều 30 khung hình một giây.
 - Cánh hoa và tàn lửa: `flurry()`. Gạt bèo: `hand` trong `update()`. Mây: `PAINT.may()`.
 - Nét mực theo chuột: `pen` trong `update()`, tan nhanh hay chậm ở `pDye`. Mực thấm vào cá: `tear` và `run` trong `pKoi`, `pKoiUp`.
 - Đoạn thác kể tích cá chép vượt Vũ Môn: `climb()` đưa cá lên ba bậc theo cuộn trang, `turn()` là lúc hóa rồng.
