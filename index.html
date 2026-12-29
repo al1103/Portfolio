@@ -1011,15 +1011,15 @@ const art={falls:1},SIZE={rocks:[760,560],bamboo:[560,900],lotus:[700,620],hills
 let places=[];
 let studio_=null;                                                  // a worker that paints, so scrolling never waits for a brush; without one the page paints here
 try{const src=SOURCE.split('/*<pain'+'ting*/')[1].split('/*pain'+'ting>*/')[0];if(typeof OffscreenCanvas==='function'&&new OffscreenCanvas(1,1).getContext('2d')){
- studio_=new Worker(URL.createObjectURL(new Blob([`const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},document={createElement:()=>new OffscreenCanvas(1,1)};${src};onmessage=e=>{const c=PAINT[e.data](),d=c.getContext('2d').getImageData(0,0,c.width,c.height);postMessage({n:e.data,w:c.width,h:c.height,px:new Uint8Array(d.data.buffer)},[d.data.buffer])}`],{type:'text/javascript'})));
- studio_.onmessage=e=>{if(!lost)hang_(e.data.n,e.data)};studio_.onerror=e=>{e.preventDefault?.();if(!studio_)return;studio_=null;paintNext()}}}catch{studio_=null}
+ studio_=new Worker(URL.createObjectURL(new Blob([`const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},document={createElement:()=>{const c=new OffscreenCanvas(1,1),g=c.getContext.bind(c);c.getContext=()=>g('2d',{willReadFrequently:true});return c}};${src};onmessage=e=>{const c=PAINT[e.data](),d=c.getContext('2d').getImageData(0,0,c.width,c.height);postMessage({n:e.data,w:c.width,h:c.height,px:new Uint8Array(d.data.buffer)},[d.data.buffer])}`],{type:'text/javascript'})));
+ const rack=[],lift=()=>{const d=rack[0];if(!lost)hang_(d.n,d);rack.shift();if(rack.length)setTimeout(lift,24)};studio_.onmessage=e=>{if(rack.push(e.data)===1)setTimeout(lift)};studio_.onerror=e=>{e.preventDefault?.();if(!studio_)return;studio_=null;paintNext()}}}catch{studio_=null}
 function paintNext(){                                               // one picture per turn, nearest first, so the page never stalls on load
- const need=[...places,{n:'dragon',y:secs[5].top,h:0},{n:'thuyen',y:2e6,h:0},{n:'nhan',y:2e6,h:0},{n:'co',y:2e6,h:0}].filter(p=>!art[p.n]).sort((a,b)=>Math.abs(a.y+a.h/2-cam-H/2)-Math.abs(b.y+b.h/2-cam-H/2))[0];if(!need)return;
- if(studio_)studio_.postMessage(need.n);else{const c=PAINT[need.n]();hang_(need.n,c)}
+ const all=[...places,{n:'dragon',y:secs[5].top,h:0},{n:'thuyen',y:2e6,h:0},{n:'nhan',y:2e6,h:0},{n:'co',y:2e6,h:0}].filter(p=>!art[p.n]).sort((a,b)=>Math.abs(a.y+a.h/2-cam-H/2)-Math.abs(b.y+b.h/2-cam-H/2)),need=all[0];if(!need)return;if(studio_){for(const n of new Set(all.map(p=>p.n)))studio_.postMessage(n);return}
+ const c=PAINT[need.n]();hang_(need.n,c);setTimeout(paintNext,60)
 }
 function hang_(n,c){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(c.px)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,c.w,c.h,0,gl.RGBA,gl.UNSIGNED_BYTE,c.px);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
  for(const[a,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,v);
- art[n]=t;if(calm&&hero)draw();setTimeout(paintNext,60);
+ art[n]=t;if(calm&&hero)draw();
 }
 function place(){
  const k=small?.5:clamp(Math.min(W/1300,H/850),.62,1.15),old=places;
@@ -1060,7 +1060,7 @@ function clock(){
  v=Math.round(v);if(v!==hour){hour=v;$('#clock').textContent=String(v/60|0).padStart(2,'0')+':'+String(v%60).padStart(2,'0')}
  const dark=mood()[0][1]<.45;const st=document.documentElement.style;if(st.getPropertyValue('--c')!==(dark?'#f2f1ed':'#161616')){st.setProperty('--c',dark?'#f2f1ed':'#161616');st.setProperty('--h',dark?'#1c1c1c':'#e6e5e1')}
 }
-const ring=(m,wide,v)=>{const r=m.r*(small?1.17:1.12)+18*S,w=Math.atan2(hero.y-m.y,hero.x-m.x)+.62;const rx=small?Math.min(r*wide,W/2-62):r*wide,ry=small?r*(m===moon?1.3:1.04):Math.min(r*1.04,Math.max(m.r*.74,Math.min(m.y-cam,H-m.y+cam)-142*S)),far=Math.hypot((hero.x-m.x)/rx,(hero.y-m.y)/ry),k=clamp(1-(far-1)*1.1,.45,1.08);return[m.x+Math.cos(w)*rx*k,m.y+Math.sin(w)*ry*k,Math.min(95,v),Math.hypot(hero.x-m.x,hero.y-m.y)<m.r*2?v:2400]};
+const ring=(m,wide,v)=>{const r=m.r*(small?1.17:1.12)+18*S,w=Math.atan2(hero.y-m.y,hero.x-m.x)+.62;const rx=small?Math.min(r*wide,W/2-62):r*wide,ry=m===moon?r*(small?1.3:1.04):small?r*1.04:Math.min(r*1.04,Math.max(m.r*.74,Math.min(m.y-cam,H-m.y+cam)-142*S)),far=Math.hypot((hero.x-m.x)/rx,(hero.y-m.y)/ry),k=clamp(1-(far-1)*1.1,.45,1.08);return[m.x+Math.cos(w)*rx*k,m.y+Math.sin(w)*ry*k,Math.min(95,v),Math.hypot(hero.x-m.x,hero.y-m.y)<m.r*2?v:2400]};
 function goal(dt){
  const i=cur(),s=secs[i],a=(small?s.dataset.m:s.dataset.a);wander+=dt*(gz.on?.17:a==='moon'?.46:.5);
  if(food.length){let b=null,bd=H*.8;for(const f of food){const d=Math.hypot(f.x-hero.x,f.y-hero.y);if(d<bd){bd=d;b=f}}if(b&&hero.g<.5)return[b.x,b.y,80,420]}
