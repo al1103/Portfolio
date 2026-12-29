@@ -181,9 +181,13 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:5
 #tune-color button[aria-pressed=true]{background:var(--ink);color:var(--moon)}
 #tune .solo{display:flex;gap:8px;align-items:center;min-height:40px;margin-bottom:6px;font-weight:600}
 #tune-open{transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .7s}#tune-open.tuck:not(:focus-visible){transform:translateY(80px)}
-.nogl #tune-open{display:none}
+#pause{position:fixed;left:128px;bottom:20px;z-index:6;width:44px;min-height:44px;padding:0;border:0;border-radius:99px;background:var(--moon);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .7s}
+#pause.tuck:not(:focus-visible){transform:translateY(80px)}
+#pause i{width:12px;height:14px;border:solid currentColor;border-width:0 4px}#pause.off i{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor;margin-left:3px}
+.nogl #tune-open,.nogl #pause{display:none}
 </style>
 <button id="tune-open" aria-expanded="false" aria-controls="tune">Chỉnh cá</button>
+<button id="pause" type="button" aria-label="Dừng chuyển động"><i></i></button>
 <div id="tune" hidden>
  <label class="solo"><input type="checkbox" id="tune-solo">Chỉ xem một con cá</label>
  <div id="tune-rows"></div>
@@ -207,21 +211,22 @@ addEventListener('keydown',e=>{last=performance.now();if(zen===2||e.key==='Escap
 for(const n of['wheel','touchmove'])addEventListener(n,e=>{last=performance.now();if(zen&&!e.target.closest?.('#tune'))setZen(0)},{passive:true});
 
 let py=scrollY,to=0;
-addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-py)<8)return;{const hide=y>py&&y>80;$('header').classList.toggle('tuck',hide&&!nav.classList.contains('open'));$('#tune-open').classList.toggle('tuck',hide&&$('#tune').hidden)}py=y},{passive:true});
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-py)<8)return;{const hide=y>py&&y>80;$('header').classList.toggle('tuck',hide&&!nav.classList.contains('open'));$('#tune-open').classList.toggle('tuck',hide&&$('#tune').hidden);$('#pause').classList.toggle('tuck',hide)}py=y},{passive:true});
+const gentle=matchMedia('(prefers-reduced-motion:reduce)').matches;     // the visitor asked for less motion: no lightning, gliding, parallax or fades
+let calm=false,raf=0;try{calm=localStorage.getItem('ao-dung')==='1'}catch{}                  // the pond is paused
 let goalY=null,curY=0,velY=0,pull=60;                    // a damped spring carries the page, so it glides to a stop
 const maxY=()=>document.documentElement.scrollHeight-innerHeight;
-const glide=(y,k=60)=>{if(calm)return scrollTo(0,y);if(goalY===null){curY=scrollY;velY=0}pull=k;goalY=Math.max(0,Math.min(maxY(),y))};
+const glide=(y,k=60)=>{if(gentle||calm)return scrollTo(0,y);if(goalY===null){curY=scrollY;velY=0}pull=k;goalY=Math.max(0,Math.min(maxY(),y))};
 const glideStep=dt=>{if(goalY===null)return;for(let i=0;i<4;i++){velY+=((goalY-curY)*pull-velY*2*Math.sqrt(pull))*dt/4;curY+=velY*dt/4}
  if(Math.abs(goalY-curY)<.4&&Math.abs(velY)<4){curY=goalY;goalY=null}scrollTo({top:Math.round(curY*devicePixelRatio)/devicePixelRatio,behavior:'instant'})};
-if(!calm){
- addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||e.target.closest?.('#tune')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();glide((goalY??scrollY)+e.deltaY*(e.deltaMode===1?34:e.deltaMode===2?innerHeight:1))},{passive:false});
- addEventListener('keydown',e=>{const k={ArrowDown:90,ArrowUp:-90,PageDown:innerHeight*.85,PageUp:-innerHeight*.85,Home:-1e7,End:1e7}[e.key]??(e.key===' '&&e.target===document.body?innerHeight*.85*(e.shiftKey?-1:1):0);
+if(!gentle){
+ addEventListener('wheel',e=>{if(calm||e.ctrlKey||e.shiftKey||e.target.closest?.('#tune')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();glide((goalY??scrollY)+e.deltaY*(e.deltaMode===1?34:e.deltaMode===2?innerHeight:1))},{passive:false});
+ addEventListener('keydown',e=>{if(calm)return;const k={ArrowDown:90,ArrowUp:-90,PageDown:innerHeight*.85,PageUp:-innerHeight*.85,Home:-1e7,End:1e7}[e.key]??(e.key===' '&&e.target===document.body?innerHeight*.85*(e.shiftKey?-1:1):0);
   if(k&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();glide((goalY??scrollY)+k,26)}});
  for(const n of['pointerdown','touchstart'])addEventListener(n,()=>goalY=null,{passive:true});
 }
 const soft=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-4% 0px -7% 0px'});
-if(!calm)$$('.txt>*:not(h1,h2,.panels),figcaption,#moon>*:not(h2)').forEach(e=>{e.classList.add('soft');soft.observe(e)});
+if(!gentle&&!calm)$$('.txt>*:not(h1,h2,.panels),figcaption,#moon>*:not(h2)').forEach(e=>{e.classList.add('soft');soft.observe(e)});
 $$('a[href^="#"]').forEach(a=>a.onclick=e=>{const s=$(a.getAttribute('href')),b=s.querySelector('.txt,#moon').getBoundingClientRect(),h=innerHeight;   // land with the text in view
  e.preventDefault();glide(s.id==='ao'?0:scrollY+(innerWidth>820||s.id==='lien-he'?Math.min(b.top+b.height/2-h/2,b.top-90):b.top-100),7);history.replaceState(null,'',a.getAttribute('href'))});
 
@@ -481,10 +486,12 @@ const pDiv=prog(VQ,N+F+`void main(){o=vec4(.5*(texture(v,uv+vec2(px.x,0)).x-text
 const pPres=prog(VQ,N+F+`void main(){o=vec4((texture(t,uv+vec2(px.x,0)).r+texture(t,uv-vec2(px.x,0)).r+texture(t,uv+vec2(0,px.y)).r+texture(t,uv-vec2(0,px.y)).r-texture(v,uv).r)*.2495,0,0,1);if(!(abs(o.x)<2e4))o.x=0.;}`);
 const pFree=prog(VQ,N+F+`void main(){o=vec4(texture(v,uv).xy-.5*vec2(texture(t,uv+vec2(px.x,0)).r-texture(t,uv-vec2(px.x,0)).r,texture(t,uv+vec2(0,px.y)).r-texture(t,uv-vec2(0,px.y)).r),0,1);}`);
 // ink carried by those currents
-const pDye=prog(VQ,N+`uniform sampler2D t,v;uniform vec2 px,sh,sz;uniform float T,cam,dt;uniform vec4 d[18],k[18];in vec2 uv;out vec4 o;
-void main(){vec2 q=vec2(uv.x*sz.x/sz.y,uv.y-cam)*4.;vec2 fl=(vec2(ns(q+T*.11),ns(q+19.-T*.09))-.5)*9.+(vec2(ns(q*3.4+7.),ns(q*3.4+31.))-.5)*7.;
+const pDye=prog(VQ,N+`uniform sampler2D t,v;uniform vec2 px,sh,sz;uniform float T,cam,dt;uniform vec4 d[18],k[18],seg;uniform vec3 pen,pc;in vec2 uv;out vec4 o;
+void main(){vec2 q=vec2(uv.x*sz.x/sz.y,uv.y-cam)*4.;vec2 fl=(vec2(ns(q+T*.11),ns(q+19.-T*.09))-.5)*20.+(vec2(ns(q*3.4+7.),ns(q*3.4+31.-T*.15))-.5)*26.;
 vec2 p=uv-sh;p-=(texture(v,p).xy+fl)*dt/sz;vec4 c=texture(t,p)*.9+(texture(t,p+vec2(px.x,0))+texture(t,p-vec2(px.x,0))+texture(t,p+vec2(0,px.y))+texture(t,p-vec2(0,px.y)))*.025;c*=exp(-dt*.42);
 for(int i=0;i<18;i++){if(k[i].w<=0.)continue;vec2 e=(uv-d[i].xy)*sz;float a=k[i].w*exp(-dot(e,e)/(d[i].z*d[i].z))*(.35+1.3*ns(e/7.+float(i)*9.+T));c+=vec4(k[i].rgb,1.)*a*max(0.,1.-c.a);}
+if(pen.y>0.){vec2 e=(uv-seg.xy)*sz,b=(seg.zw-seg.xy)*sz;float h=clamp(dot(e,b)/max(dot(b,b),.01),0.,1.),l=length(e-b*h);vec2 g=vec2(uv.x*sz.x,(uv.y-cam)*sz.y);
+ float rr=pen.x*(.55+.9*ns(g/19.+pen.z)),a=pen.y*(1.-smoothstep(rr*.45,rr,l+(ns(g/4.5)-.5)*rr*.9));c=mix(c,vec4(pc,1.),a);}
 o=c.a>=0.&&c.a<4.?c:vec4(0);}`);
 // the fish as ink: a hidden drawing is what the ink keeps gathering back into, while the current pulls it apart
 const pKoi=prog(VQ,N+`uniform sampler2D t,v,f;uniform vec2 px,sh,sz;uniform float T,cam,dt,clear;in vec2 uv;out vec4 o;
@@ -539,6 +546,9 @@ float l=smoothstep(.5,.85,ns(w/240.+vec2(T*.05,-T*.04))*.6+ns(w/120.-vec2(T*.06,
 vec4 d=texture(dye,uv);float a=smoothstep(0.,.9,d.a)*(.7+.5*fb(w/70.));c=c*(1.-a)+d.rgb/max(d.a,.001)*a;
 o=vec4(c,1);}`);
 
+const pWisp=prog(VQ,N+`uniform sampler2D t;uniform vec2 sz;uniform float T,cam;in vec2 uv;out vec4 o;
+void main(){vec2 w=vec2(uv.x,1.-uv.y)*sz+vec2(0.,cam);vec2 j=(vec2(fb(w/27.+T*.04),fb(w/27.+17.-T*.04))-.5)*26.+(vec2(ns(w/5.),ns(w/5.+9.))-.5)*4.;vec4 c=texture(t,uv+j/sz);float g=fb(w/15.);
+float a=max(smoothstep(.42,.78,c.a+(g-.5)*.35),smoothstep(.03,.6,c.a)*(.25+.75*g)*.8);o=vec4(c.rgb/max(c.a,.001)*a,a);}`);
 const pFish=prog(`#version 300 es
 in vec4 p;in float q;uniform vec2 res,off;uniform float cam;out vec2 uv;flat out float k;out vec2 w;
 void main(){uv=p.zw;k=q;vec2 s=p.xy+off-vec2(0,cam);w=s;gl_Position=vec4(s.x/res.x*2.-1.,1.-s.y/res.y*2.,0,1);}`,
@@ -575,11 +585,13 @@ const pTop=prog(VQ,N+`uniform sampler2D t,r;uniform vec2 res,px;uniform float T,
 void main(){vec2 s=vec2(uv.x,1.-uv.y)*res;vec2 w=vec2(s.x,s.y+cam);
 vec2 n=vec2(texture(r,uv-vec2(px.x,0)).r-texture(r,uv+vec2(px.x,0)).r,texture(r,uv-vec2(0,px.y)).r-texture(r,uv+vec2(0,px.y)).r);
 vec2 a=vec2(sin(w.y/61.+T*.9+sin(w.x/93.+T*.5)*1.3),cos(w.x/71.-T*.8+sin(w.y/83.)*1.4));
-vec2 m=n*34.+a*1.6;m+=(vec2(ns(w/16.),ns(w/16.+7.))-.5)*2.2;
+vec2 wp=w+a*9.;float s1=ns(wp/vec2(118.,52.)+vec2(T*.10,-T*.16)),s2=ns(wp/vec2(74.,38.)+vec2(-T*.13,T*.12)+9.),web=pow(1.-abs(s1-s2),9.),sw=s1+s2-1.;
+vec2 m=n*46.+a*2.2+vec2(s1-.5,s2-.5)*9.;m+=(vec2(ns(w/16.),ns(w/16.+7.))-.5)*2.2;
 vec2 at=uv+vec2(m.x,m.y)/res;vec3 c=texture(t,at).rgb*.28,bl=vec3(0);float sp=.6+1.5*ns(w/42.+3.),ro=h1(floor(w))*6.283;            // ink soaking into paper: uneven, soft
 for(int i=0;i<8;i++){float an=ro+float(i)*2.4;vec2 o=vec2(cos(an),sin(an))*sqrt((float(i)+.5)/8.);c+=texture(t,at+o*.95/res).rgb*.09;bl+=texture(t,at+o*sp*1.7/res).rgb*.125;}
 c=mix(c,min(c,bl),.4);c=mix(c,bl,.12);
-float l=dot(n,vec2(-.7,.7));c+=glint*clamp(l,0.,1.)*.62;c*=1.-clamp(-l,0.,.5)*.42;
+float l=dot(n,vec2(-.7,.7));c+=glint*min(clamp(l,0.,1.)*1.1,.5);c*=1.-clamp(-l*1.2,0.,.5)*.8;
+{float nt=smoothstep(.5,.25,bgl);c*=.965+sw*.11+web*.075;c+=glint*web*mix(.03,.06,nt)*(.4+.9*ns(w/210.+T*.05));}
 vec2 q=s-mo.xy+vec2(n.x,-n.y)*42.+a*1.6;float d=length(q)/mo.z;
 if(d<3.){float dry=smoothstep(.1,.84,dot(c,vec3(.333))/bgl);float bl=fb(q/mo.z*1.9+5.);float e=d+(fb(q/mo.z*5.)-.5)*.035;
  vec3 mc=vec3(.945,.943,.93)*(1.-.2*smoothstep(.42,.7,bl))*(1.-.09*smoothstep(.7,1.,d))+clamp(l,0.,1.)*.2;
@@ -803,7 +815,7 @@ const pal=[ // top wash, bottom wash, drifting light, light on things, shine on 
  [hex('#262626'),hex('#0f0f0f'),.015,[.9,.9,.9],[.7,.7,.7],0],
  [hex('#9d9c98'),hex('#b8b7b3'),.03,[.98,.98,.98],[.9,.9,.9],1]];
 const lerpP=(a,b,t)=>a.map((v,i)=>Array.isArray(v)?v.map((x,j)=>mix(x,b[i][j],t)):mix(v,b[i],t));
-let step_=.016,stir=[],hero,shoal=[],food=[],drops=[],stain=[],zenA=0,T=0,hover=null,ptr={x:-1e4,y:-1e4,m:0},prog01=0,wander=0;
+let pen={x0:0,y0:0,x1:0,y1:0,r:0,a:0,on:false},step_=.016,stir=[],hero,shoal=[],food=[],drops=[],stain=[],zenA=0,T=0,hover=null,ptr={x:-1e4,y:-1e4,m:0},prog01=0,wander=0;
 const skin=koiSkin();
 const art={falls:1},SIZE={rocks:[760,560],bamboo:[560,900],lotus:[700,620],hills:[1600,560],falls:[760,1980],xuan:[460,780],ha:[460,780],thu:[460,780],dong:[460,780]};
 let places=[];
@@ -863,10 +875,10 @@ function goal(dt){
 let night_=0,bolt=0,boltX=0;
 function update(dt){
  T+=dt;stain=[];stir=[];step_=dt;night_=mood()[5];zenA+=((zen?1:0)-zenA)*Math.min(1,dt*2.6);
- for(const i of inks){const c=i.y+i.hh/2-cam,on=c>-i.hh*.1&&c<H*.93;i.rv+=((on?1:0)-i.rv)*Math.min(1,dt*(on?1.15:2.2));if(calm)i.rv=1}
+ for(const i of inks){const c=i.y+i.hh/2-cam,on=c>-i.hh*.1&&c<H*.93;i.rv+=((on?1:0)-i.rv)*Math.min(1,dt*(on?1.15:2.2));if(calm||gentle)i.rv=1}
  for(const p of places){const c=p.y+p.h/2-cam,on=art[p.n]&&c>-p.h*.4&&c<H+p.h*(p.soak?.12:.4);p.rv=calm?(art[p.n]?1:0):p.rv+((on?1:0)-p.rv)*Math.min(1,dt*(on?p.soak?.75:1.6:1.2))}
  climb();const a=secs[5].top+secs[5].h-H,m=cam+H/2,g=turn(),was=hero.g;
- hero.g+=(g-hero.g)*Math.min(1,dt*2.2);if(hero.g<.004)hero.g=0;if(was<.3&&hero.g>=.3&&!calm&&cur()===5){bolt=1;boltX=clamp(hero.x+W*.05,W*.2,W*.9)}bolt=Math.max(0,bolt-dt*.85);
+ hero.g+=(g-hero.g)*Math.min(1,dt*2.2);if(hero.g<.004)hero.g=0;if(was<.3&&hero.g>=.3&&!calm&&!gentle&&cur()===5){bolt=1;boltX=clamp(hero.x+W*.05,W*.2,W*.9)}bolt=Math.max(0,bolt-dt*.85);
  const grow=ss(0,a,m);hero.L=mix(mix(430,540,grow),small?1500:1720,hero.g)*S;hero.W=mix(mix(47,58,grow),small?34:41,hero.g)*S;
  if(Math.abs(hero.y-cam-H/2)>H*2.4){const up=hero.y<cam;hero.x=W*(cur()===6?.98:.5);hero.y=cam+(up?-H*.25:H*1.25);hero.a=up?1.57:-1.57;hero.v=500;hero.reset()}
  hero.step(dt,...goal(dt));
@@ -889,8 +901,12 @@ function update(dt){
    if(ink[j]){const e=P[Math.max(0,i-2)],h=Math.hypot(p[0]-e[0],p[1]-e[1])||1,z=Math.sin(T*2.3+j*2.1+f.sd)*f.W*mix(.15,1.15,u);stain.push([p[0]-(p[1]-e[1])/h*z,p[1]+(p[0]-e[0])/h*z,f.W*.2+2,clamp(ink[j]*(.5+l*.007)*dt*60,0,.2)*f.life,dk?[.66,.66,.65]:[.07,.07,.07]])}})};
  wake(hero,[.06,.22,.4,.58,.74,.9],[0,.004,0,.012,.02,.02]);
  shoal.forEach((f,i)=>wake(f,[.25,.85],i<4?[0,.007]:[0,0]));
- if(ptr.m>.03){stir.push([ptr.x,ptr.y+cam,34,ptr.dx||0,ptr.dy||0,.3*ptr.m]);stain.push([ptr.x,ptr.y+cam,9,.07*ptr.m,dk?[.75,.75,.74]:[.08,.08,.08]])}
- if(rnd()<dt*.35)ripple(rnd()*W,cam+rnd()*H,11,.45);
+ if(ptr.m>.03){stir.unshift([ptr.x,ptr.y+cam,30,(ptr.dx||0)*.7,(ptr.dy||0)*.7,.55*ptr.m])}
+ if(ptr.x>-1e3){const l=pen.on?Math.hypot(ptr.x-pen.x1,ptr.y-pen.y1):0;                                            // slow hand: broad wet stroke, quick hand: thin dry one
+  if(!pen.on||l>420){pen.x1=ptr.x;pen.y1=ptr.y;pen.on=true}
+  else if(l>.7){const v=l/Math.max(dt,.008);pen.x0=pen.x1;pen.y0=pen.y1;pen.x1=ptr.x;pen.y1=ptr.y;pen.r=(small?.8:1)*mix(19,8,ss(80,1700,v));pen.a=mix(.95,.72,ss(200,1800,v))*(under_(ptr.x,ptr.y+cam)?.4:1)}}
+ else pen.on=false;
+ if(rnd()<dt*.8)ripple(rnd()*W,cam+rnd()*H,rnd(10,16),.6);
  {const s3=secs[3],s4=secs[4],s6=secs[6],y=cam+H/2,target=solo?0:ss(s3.top+s3.h*.1,s4.top+s4.h*.3,y)*(1-ss(s6.top-H*.3,s6.top+H*.3,y))*TUNE.rain;
   wet_+=(target-wet_)*Math.min(1,dt*1.4);for(let n=wet_*dt*26;n>0;n--)if(rnd()<n)ripple(rnd()*W,cam+rnd()*H,rnd(7,13),rnd(.2,.5));
   for(const d of drips){d.y+=dt*d.v*1.25;if(d.y>1){d.y-=1;d.x=rnd()}}}
@@ -918,10 +934,10 @@ function draw(){
   set(pCurl,v1,v0);go();[v0,v1]=[v1,v0];set(pDiv,dv,v0);go();
   for(let i=0;i<14;i++){set(pPres,p1,dv,p0);go();[p0,p1]=[p1,p0]}
   set(pFree,v1,v0,p0);go();[v0,v1]=[v1,v0];
-  u=set(pDye,d1,v0,d0);[d,k]=pack(stain,q=>[...q[4],q[3]]);gl.uniform2f(u.px,1/d0.w,1/d0.h);gl.uniform2f(u.sh,0,shift);gl.uniform1f(u.T,T);gl.uniform1f(u.cam,cam/ch);gl.uniform4fv(u.d,d);gl.uniform4fv(u.k,k);go();[d0,d1]=[d1,d0];
+  u=set(pDye,d1,v0,d0);[d,k]=pack(stain,q=>[...q[4],q[3]]);gl.uniform2f(u.px,1/d0.w,1/d0.h);gl.uniform2f(u.sh,0,shift);gl.uniform1f(u.T,T);gl.uniform1f(u.cam,cam/ch);gl.uniform4fv(u.d,d);gl.uniform4fv(u.k,k);gl.uniform3f(u.pen,pen.r,pen.a,T*.6);gl.uniform4f(u.seg,pen.x0/cw,1-pen.y0/ch,pen.x1/cw,1-pen.y1/ch);gl.uniform3fv(u.pc,A[0]<.45?[.8,.8,.79]:[.045,.045,.045]);pen.a=0;go();[d0,d1]=[d1,d0];
  }
  const scenery=deep=>{if(solo)return;const u=use(pArt);gl.bindVertexArray(quad);gl.uniform2f(u.res,cw,ch);gl.uniform2f(u.px,1/r0.w,1/r0.h);gl.uniform1f(u.T,calm?0:T);tex(u.r,1,r0.t);
-  for(const a of places){const y=a.y+(a.deep&&!calm?(cam+ch/2-a.mid)*.22:0);if(!!(a.deep||a.back)!==!!deep||!art[a.n]||a.rv<.01||y+a.h<cam||y>cam+ch)continue;
+  for(const a of places){const y=a.y+(a.deep&&!calm&&!gentle?(cam+ch/2-a.mid)*.22:0);if(!!(a.deep||a.back)!==!!deep||!art[a.n]||a.rv<.01||y+a.h<cam||y>cam+ch)continue;
    if(a.n==='falls'){const f=use(pFalls);gl.uniform2f(f.res,cw,ch);gl.uniform4f(f.b,a.x,y-cam,a.w,a.h);gl.uniform1f(f.T,calm?0:T);gl.uniform1f(f.al,a.al*a.rv*(1-zenA*.5));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);use(pArt);continue}
    tex(u.t,0,art[a.n]);gl.uniform4f(u.b,a.x,y-cam,a.w,a.h);gl.uniform1f(u.sway,calm?0:a.sway);gl.uniform1f(u.bend,a.bend);gl.uniform1f(u.flip,a.flip);gl.uniform1f(u.night,a.night);gl.uniform1f(u.rv,a.rv);gl.uniform1f(u.al,(a.al??1)*(1-zenA*(a.soak?1:.5)));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
  // under water
@@ -930,6 +946,7 @@ function draw(){
  gl.bindFramebuffer(gl.FRAMEBUFFER,under.b);gl.viewport(0,0,cv.width,cv.height);u=use(pCopy);tex(u.t,0,bed.t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  scenery(1);
+ if(canFloat&&!calm){u=use(pWisp);gl.bindVertexArray(quad);tex(u.t,0,d0.t);gl.uniform2f(u.sz,cw,ch);gl.uniform1f(u.T,T);gl.uniform1f(u.cam,cam);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  const mid=A.map((v,i)=>(v+B[i])/2),seen=(solo?[]:things).filter(t=>t.y+t.r*1.6>cam&&t.y-t.r*1.6<cam+ch);
  const obj=(t,sha,ox,oy)=>{const w=calm?0:1,bx=Math.sin(T*.5+t.s)*3*w,by=Math.cos(T*.43+t.s)*3*w;gl.uniform2f(u.c,t.x+bx+ox,t.y+by-cam+oy);gl.uniform1f(u.r,t.r);gl.uniform1f(u.ang,t.a+Math.sin(T*.2+t.s)*.08*w);gl.uniform1f(u.kind,t.k);gl.uniform1f(u.sd,t.s);gl.uniform1f(u.sha,sha);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
  u=use(pObj);gl.uniform2f(u.res,cw,ch);gl.uniform3fv(u.tint,mid);gl.uniform3fv(u.light,li);gl.uniform1f(u.T,T);
@@ -975,7 +992,7 @@ function frame(t){
  if(!zen&&t-last>150000)setZen(2);
  update(dt);clock();draw();
  if(raw<.2&&++frames>30){slow=slow*.95+raw*.05;if(slow>.03&&quality>.55&&frames>90){quality*=.75;frames=0;slow=0;size();draw()}}   // drop resolution on slow devices
- if(!calm)requestAnimationFrame(frame);
+ if(!calm)raf=requestAnimationFrame(frame);
 }
 function still(){hero.ch=null;cam=scrollY;prevCam=cam;const m=cur();hero.g=turn();T=8;wander=.4;
  for(let i=0;i<260;i++)update(.03);drops=[];clock();draw()}
@@ -984,13 +1001,15 @@ function resize(){const w=innerWidth;const first=!hero,fresh=first||w!==cv.lw||M
 resize();
 new ResizeObserver(()=>resize()).observe(document.body);addEventListener('resize',resize);
 Promise.all([document.fonts?.load('700 40px Charm','Ưaộ'),document.fonts?.ready]).catch(()=>{}).then(()=>{resize();settled=true});
-if(calm)addEventListener('scroll',still,{passive:true});else requestAnimationFrame(frame);
+addEventListener('scroll',()=>{if(calm)still()},{passive:true});if(!calm)raf=requestAnimationFrame(frame);
+{const b=$('#pause'),show=()=>{b.classList.toggle('off',calm);b.setAttribute('aria-label',calm?'Cho ao chuyển động':'Dừng chuyển động');b.title=b.getAttribute('aria-label')};show();
+ b.onclick=()=>{calm=!calm;try{localStorage.setItem('ao-dung',calm?'1':'0')}catch{}show();cancelAnimationFrame(raf);goalY=null;if(!calm){t0=performance.now();cam=prevCam=scrollY;raf=requestAnimationFrame(frame)}}}
 paintNext();
 cv.addEventListener('webglcontextlost',()=>{flat();document.documentElement.classList.remove('gl')});
 
 addEventListener('pointermove',e=>{if(zen===2&&Math.hypot(e.movementX,e.movementY)>2)setZen(0);last=performance.now();
- const d=Math.hypot(e.clientX-ptr.x,e.clientY-ptr.y);{const h=Math.max(8,e.timeStamp-(ptr.t||0))/1000;if(d<400){ptr.dx=clamp((e.clientX-ptr.x)/h,-600,600);ptr.dy=clamp((e.clientY-ptr.y)/h,-600,600)}ptr.t=e.timeStamp}ptr.x=e.clientX;ptr.y=e.clientY;ptr.m=Math.min(1,ptr.m+d/60);if(d>5&&d<400)ripple(ptr.x,ptr.y+cam,17,Math.min(.24,d*.007))},{passive:true});
-addEventListener('pointerleave',()=>{ptr.x=-1e4});
+ const d=Math.hypot(e.clientX-ptr.x,e.clientY-ptr.y);{const h=Math.max(8,e.timeStamp-(ptr.t||0))/1000;if(d<400){ptr.dx=clamp((e.clientX-ptr.x)/h,-600,600);ptr.dy=clamp((e.clientY-ptr.y)/h,-600,600)}ptr.t=e.timeStamp}ptr.x=e.clientX;ptr.y=e.clientY;ptr.m=Math.min(1,ptr.m+d/60);if(d>5&&d<400)ripple(ptr.x,ptr.y+cam,15,Math.min(.42,d*.014))},{passive:true});
+for(const n of['pointerleave','pointercancel'])document.documentElement.addEventListener(n,()=>{ptr.x=-1e4});addEventListener('pointerup',e=>{if(e.pointerType==='touch')ptr.x=-1e4});
 addEventListener('click',e=>{last=performance.now();if(zen===2)return setZen(0);if(e.target.closest('a,button,nav,#tune'))return;
  const y=e.clientY+scrollY;ripple(e.clientX,y,26,.85);for(let i=0;i<5;i++)food.push({x:e.clientX+rnd(-34,34),y:y+rnd(-34,34),t:14});food=food.slice(-40);if(calm)still()});
 {const F=[['speed','Tốc độ bơi',.4,1.8],['freq','Nhịp quẫy đuôi',.4,2],['bend','Độ uốn thân',.3,2],['wave','Số khúc uốn',2.5,9],['soft','Độ mềm',.5,2.5],['tail','Độ xòe đuôi',.5,1.8],['fin','Cỡ vây',.4,1.8],['clear','Độ rõ',0,1],['rain','Mưa',0,2]],panel=$('#tune'),open=$('#tune-open'),one=$('#tune-solo');
