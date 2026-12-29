@@ -5,6 +5,7 @@ Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và b
 - Tranh nằm trong `PAINT`, mỗi bức một hàm.
 - Chỗ đặt núi, đá, sen, thác nằm trong `place()`.
 - Có hai loại cá, đen và đỏ: chọn con chính ở nút **Chỉnh cá**, đổi sắc đỏ ở `RED`.
+- Da cá vẽ trong `koiSkin()`, thác chảy bằng shader `pFalls`.
 - Đoạn thác kể tích cá chép vượt Vũ Môn: `climb()` đưa cá lên ba bậc theo cuộn trang, `turn()` là lúc hóa rồng.
 - Cá mờ hay rõ: chỉnh `clear` trong `DEF`, hoặc kéo thanh **Độ rõ** ở nút **Chỉnh cá**.
 
