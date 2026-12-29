@@ -8,7 +8,7 @@ Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và b
 - Da cá vẽ trong `koiSkin()`, thác chảy bằng shader `pFalls`.
 - Ao luôn chuyển động. `gentle` (máy xin giảm chuyển động) bỏ sét, tàn lửa, cuộn trượt, thị sai và hiệu ứng hiện chữ; `calm` là khi người xem bấm nút dừng.
 - Cá lớn chỉ tránh đá và đầu trang (`round_()`, `stones`), còn chữ thì nó bơi xuyên qua. Ở Tứ bình cá mờ đi (`hang`).
-- Chữ, tranh, sen nhòe như mực: `pTear` ghi chỗ nào đang bị cuốn, `pInk`, `pArt`, `pObj` kéo và rửa nét theo đó, `pDye` lấy mực vừa rời ra làm khói. Độ loang của từng bức nằm trong `INKY`.
+- Chữ, tranh, sen nhòe như mực: `pTear` ghi chỗ nào đang bị cuốn, `pInk`, `pArt`, `pObj` kéo và rửa nét theo đó, `pDye` lấy mực vừa rời ra làm khói. Độ loang của từng bức nằm trong `INKY`. Tựa đề luôn giữ hình chữ để đọc được, chỉ mềm viền và nhả khói (`wash`), còn chữ nhỏ là chữ thường, không nhòe.
 - Mở trang bằng bút lông: `opening()` là nhịp thời gian, `pOpen` là tờ giấy trắng và vệt mực, bút vẽ trong `PAINT.but()`. Chỉ chạy khi vào từ đầu trang, chạm hoặc cuộn thì nhanh hơn, không máy nào phải chờ quá 11 giây.
 - Ánh nước: `pool` và `web` trong `pTop`.
 - Bắt đầu bơi: `swim()` cuộn đều tới cuối, `halt()` dừng khi có người chạm.
