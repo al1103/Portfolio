@@ -13,8 +13,9 @@ Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và b
 - Chỉ ngắm ao: `gaze()` cho một ngày trôi qua trong 400 giây (`HOURS` là giờ và bảng màu), cứ vài nhịp có một việc nhỏ xảy ra. `gz.plan` xếp lại thuyền, nhạn cho mỗi ngày.
 - Âm thanh: `makeSound()` phát bản thu trong `am-thanh/`, chỉ tải khi người xem bấm **Bật tiếng**. Câu đàn nằm trong `PHRASES`. Nguồn và giấy phép ở `am-thanh/nguon.txt`, đừng xoá vì tiếng mưa bắt buộc ghi công.
 - Ẩn chữ: nút `#mute`, lớp `mute` trên `body`.
+- Tốc độ: nhiễu lấy từ một tấm nướng sẵn (`nz`), tranh vẽ trong worker (`studio_`), máy chậm thì `grade()` hạ độ nét chứ không để trễ khung hình.
 - Cánh hoa và tàn lửa: `flurry()`. Gạt bèo: `hand` trong `update()`. Mây: `PAINT.may()`.
-- Nét mực theo chuột: `pen` trong `update()`, tan nhanh hay chậm ở `pDye`.
+- Nét mực theo chuột: `pen` trong `update()`, tan nhanh hay chậm ở `pDye`. Mực thấm vào cá: `tear` và `run` trong `pKoi`, `pKoiUp`.
 - Đoạn thác kể tích cá chép vượt Vũ Môn: `climb()` đưa cá lên ba bậc theo cuộn trang, `turn()` là lúc hóa rồng.
 - Cá mờ hay rõ: chỉnh `clear` trong `DEF`, hoặc kéo thanh **Độ rõ** ở nút **Chỉnh cá**.
 
