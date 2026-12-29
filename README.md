@@ -10,6 +10,7 @@ Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và b
 - Cá lớn tránh chữ: `round_()`, khung chữ của mỗi cảnh là `s.words`.
 - Ánh nước: `pool` và `web` trong `pTop`.
 - Bắt đầu bơi: `swim()` cuộn đều tới cuối, `halt()` dừng khi có người chạm.
+- Chỉ ngắm ao: `gaze()` cho một ngày trôi qua trong 400 giây (`HOURS` là giờ và bảng màu), cứ vài nhịp có một việc nhỏ xảy ra. `makeSound()` tạo tiếng nước, mưa, dế và đàn, chỉ kêu khi người xem bật.
 - Cánh hoa và tàn lửa: `flurry()`. Gạt bèo: `hand` trong `update()`. Mây: `PAINT.may()`.
 - Nét mực theo chuột: `pen` trong `update()`, tan nhanh hay chậm ở `pDye`.
 - Đoạn thác kể tích cá chép vượt Vũ Môn: `climb()` đưa cá lên ba bậc theo cuộn trang, `turn()` là lúc hóa rồng.
