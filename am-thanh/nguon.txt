@@ -1,0 +1,15 @@
+Nguồn âm thanh của trang Ao cá
+(Các bản thu đã được cắt ngắn, chỉnh to nhỏ và lọc bớt tạp âm.)
+
+dan-tranh.mp3   Đàn tranh và chiêng: Versilian Community Sample Library (VCSL), Versilian Studios.
+                CC0 1.0. https://github.com/sgossner/VCSL
+                Các câu đàn do trang tự ghép từ từng nốt, không phải một bản nhạc có sẵn.
+mua.mp3         "rain ambience", alex36917.
+                CC BY 4.0 (https://creativecommons.org/licenses/by/4.0). https://freesound.org/people/alex36917/sounds/524605/
+suoi.mp3        Tiếng suối, gluckose. CC0. https://freesound.org/people/gluckose/sounds/333987/
+chim.mp3        Tiếng chim, kvgarlic. CC0. https://freesound.org/people/kvgarlic/sounds/156826/
+gio.mp3         Tiếng gió, felix.blume. CC0. https://freesound.org/people/felix.blume/sounds/217506/
+mai-cheo.mp3    Tiếng thuyền, Falcet. CC0. https://freesound.org/people/Falcet/sounds/439365/
+de.mp3          Tiếng dế đêm, Lisa Redfern. Public Domain. https://soundbible.com/2083-Crickets-Chirping-At-Night.html
+
+Bản suối, chim, gió, thuyền, mưa và dế lấy qua ứng dụng Blanket (https://github.com/rafaelmardojai/blanket).
