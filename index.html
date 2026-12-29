@@ -25,7 +25,7 @@ body{margin:0;color:var(--ink);font:400 17px/1.6 "Be Vietnam Pro",system-ui,sans
 h1,h2,.brand,.time{font-family:Charm,"Be Vietnam Pro",cursive;font-weight:700;line-height:1.16}
 h1,h2{margin:0;text-wrap:balance}
 h1{font-size:clamp(3.1rem,8.2vw,6.8rem);line-height:1.08}h2{font-size:clamp(2.5rem,5.8vw,4.7rem)}
-.gl h1,.gl h2{color:transparent}.gl .txt p,.gl figcaption,.gl .txt p *,.gl figcaption *{transition:color .16s,opacity 1.5s ease,filter 1.7s ease,transform 1.9s cubic-bezier(.2,.7,.2,1)}.gl .damp,.gl .damp *{color:transparent!important;text-shadow:none!important}.gl ::selection{background:rgb(120 120 120/.35)}
+.gl h1,.gl h2{color:transparent}.gl h1::selection,.gl h2::selection,.gl h1 *::selection,.gl h2 *::selection{background:none!important}.gl ::selection{background:rgb(120 120 120/.35)}
 .soft{opacity:0;filter:blur(9px);transform:translateY(14px);transition:opacity 1.5s ease,filter 1.7s ease,transform 1.9s cubic-bezier(.2,.7,.2,1)}.soft.in{opacity:1;filter:none;transform:none}
 p{margin:0;max-width:34em;text-wrap:pretty}
 a{color:inherit}
@@ -595,14 +595,14 @@ const pFree=prog(VQ,N+F+`void main(){o=vec4(texture(v,uv).xy-.5*vec2(texture(t,u
 const pTear=prog(VQ,N+`uniform sampler2D v,t,f;uniform vec2 sh,sz;uniform float dt;in vec2 uv;out vec4 o;
 void main(){vec2 p=uv-sh,c=texture(v,uv).xy;float sp=length(c),body=smoothstep(.15,.7,textureLod(f,uv,3.).a);vec4 e=texture(t,p-c*dt/sz);if(any(notEqual(p,clamp(p,0.,1.))))e=vec4(0);
  float k=smoothstep(70.,430.,sp)*5.5+body*smoothstep(14.,80.,sp)*3.4;
- e.xy=(e.xy+c*dt*(1.+body*.8)*smoothstep(8.,60.,sp))*exp(-dt*1.7);float l=length(e.xy);e.xy*=min(1.,80./max(l,1.));e.z+=(1.-e.z)*(1.-exp(-k*dt))-e.z*(1.-exp(-dt*1.25));
+ e.xy=(e.xy+c*dt*(1.+body*.8)*smoothstep(8.,60.,sp))*exp(-dt*2.3);float l=length(e.xy);e.xy*=min(1.,80./max(l,1.));e.z+=(1.-e.z)*(1.-exp(-k*dt))-e.z*(1.-exp(-dt*1.9));
  o=e.z>=0.&&e.z<1.01&&l<9e3?vec4(e.xyz,k):vec4(0);}`);
 // ink carried by those currents
 const pDye=prog(VQ,N+`uniform sampler2D t,v,e,s;uniform vec2 px,sh,sz;uniform float T,cam,dt;uniform vec4 d[18],k[18],seg;uniform vec3 pen,pc;in vec2 uv;out vec4 o;
 void main(){vec2 q=vec2(uv.x*sz.x/sz.y,uv.y-cam)*4.;vec2 fl=(vec2(ns(q+T*.11),ns(q+19.-T*.09))-.5)*20.+(vec2(ns(q*3.4+7.),ns(q*3.4+31.-T*.15))-.5)*26.;
-vec2 p=uv-sh;p-=(texture(v,p).xy+fl)*dt/sz;vec4 c=vec4(0);if(all(equal(p,clamp(p,0.,1.))))c=texture(t,p)*.9+(texture(t,p+vec2(px.x,0))+texture(t,p-vec2(px.x,0))+texture(t,p+vec2(0,px.y))+texture(t,p-vec2(0,px.y)))*.025;c*=exp(-dt*.3);
+vec2 p=uv-sh;p-=(texture(v,p).xy+fl)*dt/sz;vec4 c=vec4(0);if(all(equal(p,clamp(p,0.,1.))))c=texture(t,p)*.9+(texture(t,p+vec2(px.x,0))+texture(t,p-vec2(px.x,0))+texture(t,p+vec2(0,px.y))+texture(t,p-vec2(0,px.y)))*.025;c*=exp(-dt*.42);
 for(int i=0;i<18;i++){if(k[i].w<=0.)continue;vec2 e=(uv-d[i].xy)*sz;float a=k[i].w*exp(-dot(e,e)/(d[i].z*d[i].z))*(.35+1.3*ns(e/7.+float(i)*9.+T));c+=vec4(k[i].rgb,1.)*a*max(0.,1.-c.a);}
-{float k=texture(e,uv).w;if(k>.05){vec4 q=texture(s,uv);c+=q*min(.9,k*dt*1.5)*(.3+1.4*ns(vec2(uv.x*sz.x,(uv.y-cam)*sz.y)/19.))*max(0.,.62-c.a);}}       // letters, leaves and stones give their ink to the water
+{float k=texture(e,uv).w;if(k>.05){vec4 q=texture(s,uv);c+=q*min(.9,k*dt*1.5)*(.3+1.4*ns(vec2(uv.x*sz.x,(uv.y-cam)*sz.y)/19.))*max(0.,.46-c.a);}}       // letters, leaves and stones give their ink to the water
 if(pen.y>0.){vec2 e=(uv-seg.xy)*sz,b=(seg.zw-seg.xy)*sz;float h=clamp(dot(e,b)/max(dot(b,b),.01),0.,1.),l=length(e-b*h);vec2 g=vec2(uv.x*sz.x,(uv.y-cam)*sz.y);
  float rr=pen.x*(.55+.9*ns(g/19.+pen.z)),a=pen.y*(1.-smoothstep(rr*.45,rr,l+(ns(g/4.5)-.5)*rr*.9));c=mix(c,vec4(pc,1.),a);}
 o=c.a>=0.&&c.a<4.?c:vec4(0);}`);
@@ -814,23 +814,24 @@ const pCopy=prog(VQ,`#version 300 es
 precision highp float;uniform sampler2D t;in vec2 uv;out vec4 o;void main(){o=texture(t,uv);}`);
 const pInk=prog(`#version 300 es
 in vec2 p;uniform vec2 res;uniform vec4 b;out vec2 q;out vec2 uv;void main(){q=p*.5+.5;vec2 g=vec2(80.)/b.zw,k=vec2(q.x,1.-q.y)*(1.+2.*g)-g,v=b.xy+k*b.zw;q=k;vec2 c=vec2(v.x/res.x*2.-1.,1.-v.y/res.y*2.);uv=c*.5+.5;gl_Position=vec4(c,0,1);}`,
-N+`uniform sampler2D t,r,v,e;uniform float sm;uniform vec2 px;uniform vec4 b;uniform vec3 col;uniform float rv,T,al;in vec2 q,uv;out vec4 o;
+N+`uniform sampler2D t,r,v,e;uniform vec2 px;uniform vec4 b;uniform vec3 col;uniform float rv,T,al;in vec2 q,uv;out vec4 o;
 void main(){vec2 n=vec2(texture(r,uv-vec2(px.x,0)).r-texture(r,uv+vec2(px.x,0)).r,texture(r,uv-vec2(0,px.y)).r-texture(r,uv+vec2(0,px.y)).r);
 vec2 w=q*b.zw;float en=length(n);vec2 a=vec2(sin(w.y/52.+T*.8+w.x/140.),cos(w.x/67.-T*.7));
-vec4 ez=texture(e,uv);vec2 D=vec2(ez.x,-ez.y)*.5;float dl=length(D),gr=length(vec4(dFdx(D),dFdy(D)));vec2 m=clamp(vec2(n.x,-n.y)*48.,-9.,9.)*(1.-.6*sm)+a*(.7*(1.-sm)+9.*(1.-rv));D+=(vec2(fb(w/23.+T*.1),fb(w/23.+9.))-.5)*min(22.,dl*.5+ez.z*12.);float lod=(1.-rv)*5.+clamp(en*9.-.25,0.,2.6)*(1.-.5*sm)+min(3.,log2(1.+gr*2.5))+ez.z*1.6*(1.-.6*sm);
-float s=textureLod(t,q+m/b.zw,lod).a;float wt=fb(w/34.);if(dl>1.5||ez.z>.02){s=0.;for(int i=0;i<5;i++)s+=textureLod(t,q+(m-D*(float(i)*.25))/b.zw,lod).a*(.12+.04*float(i));s*=1.-.96*smoothstep(-.16,.3,ez.z-(wt*.8+.04));}                                  // dragged letters: a streak from where they were to where the water has them
+vec4 ez=texture(e,uv);vec2 D=vec2(ez.x,-ez.y)*.45;float dl=length(D),wt=fb(w/34.),wash=smoothstep(-.1,.4,ez.z-wt*.5);vec2 m=clamp(vec2(n.x,-n.y)*30.,-5.,5.)+a*(.7+9.*(1.-rv));
+float lod=(1.-rv)*5.+clamp(en*6.-.25,0.,1.1)+1.5*wash,s=textureLod(t,q+(m-D*min(1.,5./max(dl,.01)))/b.zw,lod).a*(1.-.26*wash);
+if(dl>1.5){float g=0.;D+=(vec2(fb(w/30.+T*.1),fb(w/30.+9.))-.5)*min(12.,dl*.35);for(int i=1;i<6;i++)g+=textureLod(t,q+(m-D*float(i)*.24)/b.zw,1.6+.35*float(i)).a*(.26-.03*float(i));s=max(s,g*.62);}                                  // a soft tail trails off to where the water has them
 float dry=ns(vec2((w.x+w.y*.35)/2.6,(w.y-w.x*.35)/46.));
 float soak=smoothstep(0.,.35,rv*1.5-wt);s*=soak;float halo=textureLod(t,q+m/b.zw,4.2).a*.16*soak*(.4+wt)*smoothstep(50.,96.,b.y+w.y);
-s*=smoothstep(50.,96.,b.y+w.y);s=max(s*mix((.84+.2*wt)*(1.-.5*smoothstep(.72,.95,dry)),1.,sm),halo*(1.-sm))*al;float air=clamp(textureLod(t,q+m/b.zw,2.6).a*1.5,0.,1.)*soak*al*.62*(1.-smoothstep(.02,.3,ez.z+dl*.02))*smoothstep(50.,96.,b.y+w.y)*(1.-s);vec3 pc=dot(col,vec3(1.))<1.5?vec3(.87,.87,.855):vec3(.13);o=vec4(col*s+pc*air,s+air);}`);
+s*=smoothstep(50.,96.,b.y+w.y);s=max(s*(.84+.2*wt)*(1.-.5*smoothstep(.72,.95,dry)),halo)*al;float air=clamp(textureLod(t,q+m/b.zw,2.6).a*1.5,0.,1.)*soak*al*.62*(1.-.6*wash)*smoothstep(50.,96.,b.y+w.y)*(1.-s);vec3 pc=dot(col,vec3(1.))<1.5?vec3(.87,.87,.855):vec3(.13);o=vec4(col*s+pc*air,s+air);}`);
 let inks=[];
 function inkText(){
  inks.forEach(i=>gl.deleteTexture(i.t));const c=document.createElement('canvas'),x=c.getContext('2d'),k=Math.min(2,Math.max(1.5,devicePixelRatio||1)),P=46;
- inks=$$('h1,h2,.txt p,figcaption').map(h=>{const p=!/^H/.test(h.tagName);h.classList.remove('damp');const st=getComputedStyle(h),b=h.getBoundingClientRect(),w=b.width+P*2,H2=b.height+P*2;c.width=Math.ceil(w*k);c.height=Math.ceil(H2*k);
+ inks=$$('h1,h2').map(h=>{const st=getComputedStyle(h),b=h.getBoundingClientRect(),w=b.width+P*2,H2=b.height+P*2;c.width=Math.ceil(w*k);c.height=Math.ceil(H2*k);
   x.setTransform(k,0,0,k,0,0);x.fillStyle='#000';const R=document.createRange(),walk=document.createTreeWalker(h,4);
-  for(let n;n=walk.nextNode();){const q=getComputedStyle(n.parentElement);if(q.display==='none'||n.parentElement.closest('.mouse,.finger')&&!n.parentElement.closest('.mouse,.finger').offsetWidth)continue;x.globalAlpha=+q.opacity||1;x.font=p?`${q.fontWeight} ${q.fontSize} ${q.fontFamily}`:`700 ${st.fontSize} Charm, "Be Vietnam Pro", cursive`;const mt=x.measureText('Ag');for(const g of n.data.matchAll(/\S+/g)){R.setStart(n,g.index);R.setEnd(n,g.index+g[0].length);const q=R.getClientRects()[0];if(!q)continue;const as=mt.fontBoundingBoxAscent??q.height*.75,ds=mt.fontBoundingBoxDescent??q.height*.25;x.fillText(g[0],q.left-b.left+P,q.top-b.top+P+(q.height-as-ds)/2+as)}}
+  for(let n;n=walk.nextNode();){const q=getComputedStyle(n.parentElement);if(q.display==='none')continue;x.globalAlpha=+q.opacity||1;x.font=`700 ${st.fontSize} Charm, "Be Vietnam Pro", cursive`;const mt=x.measureText('Ag');for(const g of n.data.matchAll(/\S+/g)){R.setStart(n,g.index);R.setEnd(n,g.index+g[0].length);const q=R.getClientRects()[0];if(!q)continue;const as=mt.fontBoundingBoxAscent??q.height*.75,ds=mt.fontBoundingBoxDescent??q.height*.25;x.fillText(g[0],q.left-b.left+P,q.top-b.top+P+(q.height-as-ds)/2+as)}}
   const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
   for(const[a,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,v);
-  const old=inks.find(i=>i.h===h);return{h,t,p,a:0,wet:0,x:b.left-P,y:b.top+scrollY-P,w,hh:H2,rv:old?old.rv:0,col:h.closest('.night')?hex('#f2f1ed'):hex('#141414')}});
+  const old=inks.find(i=>i.h===h);return{h,t,x:b.left-P,y:b.top+scrollY-P,w,hh:H2,rv:old?old.rv:0,col:h.closest('.night')?hex('#f2f1ed'):hex('#141414')}});
  document.documentElement.classList.add('gl');
 }
 const quad=gl.createVertexArray();gl.bindVertexArray(quad);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
@@ -1167,10 +1168,6 @@ function update(dt){
  wake(hero,[.06,.22,.4,.58,.74,.9],[0,.004,0,.012,.02,.02]);
  shoal.forEach((f,i)=>wake(f,[.25,.85],i<4?[0,.007]:[0,0]));
  if(ptr.m>.03){stir.unshift([ptr.x,ptr.y+cam,30,(ptr.dx||0)*.7,(ptr.dy||0)*.7,.55*ptr.m])}
- if(!calm&&!lost)for(const i of inks)if(i.p){
-  if(i.y<cam+H&&i.y+i.hh>cam&&!zen&&!mute&&stir.some(q=>q[0]>i.x+30-q[2]&&q[0]<i.x+i.w-30+q[2]&&q[1]>i.y+34-q[2]&&q[1]<i.y+i.hh-34+q[2]&&Math.hypot(q[3],q[4])>34)&&(i.h.classList.contains('in')||!i.h.classList.contains('soft'))){if(!i.wet){const b=i.h.getBoundingClientRect();i.x=b.left-46;i.y=b.top+scrollY-46}i.wet=2.7}
-  else i.wet=zen||mute?0:Math.max(0,i.wet-dt);
-  const on=i.wet>.25;if(on!==!!i.on){i.on=on;i.h.classList.toggle('damp',on)}i.a+=((on?1:0)-i.a)*Math.min(1,dt*(on?16:9))}
  if(ptr.x>-1e3){const l=pen.on?Math.hypot(ptr.x-pen.x1,ptr.y-pen.y1):0;                                            // slow hand: broad wet stroke, quick hand: thin dry one
   if(!pen.on||l>420){pen.x1=ptr.x;pen.y1=ptr.y;pen.on=true}
   else if(l>.7){const v=l/Math.max(dt,.008);pen.x0=pen.x1;pen.y0=pen.y1;pen.x1=ptr.x;pen.y1=ptr.y;pen.r=(small?.8:1)*mix(19,8,ss(80,1700,v));pen.a=mix(.95,.72,ss(200,1800,v))*(under_(ptr.x,ptr.y+cam)?.4:1)*(cur()===1?.3:1);
@@ -1269,8 +1266,8 @@ function draw(){
  gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.bindVertexArray(quad);
  u=use(pTop);tex(u.t,0,under.t);tex(u.r,1,r0.t);gl.uniform2f(u.res,cw,ch);gl.uniform2f(u.px,1/r0.w,1/r0.h);gl.uniform1f(u.T,T);gl.uniform1f(u.cam,cam);gl.uniform1f(u.zn,gz.e);gl.uniform1f(u.mist,gz.mist*gz.e);gl.uniform1f(u.halo,.3*gz.e*gz.moon);if(gz.e*gz.moon>.004){gl.uniform1f(u.night,gz.e*gz.moon);gl.uniform3f(u.mo,gz.m.x,gz.m.y-cam,gz.m.r)}else{gl.uniform1f(u.night,night);gl.uniform3f(u.mo,moon.x,moon.y-cam,moon.r)}gl.uniform1f(u.bgl,(mid[0]+mid[1]+mid[2])/3);gl.uniform3fv(u.glint,glint);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  gl.enable(gl.BLEND);
- const write=()=>{const v=inks.filter(i=>i.y+i.hh>cam&&i.y<cam+ch&&(i.p?i.a>.01:i.rv>.02));if(!v.length)return;u=use(pInk);gl.bindVertexArray(quad);gl.uniform2f(u.res,cw,ch);gl.uniform2f(u.px,1/r0.w,1/r0.h);gl.uniform1f(u.T,calm?0:T);tex(u.r,1,r0.t);tex(u.e,5,e0.t);
-  for(const i of v){tex(u.t,0,i.t);gl.uniform4f(u.b,i.x,i.y-cam,i.w,i.hh);gl.uniform3fv(u.col,i.col);gl.uniform1f(u.rv,i.p?1:i.rv);gl.uniform1f(u.sm,i.p?1:0);gl.uniform1f(u.al,(1-zenA)*(1-muteA)*(i.p?i.a:1));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
+ const write=()=>{const v=inks.filter(i=>i.y+i.hh>cam&&i.y<cam+ch&&i.rv>.02);if(!v.length)return;u=use(pInk);gl.bindVertexArray(quad);gl.uniform2f(u.res,cw,ch);gl.uniform2f(u.px,1/r0.w,1/r0.h);gl.uniform1f(u.T,calm?0:T);tex(u.r,1,r0.t);tex(u.e,5,e0.t);
+  for(const i of v){tex(u.t,0,i.t);gl.uniform4f(u.b,i.x,i.y-cam,i.w,i.hh);gl.uniform3fv(u.col,i.col);gl.uniform1f(u.rv,i.rv);gl.uniform1f(u.al,(1-zenA)*(1-muteA));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
  const dots=[...(solo?[]:weed).filter(w=>w.y>cam-20&&w.y<cam+ch+20).flatMap(w=>[w.x,w.y,w.s,0]),...food.flatMap(f=>[f.x,f.y,8,1])];
  if(dots.length){u=use(pDot);gl.bindVertexArray(dvao);gl.bindBuffer(gl.ARRAY_BUFFER,dbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(dots),gl.DYNAMIC_DRAW);gl.uniform2f(u.res,cw,ch);gl.uniform1f(u.cam,cam);gl.uniform1f(u.dpr,dpr);gl.uniform3fv(u.light,li);
   gl.uniform2f(u.off,3,5);gl.uniform1f(u.sha,.16);gl.drawArrays(gl.POINTS,0,dots.length/4);gl.uniform2f(u.off,0,0);gl.uniform1f(u.sha,0);gl.drawArrays(gl.POINTS,0,dots.length/4)}
@@ -1306,7 +1303,7 @@ function frame(t){
 still=()=>{hero.ch=null;cam=scrollY;prevCam=cam;const m=cur();hero.g=turn();T=8;wander=.4;
  for(let i=0;i<120;i++)update(.06);drops=[];clock();draw()};
 let inkW=0;
-function resize(){if(lost)return;const w=innerWidth;const first=!hero,fresh=first||w!==cv.lw||Math.abs(cv.clientHeight-ch)>1;layout();if(fresh){cv.lw=w;size()}if(first||!settled||w!==inkW||inks.some(i=>!i.p&&Math.abs(i.h.getBoundingClientRect().top+scrollY-46-i.y)>.6)){inkW=w;inkText()}if(first)people();if(calm)still();else if(fresh&&!first)draw()}                    // resizing wipes the canvas: repaint at once, no black flash
+function resize(){if(lost)return;const w=innerWidth;const first=!hero,fresh=first||w!==cv.lw||Math.abs(cv.clientHeight-ch)>1;layout();if(fresh){cv.lw=w;size()}if(first||!settled||w!==inkW||inks.some(i=>Math.abs(i.h.getBoundingClientRect().top+scrollY-46-i.y)>.6)){inkW=w;inkText()}if(first)people();if(calm)still();else if(fresh&&!first)draw()}                    // resizing wipes the canvas: repaint at once, no black flash
 resize();
 new ResizeObserver(()=>resize()).observe(document.body);addEventListener('resize',resize);
 {const ink=()=>Promise.all([document.fonts?.load('700 40px Charm','Ưaộ'),document.fonts?.ready]).catch(()=>{}).then(()=>{inkW=0;resize();settled=true});ink();$('#phong').addEventListener('load',()=>setTimeout(ink,30))}              // headings are painted again once their typeface arrives
