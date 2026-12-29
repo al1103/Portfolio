@@ -73,7 +73,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-
 @media(max-width:820px){#ao{align-content:end}#ao .txt{max-width:none;gap:16px}section{min-height:150vh;align-content:start;padding-top:24vh}}
 </style>
 <main>
-<section id="ao" data-t="340" data-p="0" data-a=".71,.33" data-m=".55,.29">
+<section id="ao" data-t="340" data-p="0" data-a=".76,.4" data-m=".55,.29">
  <div class="txt">
   <h1>Cuộn xuống để cá chép hóa rồng</h1>
   <div class="row"><a class="btn fill" href="#vot-beo">Bắt đầu bơi</a><button class="line" data-zen>Chỉ ngắm ao</button></div>
@@ -243,6 +243,7 @@ function layout(){
  secs.forEach(s=>{const r=s.getBoundingClientRect();s.top=r.top+y0;s.h=r.height});
  rects=$$('.txt>*:not(.panels),figure,footer').map(e=>{const r=e.getBoundingClientRect();return[r.left-14,r.top+y0-14,r.right+14,r.bottom+y0+14]});
  const m=$('#moon').getBoundingClientRect();moon={x:m.left+m.width/2,y:m.top+y0+m.height/2,r:m.width/2};
+ for(const s of secs){const b=[...s.querySelectorAll('.txt>*:not(.panels)')].flatMap(e=>{const g=document.createRange();g.selectNodeContents(e);return[...g.getClientRects()]});s.words=b.length&&[Math.min(...b.map(r=>r.left)),Math.min(...b.map(r=>r.top))+scrollY,Math.max(...b.map(r=>r.right)),Math.max(...b.map(r=>r.bottom))+scrollY]}
  if(!full){place();return}
  const free=(x,y,r)=>rects.every(b=>x+r<b[0]||x-r>b[2]||y+r<b[1]||y-r>b[3]);
  seed=41;things=[];
@@ -488,7 +489,7 @@ const pFree=prog(VQ,N+F+`void main(){o=vec4(texture(v,uv).xy-.5*vec2(texture(t,u
 // ink carried by those currents
 const pDye=prog(VQ,N+`uniform sampler2D t,v;uniform vec2 px,sh,sz;uniform float T,cam,dt;uniform vec4 d[18],k[18],seg;uniform vec3 pen,pc;in vec2 uv;out vec4 o;
 void main(){vec2 q=vec2(uv.x*sz.x/sz.y,uv.y-cam)*4.;vec2 fl=(vec2(ns(q+T*.11),ns(q+19.-T*.09))-.5)*20.+(vec2(ns(q*3.4+7.),ns(q*3.4+31.-T*.15))-.5)*26.;
-vec2 p=uv-sh;p-=(texture(v,p).xy+fl)*dt/sz;vec4 c=texture(t,p)*.9+(texture(t,p+vec2(px.x,0))+texture(t,p-vec2(px.x,0))+texture(t,p+vec2(0,px.y))+texture(t,p-vec2(0,px.y)))*.025;c*=exp(-dt*.42);
+vec2 p=uv-sh;p-=(texture(v,p).xy+fl)*dt/sz;vec4 c=texture(t,p)*.9+(texture(t,p+vec2(px.x,0))+texture(t,p-vec2(px.x,0))+texture(t,p+vec2(0,px.y))+texture(t,p-vec2(0,px.y)))*.025;c*=exp(-dt*.3);
 for(int i=0;i<18;i++){if(k[i].w<=0.)continue;vec2 e=(uv-d[i].xy)*sz;float a=k[i].w*exp(-dot(e,e)/(d[i].z*d[i].z))*(.35+1.3*ns(e/7.+float(i)*9.+T));c+=vec4(k[i].rgb,1.)*a*max(0.,1.-c.a);}
 if(pen.y>0.){vec2 e=(uv-seg.xy)*sz,b=(seg.zw-seg.xy)*sz;float h=clamp(dot(e,b)/max(dot(b,b),.01),0.,1.),l=length(e-b*h);vec2 g=vec2(uv.x*sz.x,(uv.y-cam)*sz.y);
  float rr=pen.x*(.55+.9*ns(g/19.+pen.z)),a=pen.y*(1.-smoothstep(rr*.45,rr,l+(ns(g/4.5)-.5)*rr*.9));c=mix(c,vec4(pc,1.),a);}
@@ -519,7 +520,7 @@ float wob=(ns(vec2(q.y/64.,3.))-.5)*30.+(ns(vec2(q.y/17.,8.))-.5)*8.,w=mix(50.,1
 float lum=.13+.2*exp(-d*d/52000.)*(.45+fb(q/170.+vec2(T*.015,0.)));
 // cliffs: outcrops stacked from far to near, dark along the crest and lost in mist at the foot
 float hi=floor(q.y/118.);for(int j=3;j>=0;j--){float i=hi-float(j)+1.,h=h1(vec2(i,sg*3.+9.)),g=h1(vec2(i*1.7,sg+21.)),off=h*70.;
- float cr=i*118.+g*70.-120.+pow(max(0.,abs(d-60.-h*170.))/(120.+110.*g),1.7)*95.+(fb(vec2(d/38.+i*7.,sg))-.5)*66.+(ns(vec2(d/7.,i+sg*5.))-.5)*7.,t=q.y-cr,m=smoothstep(0.,2.5,t)*smoothstep(-1.5,1.5,gap);
+ float sl=pow(max(0.,abs(d-60.-h*170.))/(120.+110.*g),1.7)*95.,cr=i*118.+g*70.-120.+sl/(1.+sl/115.)+(fb(vec2(d/38.+i*7.,sg))-.5)*66.+(ns(vec2(d/7.,i+sg*5.))-.5)*7.,t=q.y-cr,m=smoothstep(0.,2.5,t)*smoothstep(-1.5,1.5,gap);
  float cun=smoothstep(.5,.72,ns(vec2((d+t*.35)/8.+i*3.,t/58.))*.65+ns(vec2((d-t*.2)/3.4,t/22.+i))*.35);
  float L=mix(.035,.27+.05*h,smoothstep(0.,150.,t))+cun*.2*exp(-t/62.)+.42*exp(-t/3.2)*smoothstep(.25,.65,ns(vec2(d/26.,i*3.+sg)));lum=mix(lum,L,m);}
 lum=mix(lum,.05,(1.-smoothstep(.95,1.2,ax))*.8);
@@ -531,7 +532,7 @@ lum=mix(lum,.93,clamp(water,0.,1.));
 // foam and spray
 for(int i=0;i<3;i++){float by=i==0?652.:i==1?1244.:1830.,cx=mid(by-20.);vec2 m=vec2((q.x-cx)/230.,(q.y-by)/(q.y<by?105.:52.));float n=fb(vec2(q.x/80.+T*.05*(i==1?-1.:1.),q.y/52.+T*.1)+fb(q/120.+float(i)*7.)*1.5);
  lum=mix(lum,.84,clamp(exp(-dot(m,m))*smoothstep(.12,.6,n+.14)*1.15,0.,1.));}
-float n=(fb(q/110.)-.5)*190.,side=smoothstep(-230.,70.,q.x+n)*(1.-smoothstep(760.,1040.,q.x+n)),end=smoothstep(-70.,120.,q.y)*(1.-smoothstep(1850.,2040.,q.y));
+float n=(fb(q/110.)-.5)*190.+(ns(q/23.)-.5)*50.,side=smoothstep(-205.,190.,q.x+n)*(1.-smoothstep(760.,1040.,q.x+n)),end=smoothstep(-70.,120.,q.y)*(1.-smoothstep(1850.,2040.,q.y));
 o=vec4(vec3(1.,1.,.985)*lum,1.)*side*end*al;}`);
 const pHead=prog(`#version 300 es
 in vec2 p;uniform vec2 res,c,dir;uniform float z,ro;out vec2 q;void main(){q=vec2(p.x*.5+.5,p.y*.5+.5);vec2 v=vec2(p.x*380.,p.y*260.*ro)*z;v=vec2(v.x*dir.x-v.y*dir.y,v.x*dir.y+v.y*dir.x)+c;gl_Position=vec4(v.x/res.x*2.-1.,1.-v.y/res.y*2.,0,1);}`,
@@ -585,13 +586,15 @@ const pTop=prog(VQ,N+`uniform sampler2D t,r;uniform vec2 res,px;uniform float T,
 void main(){vec2 s=vec2(uv.x,1.-uv.y)*res;vec2 w=vec2(s.x,s.y+cam);
 vec2 n=vec2(texture(r,uv-vec2(px.x,0)).r-texture(r,uv+vec2(px.x,0)).r,texture(r,uv-vec2(0,px.y)).r-texture(r,uv+vec2(0,px.y)).r);
 vec2 a=vec2(sin(w.y/61.+T*.9+sin(w.x/93.+T*.5)*1.3),cos(w.x/71.-T*.8+sin(w.y/83.)*1.4));
-vec2 wp=w+a*9.;float s1=ns(wp/vec2(118.,52.)+vec2(T*.10,-T*.16)),s2=ns(wp/vec2(74.,38.)+vec2(-T*.13,T*.12)+9.),web=pow(1.-abs(s1-s2),9.),sw=s1+s2-1.;
+vec2 wp=w+a*9.;float s1=ns(wp/vec2(118.,52.)+vec2(T*.10,-T*.16)),s2=ns(wp/vec2(74.,38.)+vec2(-T*.13,T*.12)+9.),sw=s1+s2-1.,pool=smoothstep(.36,.66,fb(w/330.+vec2(T*.018,-T*.012))),
+ s3=ns(wp/vec2(47.,25.)+vec2(T*.17,T*.12)+4.),s4=ns(wp/vec2(33.,19.)+vec2(-T*.15,T*.19)+21.),
+ web=pow(1.-abs(s1-s2),mix(20.,6.,pool))*(.12+.88*pool)+pow(1.-abs(s3-s4),11.)*pool*pool*.55;
 vec2 m=n*46.+a*2.2+vec2(s1-.5,s2-.5)*9.;m+=(vec2(ns(w/16.),ns(w/16.+7.))-.5)*2.2;
 vec2 at=uv+vec2(m.x,m.y)/res;vec3 c=texture(t,at).rgb*.28,bl=vec3(0);float sp=.6+1.5*ns(w/42.+3.),ro=h1(floor(w))*6.283;            // ink soaking into paper: uneven, soft
 for(int i=0;i<8;i++){float an=ro+float(i)*2.4;vec2 o=vec2(cos(an),sin(an))*sqrt((float(i)+.5)/8.);c+=texture(t,at+o*.95/res).rgb*.09;bl+=texture(t,at+o*sp*1.7/res).rgb*.125;}
 c=mix(c,min(c,bl),.4);c=mix(c,bl,.12);
 float l=dot(n,vec2(-.7,.7));c+=glint*min(clamp(l,0.,1.)*1.1,.5);c*=1.-clamp(-l*1.2,0.,.5)*.8;
-{float nt=smoothstep(.5,.25,bgl);c*=.965+sw*.11+web*.075;c+=glint*web*mix(.03,.06,nt)*(.4+.9*ns(w/210.+T*.05));}
+{float nt=smoothstep(.5,.25,bgl);c*=.94+sw*.11+pool*.05+web*.085;c+=glint*web*mix(.03,.055,nt);}
 vec2 q=s-mo.xy+vec2(n.x,-n.y)*42.+a*1.6;float d=length(q)/mo.z;
 if(d<3.){float dry=smoothstep(.1,.84,dot(c,vec3(.333))/bgl);float bl=fb(q/mo.z*1.9+5.);float e=d+(fb(q/mo.z*5.)-.5)*.035;
  vec3 mc=vec3(.945,.943,.93)*(1.-.2*smoothstep(.42,.7,bl))*(1.-.09*smoothstep(.7,1.,d))+clamp(l,0.,1.)*.2;
@@ -672,8 +675,8 @@ void main(){vec2 n=vec2(texture(r,uv-vec2(px.x,0)).r-texture(r,uv+vec2(px.x,0)).
 vec2 w=q*b.zw;float e=length(n);vec2 a=vec2(sin(w.y/52.+T*.8+w.x/140.),cos(w.x/67.-T*.7));
 vec2 m=clamp(vec2(n.x,-n.y)*48.,-9.,9.)+a*(.7+9.*(1.-rv));vec2 cu=texture(v,uv).xy;float cl=length(cu);m-=vec2(cu.x,-cu.y)*(min(5.,b.w*.022)/(90.+cl));e+=.0;float lod=(1.-rv)*5.+clamp(e*9.-.25,0.,2.6)+1.1*smoothstep(25.,150.,cl)+log2(k)*.0;
 float s=textureLod(t,q+m/b.zw,lod).a;float wt=fb(w/34.);float dry=ns(vec2((w.x+w.y*.35)/2.6,(w.y-w.x*.35)/46.));
-float soak=smoothstep(0.,.35,rv*1.5-wt);s*=soak;float halo=textureLod(t,q+m/b.zw,4.2).a*.16*soak*(.4+wt);
-s=max(s*(.84+.2*wt)*(1.-.5*smoothstep(.72,.95,dry)),halo)*al;o=vec4(col*s,s);}`);
+float soak=smoothstep(0.,.35,rv*1.5-wt);s*=soak;float halo=textureLod(t,q+m/b.zw,4.2).a*.16*soak*(.4+wt)*smoothstep(50.,96.,b.y+w.y);
+s*=smoothstep(50.,96.,b.y+w.y);s=max(s*(.84+.2*wt)*(1.-.5*smoothstep(.72,.95,dry)),halo)*al;float air=clamp(textureLod(t,q+m/b.zw,2.6).a*1.5,0.,1.)*soak*al*.62*smoothstep(50.,96.,b.y+w.y)*(1.-s);vec3 pc=dot(col,vec3(1.))<1.5?vec3(.87,.87,.855):vec3(.13);o=vec4(col*s+pc*air,s+air);}`);
 let inks=[];
 function inkText(){
  inks.forEach(i=>gl.deleteTexture(i.t));const c=document.createElement('canvas'),x=c.getContext('2d'),k=Math.min(2,Math.max(1.5,devicePixelRatio||1)),P=46;
@@ -847,7 +850,7 @@ const ripple=(x,y,r,s)=>{if(drops.length<8)drops.push([x/cw,1-(y-cam)/ch,r/ch,s]
 function people(){
  hero=new Fish({x:W*(small?.42:.7),y:cam+H*(small?.2:.32),a:.9,L:430*S,W:47*S,c0:hex('#f4f3ef'),c1:hex('#0d0d0d'),sd:12.4});
  const C=[['#7d7c7a','#1a1a1a'],['#efeeea','#222222'],['#565553','#101010'],['#efeeea','#3a3a39'],['#e6e5e1','#2c2c2c'],['#8d8c89','#1c1c1c']];
- shoal=C.slice(0,small?2:3).map((c,i)=>{const s=S*rnd(.42,.56);return new Fish({life:1,x:rnd(.05,.95)*W,y:cam+rnd(.05,.95)*H,a:rnd(0,6.28),L:330*s,W:35*s,c0:hex(c[0]),c1:hex(c[1]),tx:rnd()*W,ty:cam+rnd()*H,dye:(i+1)%2,hz:rnd(.1,.22)})});
+ shoal=C.slice(0,small?2:5).map((c,i)=>{const s=S*rnd(.42,.56);return new Fish({life:1,x:rnd(.05,.95)*W,y:cam+rnd(.05,.95)*H,a:rnd(0,6.28),L:330*s,W:35*s,c0:hex(c[0]),c1:hex(c[1]),tx:rnd()*W,ty:cam+rnd()*H,dye:(i+1)%2,hz:rnd(.1,.22)})});
 }
 const under_=(x,y)=>rects.some(b=>x>b[0]-20&&x<b[2]+20&&y>b[1]-20&&y<b[3]+20);
 const cur=()=>{const m=cam+H/2;let i=secs.findIndex(s=>m<s.top+s.h);return i<0?secs.length-1:i};
@@ -872,6 +875,12 @@ function goal(dt){
  if(hover&&!small){const r=hover.getBoundingClientRect();y=(r.top+r.height*.4)/H;x=(r.left+r.width/2)/W}
  return[x*W+Math.cos(wander)*R*1.25,cam+y*H+Math.sin(wander*2)*R*.75,46,2400];
 }
+const round_=(f,[x,y,lo,hi])=>{                                                    // the nearer the head comes to a block of text, the harder it turns away
+ if(small||zen||food.length||cur()>3)return[x,y,lo,hi];const M=170*S,ax=f.x+Math.cos(f.a)*90*S,ay=f.y+Math.sin(f.a)*90*S;
+ for(const s of secs.slice(0,4)){const b=s.words;if(!b||b[3]<cam-60||b[1]>cam+H+60)continue;const sx=b[0]+b[2]<W?1:-1,ex=sx>0?b[2]:b[0];
+  let dx=ax-clamp(ax,b[0],b[2]),dy=ay-clamp(ay,b[1],b[3]),d=Math.hypot(dx,dy);if(d>M)continue;if(d<1){dx=sx;dy=0;d=1}
+  const u=Math.min(1,(1-d/M)*2.2);dx=dx/d+sx*.9;dy=dy/d;return[mix(x,f.x+dx*300*S,u),mix(y,f.y+dy*300*S,u),Math.max(lo,70*u),mix(hi,150,u)]}
+ return[x,y,lo,hi]};
 let night_=0,bolt=0,boltX=0;
 function update(dt){
  T+=dt;stain=[];stir=[];step_=dt;night_=mood()[5];zenA+=((zen?1:0)-zenA)*Math.min(1,dt*2.6);
@@ -881,7 +890,7 @@ function update(dt){
  hero.g+=(g-hero.g)*Math.min(1,dt*2.2);if(hero.g<.004)hero.g=0;if(was<.3&&hero.g>=.3&&!calm&&!gentle&&cur()===5){bolt=1;boltX=clamp(hero.x+W*.05,W*.2,W*.9)}bolt=Math.max(0,bolt-dt*.85);
  const grow=ss(0,a,m);hero.L=mix(mix(430,540,grow),small?1500:1720,hero.g)*S;hero.W=mix(mix(47,58,grow),small?34:41,hero.g)*S;
  if(Math.abs(hero.y-cam-H/2)>H*2.4){const up=hero.y<cam;hero.x=W*(cur()===6?.98:.5);hero.y=cam+(up?-H*.25:H*1.25);hero.a=up?1.57:-1.57;hero.v=500;hero.reset()}
- hero.step(dt,...goal(dt));
+ hero.step(dt,...round_(hero,goal(dt)));
  for(const f of shoal){
   const lo=cam-H*.25,hi=cam+H*1.25;
   if(f.y<lo-60||f.y>hi+60){f.y=f.y<lo?hi:lo;f.x=rnd()*W;f.a=f.y>cam?-1.57+rnd(-.6,.6):1.57+rnd(-.6,.6);f.tx=rnd(.05,.95)*W;f.ty=cam+rnd(.1,.9)*H;f.reset()}
@@ -904,7 +913,8 @@ function update(dt){
  if(ptr.m>.03){stir.unshift([ptr.x,ptr.y+cam,30,(ptr.dx||0)*.7,(ptr.dy||0)*.7,.55*ptr.m])}
  if(ptr.x>-1e3){const l=pen.on?Math.hypot(ptr.x-pen.x1,ptr.y-pen.y1):0;                                            // slow hand: broad wet stroke, quick hand: thin dry one
   if(!pen.on||l>420){pen.x1=ptr.x;pen.y1=ptr.y;pen.on=true}
-  else if(l>.7){const v=l/Math.max(dt,.008);pen.x0=pen.x1;pen.y0=pen.y1;pen.x1=ptr.x;pen.y1=ptr.y;pen.r=(small?.8:1)*mix(19,8,ss(80,1700,v));pen.a=mix(.95,.72,ss(200,1800,v))*(under_(ptr.x,ptr.y+cam)?.4:1)}}
+  else if(l>.7){const v=l/Math.max(dt,.008);pen.x0=pen.x1;pen.y0=pen.y1;pen.x1=ptr.x;pen.y1=ptr.y;pen.r=(small?.8:1)*mix(19,8,ss(80,1700,v));pen.a=mix(.95,.72,ss(200,1800,v))*(under_(ptr.x,ptr.y+cam)?.4:1);
+   if(v>650&&Math.random()<dt*16&&!under_(ptr.x,ptr.y+cam)){const o=Math.random()*6.28,q=14+Math.random()*46;stain.unshift([ptr.x+Math.cos(o)*q,ptr.y+cam+Math.sin(o)*q,6+Math.random()*8,1.6,dk?[.75,.75,.74]:[.06,.06,.06]])}}}
  else pen.on=false;
  if(rnd()<dt*.8)ripple(rnd()*W,cam+rnd()*H,rnd(10,16),.6);
  {const s3=secs[3],s4=secs[4],s6=secs[6],y=cam+H/2,target=solo?0:ss(s3.top+s3.h*.1,s4.top+s4.h*.3,y)*(1-ss(s6.top-H*.3,s6.top+H*.3,y))*TUNE.rain;
