@@ -316,68 +316,46 @@ function stone(k,cx,base,rw,rh,tone=1){
 }
 const grass=(k,n,at,h0,h1,sp=45)=>{for(let i=0;i<n;i++){const[gx,gy]=at(),h=k.R(h0,h1),lean=k.R(-sp,sp);k.stroke([[gx,gy],[gx+lean*.2,gy-h*.7],[gx+lean,gy-h]],t=>5*(1-t)+.8,k.R(.35,.9),.25)}};
 const PAINT={
-/* the dragon's head seen from above: antlers, a mane like wet brush hair, a frill with rays left over from the carp's fins, red eyes */
+/* the dragon's head seen from above, put down with a loaded brush: few strokes, wet at the start, dry where the hand lifts */
 dragon(){
- const Z=1.5,k=painter(760*Z,520*Z,4177),{x,R}=k;x.scale(Z,Z);x.translate(0,260);
- const g=(t,a=1)=>{const v=Math.round(clamp(t,0,1)*255);return`rgba(${v},${v},${v},${a})`},red=(a=1)=>`rgba(235,20,20,${a})`;                       // black is ink, white is paper, red stays red
- const bez=(a,b,c,d,n=34)=>Array.from({length:n+1},(_,i)=>{const t=i/n,m=1-t;return[0,1].map(j=>m*m*m*a[j]+3*m*m*t*b[j]+3*m*t*t*c[j]+t*t*t*d[j])});
- const ribbon=(P,w,col)=>{const n=P.length,A=[],B=[];P.forEach((p,i)=>{const q=P[Math.min(n-1,i+1)],r=P[Math.max(0,i-1)],l=Math.hypot(q[0]-r[0],q[1]-r[1])||1,h=typeof w==='number'?w*Math.sin(Math.PI*Math.min(1,i/(n-1)*.93+.04))**.8+.12:w(i/(n-1)),nx=-(q[1]-r[1])/l*h,ny=(q[0]-r[0])/l*h;A.push([p[0]+nx,p[1]+ny]);B.unshift([p[0]-nx,p[1]-ny])});x.fillStyle=col;x.beginPath();[...A,...B].forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.fill()};
- const cut=f=>{x.save();x.globalCompositeOperation='destination-out';f();x.restore()},soft=(px,py,rx,ry,t,a,r=0)=>{const v=Math.round(t*255);x.save();x.translate(px,py);x.rotate(r);x.scale(rx,ry);const q=x.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,`rgba(${v},${v},${v},${a})`);q.addColorStop(.55,`rgba(${v},${v},${v},${a*.55})`);q.addColorStop(1,`rgba(${v},${v},${v},0)`);x.fillStyle=q;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()};
- const taper=(w,e=.8)=>t=>w*Math.pow(1-t,e)*(.55+.8*Math.sin(Math.PI*Math.min(1,t*.85+.12)))+.25;
- const both=f=>{for(const s of[1,-1])f(s,(X,Y)=>[X,Y*s])};
- // one lock of hair: a wet body, dry hairs along it, a few that fly loose
- const lock=(m,a,b,c,d,w)=>{const P=bez(m(...a),m(...b),m(...c),m(...d));cut(()=>ribbon(P,t=>taper(w)(t)+1.8*Math.min(1,t*3),'#000'));ribbon(P,taper(w),g(0));
-  for(let i=0;i<7;i++){const o=(i/6-.5)*1.5*w,j=()=>R(-2,2),Q=bez(m(a[0]+j(),a[1]+o*.8),m(b[0]+j(),b[1]+o),m(c[0]+j(),c[1]+o*.8),m(d[0]+j()*4,d[1]+o*.35)),z=i%2;ribbon(Q,z?1:.75,g(z?.62:.3,z?.75:.8))}
-  for(let i=0;i<3;i++){const o=R(-1,1)*w*1.7,l=R(1.02,1.2);ribbon(bez(m(...a),m(b[0],b[1]+o*.5),m(c[0],c[1]+o),m(a[0]+(d[0]-a[0])*l,d[1]+o*1.6)),.9,g(0,.8))}};
- both((s,m)=>{for(const q of[[[176,34],[116,68],[62,24],[8,62],10],[[214,42],[150,98],[86,42],[16,108],12],[[250,48],[196,126],[118,62],[42,158],13],[[284,54],[240,152],[152,96],[78,204],13],[[318,58],[288,172],[196,128],[132,232],12],[[350,62],[336,172],[250,156],[206,242],10]])lock(m,...q)});
- // frill behind the cheeks: rays and thin skin
- both((s,m)=>{const n=9,ray=i=>{const u=i/n,a=mix(1.72,2.72,u),l=mix(74,128,Math.sin(Math.PI*(.2+.62*u)));return bez(m(414-u*46,70-u*4),m(414-u*46+Math.cos(a)*l*.4,70+Math.sin(a)*l*.4),m(410-u*50+Math.cos(a+.12)*l*.75,70+Math.sin(a+.12)*l*.75),m(406-u*52+Math.cos(a+.3)*l,70+Math.sin(a+.3)*l),14)},Q=Array.from({length:n+1},(_,i)=>ray(i));
-  const skin=()=>{x.beginPath();x.moveTo(...Q[0][0]);Q[0].forEach(p=>x.lineTo(...p));for(let i=0;i<n;i++){const a=Q[i][14],b=Q[i+1][14],c=Q[i][11],d=Q[i+1][11];x.quadraticCurveTo((c[0]+d[0])/2,(c[1]+d[1])/2,...b)}[...Q[n]].reverse().forEach(p=>x.lineTo(...p));x.closePath()};
-  cut(()=>{skin();x.fill()});x.fillStyle=g(.42,.62);skin();x.fill();for(const q of Q)ribbon(q,t=>1.9*(1-t*.75),g(0));for(let i=0;i<n;i++)for(let j=1;j<4;j++){const a=Q[i],b=Q[i+1],e=j/4;ribbon(a.map((p,o)=>[mix(p[0],b[o][0],e),mix(p[1],b[o][1],e)]).slice(2,11),.5,g(0,.6))}});
- // ears
- both((s,m)=>{const P=bez(m(372,66),m(352,104),m(330,120),m(292,142));cut(()=>ribbon(P,t=>15*Math.sin(Math.PI*Math.min(1,t*.9+.1))+2,'#000'));ribbon(P,t=>13*Math.sin(Math.PI*Math.min(1,t*.9+.1))**.9+.3,g(0));ribbon(P.slice(5,-6),6,g(.7));ribbon(P.slice(7,-9),2,g(.15))});
- // skull and muzzle
- const half=[[20,38],[150,46],[260,50],[330,60],[384,80],[424,84],[458,76],[486,56],[512,42],[540,37],[564,38],[584,47],[606,53],[626,45],[644,27],[655,10],[658,0]],pts=[...half,...half.slice(0,-1).reverse().map(p=>[p[0],-p[1]])],face=new Path2D();
- pts.forEach((p,i)=>{const q=pts[Math.min(i+1,pts.length-1)],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];i?face.quadraticCurveTo(...p,...m):face.moveTo(...p)});face.closePath();
- both((s,m)=>{for(const q of[[[574,44],[570,66],[546,72],[528,96],5.5],[[548,38],[540,60],[520,66],[500,86],5],[[500,50],[498,74],[478,86],[462,110],6],[[470,70],[468,92],[450,100],[436,124],5.5]]){const P=bez(...q.slice(0,4).map(p=>m(...p)));cut(()=>ribbon(P,t=>taper(q[4])(t)+1.6,'#000'));ribbon(P,taper(q[4]),g(0));ribbon(P.slice(4,-8),1,g(.6))}
-  const F=bez(m(600,50),m(610,64),m(624,68),m(638,62));ribbon(F,t=>5.4*(1-t)+.3,g(0));ribbon(F.slice(3),t=>3.4*(1-t)+.1,g(1))});                               // tufts of the jaw, a tooth
- cut(()=>x.fill(face));x.fillStyle=g(.03);x.fill(face);
- x.save();x.clip(face);
- both((s,m)=>{const S=(px,py,rx,ry,t,a,r=0)=>soft(...m(px,py),rx,ry,t,a,r*s);
-  S(404,56,46,22,.8,.62,.1);S(350,30,56,20,.62,.5,.12);S(540,17,62,12,.95,.8,0);S(612,30,24,18,.95,.85,0);S(250,24,90,14,.5,.42,0);S(470,18,38,12,.6,.5,.25);
-  S(500,34,40,8,0,.75,-.3);S(438,64,50,9,0,.6,.1);
-  for(let r=0;r<9;r++)for(let c=0;c<5;c++){const X=392-r*24-(c%2)*12,Y=7+c*12;if(Y>40+r*.6||X<170)continue;const a=.8*ss(160,250,X);ribbon(bez(m(X+9,Y-7),m(X-8,Y-7),m(X-8,Y+7),m(X+9,Y+7),12),1.1,g(0,a));ribbon(bez(m(X+7,Y-5),m(X-5,Y-5),m(X-5,Y+5),m(X+7,Y+5),12),.8,g(1,a*.75))}      // scales of the brow
-  for(let i=0;i<7;i++){const X=498+i*13,b=4+2*Math.sin(i);ribbon(bez(m(X-5,2),m(X+b,8),m(X+b,20),m(X-8,33-Math.abs(i-3)*1.2),14),1.5,g(0,.85))}                                            // folds across the muzzle
-  ribbon(bez(m(626,40),m(600,48),m(590,22),m(610,17),20),4.2,g(0));ribbon(bez(m(610,17),m(628,14),m(632,30),m(618,31),16),2.4,g(0));ribbon(bez(m(640,34),m(648,20),m(640,8),m(626,6),14),1.6,g(0,.8))});    // nostrils curl
- ribbon(bez([330,0],[420,2],[520,-2],[640,0]),2.4,g(0));
- x.restore();
- // eyes
- both((s,m)=>{const[cx,cy]=m(458,56);x.save();x.translate(cx,cy);x.rotate(-.24*s);x.fillStyle=g(0);x.beginPath();x.ellipse(0,0,31,21,0,0,7);x.fill();x.fillStyle=g(.97);x.beginPath();x.moveTo(-24,3*s);x.quadraticCurveTo(-4,20*s,14,14*s);x.quadraticCurveTo(24,10*s,28,0);x.quadraticCurveTo(6,-16*s,-24,3*s);x.fill();
-  x.fillStyle=red();x.beginPath();x.arc(6,4*s,9.5,0,7);x.fill();x.strokeStyle=g(0);x.lineWidth=1.8;x.stroke();x.fillStyle=g(0);x.beginPath();x.ellipse(7,4*s,2.4,9,0,0,7);x.fill();x.save();x.beginPath();x.ellipse(2,2*s,24,14.5,0,0,7);x.clip();x.fillStyle=g(0);x.beginPath();x.ellipse(0,-15*s,40,18,.1*s,0,7);x.fill();x.restore();x.fillStyle=g(1);x.beginPath();x.arc(11,6.5*s,2,0,7);x.fill();x.restore();
-  ribbon(bez(m(428,44),m(444,28),m(474,30),m(492,46)),t=>6.5*Math.sin(Math.PI*t)**.7+.4,g(0));ribbon(bez(m(430,38),m(446,22),m(472,24),m(490,37)),1.7,g(.85));
-  for(const[a,b,c,d,w]of[[[484,38],[458,20],[430,30],[398,14],7],[[470,28],[440,12],[414,18],[378,2],5]]){const P=bez(m(...a),m(...b),m(...c),m(...d));ribbon(P,t=>taper(w)(t)+1.4,g(1));ribbon(P,taper(w),g(0));ribbon(P.slice(5,-9),.8,g(.8))}});         // brows like small flames
- // a red drop on the forehead
- x.fillStyle=g(1);x.beginPath();x.ellipse(352,0,15,8.6,0,0,7);x.fill();x.fillStyle=g(0);x.beginPath();x.ellipse(352,0,13,6.9,0,0,7);x.fill();x.fillStyle=red();x.beginPath();x.ellipse(353,0,10,4.8,0,0,7);x.fill();x.fillStyle=g(1);x.beginPath();x.ellipse(359,-2,2.6,1.4,0,0,7);x.fill();
- // antlers over everything
- both((s,m)=>{const horn=(a,b,c,d,w)=>{const P=bez(m(...a),m(...b),m(...c),m(...d),44),f=t=>w*Math.pow(1-t,.7)*(.86+.16*Math.sin(t*15+w))+.3;cut(()=>ribbon(P,t=>f(t)+3,'#000'));ribbon(P,t=>f(t)+1.7*(1-t*.8),g(0));ribbon(P.slice(0,-1),t=>Math.max(.05,f(t)-.5),g(.93));
-   for(let i=0;i<4;i++){const o=(i/3-.5)*1.2;ribbon(P.slice(1+i,-6-i*3).map((p,j,A)=>{const q=A[Math.min(A.length-1,j+1)],r=A[Math.max(0,j-1)],l=Math.hypot(q[0]-r[0],q[1]-r[1])||1,h=f(j/A.length)*o;return[p[0]-(q[1]-r[1])/l*h,p[1]+(q[0]-r[0])/l*h]}),i*s>0&&i>1?1.5:.8,g(.1,.55))}};
-  const B=bez([412,28],[350,30],[296,108],[88,120],44),tine=(i,b,c,d,w)=>horn(B[i],b,c,d,w);
-  tine(17,[300,84],[292,128],[322,168],7.5);tine(26,[222,112],[204,146],[226,192],6.5);tine(34,[150,122],[122,146],[126,184],5);horn([412,28],[350,30],[296,108],[88,120],12);
-  ribbon(bez(m(414,18),m(400,24),m(398,38),m(410,46),16),4,g(0));ribbon(bez(m(402,18),m(390,26),m(389,38),m(400,47),16),2,g(.05))});
- // the neck melts into the body
- cut(()=>{const q=x.createLinearGradient(20,0,190,0);q.addColorStop(0,'rgba(0,0,0,1)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(-10,-52,202,104)});
+ const Z=1.5,k=painter(760*Z,520*Z,4177),{x,R,wash,fog}=k,tmp=document.createElement('canvas');tmp.width=k.c.width;tmp.height=k.c.height;const y=tmp.getContext('2d');y.lineCap='round';
+ for(const c of[x,y]){c.scale(Z,Z);c.translate(0,260)}
+ const bez=(a,b,c,d,n=46)=>Array.from({length:n+1},(_,i)=>{const t=i/n,m=1-t;return[0,1].map(j=>m*m*m*a[j]+3*m*m*t*b[j]+3*m*t*t*c[j]+t*t*t*d[j])});
+ // one stroke on its own sheet: ragged edge, split hairs of bare paper towards the end, then laid on the painting
+ const brush=(P,w,al=.9,dry=.5,ink='16,16,16')=>{const n=P.length,N=P.map((p,i)=>{const q=P[Math.min(n-1,i+1)],r=P[Math.max(0,i-1)],l=Math.hypot(q[0]-r[0],q[1]-r[1])||1;return[-(q[1]-r[1])/l,(q[0]-r[0])/l]}),A=[],B=[],ph=R(0,9);
+  P.forEach((p,i)=>{const t=i/(n-1),h=w(t)*Math.min(1,Math.sqrt(t*9)+.12),e=1+.13*Math.sin(t*23+ph)+R(-.1,.1),f=1+.13*Math.sin(t*19+ph*2)+R(-.1,.1);A.push([p[0]+N[i][0]*h*e,p[1]+N[i][1]*h*e]);B.unshift([p[0]-N[i][0]*h*f,p[1]-N[i][1]*h*f])});
+  y.clearRect(-5,-265,770,530);y.globalCompositeOperation='source-over';y.fillStyle=`rgb(${ink})`;y.beginPath();[...A,...B].forEach((p,i)=>i?y.lineTo(...p):y.moveTo(...p));y.closePath();y.fill();
+  y.globalCompositeOperation='destination-out';const m=Math.round(w(.4)*1.5*dry);for(let j=0;j<m;j++){const o=R(-.92,.92),s=mix(.95,.18,R()*dry)*R(.7,1),a=Math.floor(s*n),b=Math.min(n-1,a+Math.floor(R(.12,.5)*n));y.strokeStyle=`rgba(0,0,0,${R(.45,1)})`;y.lineWidth=R(.5,1.9);y.beginPath();for(let i=a;i<=b;i++){const q=w(i/(n-1))*o,c=[P[i][0]+N[i][0]*q,P[i][1]+N[i][1]*q];i>a?y.lineTo(...c):y.moveTo(...c)}y.stroke()}
+  x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=al;x.drawImage(tmp,0,0);x.restore()};
+ const drop=(w,e=.8)=>t=>w*Math.pow(Math.max(0,1-t),e)*(.45+.9*Math.sin(Math.PI*Math.min(1,t*.7+.18)))+.4,leaf=w=>t=>w*Math.sin(Math.PI*Math.min(1,t*.94+.04))**.9+.4;
+ const both=f=>{for(const s of[1,-1])f((X,Y)=>[X+R(-4,4),Y*s+R(-4,4)])},put=(m,q,w,al,dry)=>brush(bez(...q.map(p=>m(...p))),w,al,dry);
+ // damp ground
+ both(m=>{for(let i=0;i<5;i++)wash(...m(R(110,320),R(40,120)),R(60,110),R(24,44),R(.08,.2));wash(...m(430,40),120,50,.3);wash(...m(590,18),74,34,.4)});
+ // mane: five loaded strokes a side, a few loose hairs
+ both(m=>{put(m,[[196,26],[126,62],[78,22],[4,64]],drop(17),.92,.9);put(m,[[252,40],[186,112],[108,56],[30,146]],drop(20),.95,1);put(m,[[306,50],[258,158],[164,104],[82,212]],drop(20),.92,1.1);put(m,[[350,58],[330,164],[250,146],[186,238]],drop(15),.8,1.2);put(m,[[388,64],[376,122],[340,142],[306,186]],drop(9),.6,1);
+  for(let i=0;i<5;i++){const u=R();put(m,[[mix(210,350,u),44],[mix(150,330,u),mix(90,170,u)],[mix(90,250,u),mix(50,140,u)],[mix(0,210,u)+R(-24,16),mix(100,250,u)+R(-10,10)]],drop(R(1.2,2.4),.5),R(.4,.75),.3)}});
+ // skull and muzzle: two wide strokes with a breath of paper between
+ both(m=>{put(m,[[10,14],[200,20],[330,32],[486,34]],t=>18+9*Math.sin(Math.PI*Math.min(1,t*1.05))*t-17*ss(.86,1,t),.94,.7);put(m,[[330,46],[372,86],[436,90],[488,44]],leaf(15),.92,.7);
+  put(m,[[462,28],[520,22],[570,20],[628,34]],t=>8+7*Math.sin(Math.PI*t)-6*ss(.9,1,t),.93,.9);put(m,[[570,36],[604,60],[640,46],[652,8]],leaf(9),.93,.5);
+  put(m,[[580,46],[574,72],[552,80],[528,104]],drop(6),.85,.8);put(m,[[502,48],[492,76],[470,86],[446,116]],drop(7),.85,.8)});
+ // eyes: paper left bare, a touch of red, a heavy brow
+ both(m=>{const[a,b]=m(462,57);fog(a,b,22,12,1);fog(a,b,17,9,1);wash(a+2,b,9.5,7,1,'225,30,25');wash(a+4,b,3.6,4,.9);put(m,[[500,40],[474,34],[442,36],[404,16]],drop(9,.6),.95,.7)});
+ // antlers last, in thinner ink, with bare paper kept round them
+ both(m=>{const H=(q,w,al)=>{const P=bez(...q.map(p=>m(...p)));P.forEach((p,i)=>{if(i%2&&i>3)fog(p[0],p[1],(1-i/60)*w*2.1+3,(1-i/60)*w*1.7+3,.55)});brush(P,drop(w,.5),al,.9)};
+  H([[404,30],[384,84],[352,176],[232,232]],10,.9);H([[370,104],[384,140],[396,164],[430,182]],6.5,.85);H([[334,166],[330,196],[312,226],[330,250]],6,.8)});
+ for(let i=0;i<13;i++){const a=R(0,6.28),l=R(150,235);wash(330+Math.cos(a)*l*1.1,Math.sin(a)*l*.9,R(1.4,5),R(1.4,4.4),R(.4,.9))}                              // drops off the brush
+ x.save();x.globalCompositeOperation='destination-out';const q=x.createLinearGradient(20,0,170,0);q.addColorStop(0,'rgba(0,0,0,1)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(-10,-50,182,100);x.restore();     // the neck melts into the body
  return k.c;
 },
-/* clouds in the old manner: curls heaped up, each lined with ink, long tails trailing off */
+/* clouds: only water and ink, pale on top and heavy underneath, let to run */
 may(){
- const k=painter(1000,460,2719),{x,R,stroke,fog}=k,puff=(cx,cy,q,d)=>{const P=[],n=46;for(let i=0;i<=n;i++){const t=i/n,a=Math.PI*(d>0?1.12:-.12)+d*t*Math.PI*2.9,l=q*(1-t*.86);P.push([cx+Math.cos(a)*l*1.12,cy+q*.1*t+Math.sin(a)*l*.92])}
-   x.fillStyle='rgba(240,239,234,.8)';x.beginPath();x.ellipse(cx,cy,q*1.13,q*.93,0,0,7);x.fill();const g=x.createLinearGradient(0,cy-q,0,cy+q);g.addColorStop(0,'rgba(60,60,60,.02)');g.addColorStop(1,'rgba(60,60,60,.34)');x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,q*1.13,q*.93,0,0,7);x.fill();
-   stroke(P,t=>(1.2+q*.075*Math.sin(Math.PI*Math.min(1,t*.8+.12)))*(1-t*.45),.85,.35);stroke(P.slice(4,34).map(p=>[cx+(p[0]-cx)*.88,cy+(p[1]-cy)*.88]),1.1,.35,.6)};
- const tail=(x0,y,l,h,al)=>{stroke(Array.from({length:40},(_,i)=>{const t=i/39;return[x0+l*t,y+Math.sin(t*5+h)*7-h*t*t]}),t=>1+9*Math.sin(Math.PI*t)**1.5,al,.75)};
- for(let i=0;i<9;i++)tail(R(10,260),R(300,420),R(420,700),R(-20,30),R(.12,.4));
- for(const[a,b,q,d]of[[250,300,62,1],[770,300,58,-1],[340,232,80,1],[668,236,76,-1],[470,176,92,1],[585,214,72,-1],[180,356,52,1],[846,352,50,-1],[420,310,74,1],[610,318,76,-1],[300,372,60,1],[720,378,58,-1],[515,352,66,1]])puff(a,b,q,d);
- for(let i=0;i<6;i++)tail(R(40,300),R(388,436),R(420,640),R(-10,16),R(.25,.65));
- for(let i=0;i<7;i++)fog(R(120,880),R(430,470),R(120,220),R(24,46),.9);k.mist(380,458);
+ const k=painter(1000,460,2719),{R,wash,fog}=k,puff=(cx,cy,q)=>{
+   for(let i=0;i<16;i++){const a=mix(-.25,Math.PI+.25,i/15),l=q*R(.8,.98);wash(cx+Math.cos(a)*l*1.25,cy+Math.sin(a)*l*.62,q*R(.2,.42),q*R(.1,.2),R(.12,.34))}
+   for(let i=0;i<7;i++){const a=mix(Math.PI*1.08,Math.PI*1.92,i/6);wash(cx+Math.cos(a)*q*1.12,cy+Math.sin(a)*q*.8,q*.42,q*.34,.5,'243,242,238')}
+   wash(cx,cy-q*.12,q*1.15,q*.72,.85,'243,242,238')};
+ for(let i=0;i<8;i++)wash(R(170,830),R(290,360),R(140,250),R(24,46),R(.14,.3));
+ for(const[a,b,q]of[[250,286,66],[760,290,62],[380,216,88],[630,212,84],[505,164,74],[180,330,46],[850,336,44],[500,290,96]])puff(a,b,q);
+ for(let i=0;i<9;i++)fog(80+i*105,R(400,440),R(90,150),R(20,60),R(.5,.9));
  return k.c;
 },
 rocks(){
@@ -582,7 +560,7 @@ float n=(fb(q/110.)-.5)*190.+(ns(q/23.)-.5)*50.,side=smoothstep(-205.,190.,q.x+n
 o=vec4(vec3(1.,1.,.985)*lum,1.)*side*end*al;}`);
 const pHead=prog(`#version 300 es
 in vec2 p;uniform vec2 res,c,dir;uniform float z,ro;out vec2 q;void main(){q=vec2(p.x*.5+.5,p.y*.5+.5);vec2 v=vec2(p.x*380.,p.y*260.*ro)*z;v=vec2(v.x*dir.x-v.y*dir.y,v.x*dir.y+v.y*dir.x)+c;gl_Position=vec4(v.x/res.x*2.-1.,1.-v.y/res.y*2.,0,1);}`,
-N+`uniform sampler2D t;uniform vec3 ink,bare,red;uniform float al;in vec2 q;out vec4 o;void main(){vec4 h=texture(t,q);float a=h.a*al;vec3 c=mix(ink,bare,smoothstep(.02,.9,h.g));o=vec4(mix(c,red,clamp((h.r-h.g)*1.25,0.,1.))*a,a);}`);
+N+`uniform sampler2D t;uniform vec3 ink,bare,red;uniform float al;in vec2 q;out vec4 o;void main(){vec4 h=texture(t,q);float a=h.a*al;vec3 c=mix(ink,bare,smoothstep(.06,.9,h.g));o=vec4(mix(c,red,clamp((h.r-h.g)*1.25,0.,1.))*a,a);}`);
 // silk with a wet wash
 const pBed=prog(VQ,N+`uniform sampler2D dye;uniform vec2 res;uniform float cam,T,ca,night;uniform vec3 A,B;in vec2 uv;out vec4 o;
 void main(){vec2 s=vec2(uv.x,1.-uv.y)*res,w=vec2(s.x,s.y+cam*.9);
@@ -610,11 +588,11 @@ if(K==0){a=1.-smoothstep(mix(.86,.6,haze*1.6),1.04,av+(wet-.5)*.16);
  I=1.-pale*.97*(1.-haze);
  float br=ns(vec2(uv.x*46.+sd,uv.y*1.4)),back=1.-smoothstep(.02,.1+.07*br,abs(uv.y-.2-.1*sin(uv.x*17.)));                                     // the dragon keeps one dry stroke along its back
  I=mix(I,1.-back*smoothstep(.42,.7,br)*.42*smoothstep(.1,.16,uv.x)*(1.-smoothstep(.75,.95,uv.x)),g*.35);
-  if(g>.3){float W=LW.y*.5,X=uv.x*LW.x/W,Y=uv.y*2.6,rw=floor(X),e=9.,sh=0.;                                    // scales overlap towards the tail, a ridge of small flames runs down the back
-   for(int i=0;i<2;i++){float q=rw-float(i),cy=fract(Y+.5*mod(q,2.))-.5,d=length(vec2((X-q)*.72,cy*1.18));if(d<.86){e=abs(d-.76);sh=d;break;}}
-   float fw=max(fwidth(X)*1.2,.05),ln=1.-smoothstep(.035,.035+fw,e),side=smoothstep(.16,.3,av)*(1.-smoothstep(.72,.98,av)),z=smoothstep(.09,.15,uv.x)*(1.-smoothstep(.8,.97,uv.x));
-   float rg=fract(X*.5+av*2.4),rid=(1.-smoothstep(.0,.07,abs(rg-.5)-.05))*(1.-smoothstep(.12,.2,av));
-   I=mix(I,1.-max(max(ln*.72,(1.-sh)*.2)*side,rid*.62)*z,smoothstep(.3,.7,g));}
+  if(g>.3){float W=LW.y,X=uv.x*LW.x/W,Y=uv.y*3.1,mg=smoothstep(.3,.7,g),z=smoothstep(.07,.13,uv.x);                    // one long loaded stroke: split hairs of paper, thin places, and here and there a hint of scales
+   float hair=ns(vec2(uv.y*17.+sd,X*.16))*.6+ns(vec2(uv.y*39.+sd,X*.3))*.4,dry=smoothstep(.42,.72,ns(vec2(X*.21+sd,uv.y*1.3))*.7+fb(vec2(X*.5,uv.y*2.))*.4);
+   float white=smoothstep(.56,.72,hair)*dry*(1.-smoothstep(.86,1.,av));
+   float q=floor(X*1.7),cy=fract(Y*.8+.5*mod(q,2.))-.5,d=length(vec2((X*1.7-q)*.8,cy*1.2)),sc=(1.-smoothstep(.05,.2,abs(d-.6)+(ns(bx/2.6)-.5)*.16))*smoothstep(.5,.68,fb(vec2(X*.33+7.,uv.y+sd)))*(1.-smoothstep(.6,.9,av));
+   I=mix(I,1.-max(white*.8,sc*.22)*z,mg);a*=1.-mg*z*(.55*white+.22*smoothstep(.45,.75,fb(vec2(X*.27+3.,uv.y*1.4))));}
   a*=1.-g*.35*smoothstep(.7,1.,uv.x);
  if(koi>0.){vec4 sk=texture(skin,vec2(uv.x/mix(.68,1.,g),uv.y*(fract(sd)>.5?1.:-1.)*.5+.5));float iv=mix(sk.g,sk.r,dy);iv=max(iv,smoothstep(.95,.985,av)*mix(1.,.75,dy));
   float rm=smoothstep(.9,.97,av);vec3 kk=mix(mix(c0,vec3(.9),dk),mix(mix(c1,vec3(.03),dk),dye,dy),iv);kk=mix(kk,vec3(.86),dk*rm*(1.-.6*dy));float ka=1.-smoothstep(1.-max(.02,fwidth(av)*1.3),1.,av);
@@ -712,7 +690,7 @@ in vec4 p,q;uniform vec2 res,off;uniform float cam,dpr;out vec4 k;void main(){ve
 N+`uniform vec3 light,red;uniform float sha;in vec4 k;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;
 if(k.w>1.5){float d=length(q),a=(exp(-d*d*26.)*1.1+exp(-d*d*5.)*.4)*(1.-smoothstep(.8,1.,d))*k.z;if(sha>0.)discard;o=vec4(mix(red,vec3(1.,.8,.6),exp(-d*d*50.)*.8)*a,a*.9);return;}
 float s=sin(k.x),c=cos(k.x);q=mat2(c,-s,s,c)*q;q.y/=max(.18,abs(k.y));float hw=.62*pow(max(0.,(1.-q.x)*.5),.55)*smoothstep(-1.,.2,q.x)*(1.-.35*smoothstep(.55,.9,q.x)*step(abs(q.y),.12)),d=hw-abs(q.y),a=smoothstep(0.,.1,d)*k.z;
-if(sha>0.){o=vec4(0,0,0,a*sha);return;}float ed=1.-smoothstep(.02,.13,d),v=1.-smoothstep(.0,.05,abs(q.y)-.01*(1.-q.x));vec3 C=mix(mix(mix(vec3(.55),vec3(.98,.975,.96),smoothstep(-.9,.3,q.x)),red*mix(.7,1.08,smoothstep(-.9,.3,q.x)),k.w),mix(vec3(.12),red*.45,k.w),clamp(ed*.8+v*.35*step(q.x,.45),0.,1.));o=vec4(C*light*a,a);}`);
+if(sha>0.){o=vec4(0,0,0,a*sha);return;}float ed=1.-smoothstep(.02,.13,d),v=1.-smoothstep(.0,.05,abs(q.y)-.01*(1.-q.x));vec3 C=mix(mix(mix(vec3(.55),vec3(.98,.975,.96),smoothstep(-.9,.3,q.x)),red*mix(.7,1.08,smoothstep(-.9,.3,q.x)),k.w),mix(vec3(.3),red*.6,k.w),clamp(ed*.32+smoothstep(.1,-.9,q.x)*.35,0.,1.));o=vec4(C*light*a,a);}`);
 const pArt=prog(`#version 300 es
 in vec2 p;uniform vec2 res;uniform vec4 b;out vec2 q;out vec2 uv;void main(){q=p*.5+.5;q.y=1.-q.y;vec2 v=b.xy+q*b.zw;uv=vec2(v.x/res.x,1.-v.y/res.y);gl_Position=vec4(uv*2.-1.,0,1);}`,
 N+`uniform sampler2D t,r;uniform vec2 px;uniform vec4 b;uniform float T,sway,bend,flip,night,al,rv;in vec2 q,uv;out vec4 o;
@@ -892,7 +870,7 @@ function place(){
  //      name, section, side, vertical (in section), width, sway, how much ripples bend it
  places=[['bamboo',0,1,.0,330,7,.25],['rocks',0,1,1.0,500,0,.12],['lotus',1,0,1.02,470,3,.5],['rocks',2,0,1.02,400,0,.12],['lotus',3,0,1.0,400,3,.5],['falls',5,1,.5,560,0,.1],['may',6,0,1.0,760,0,.2],['may',6,1,small?.26:.46,620,0,.2]].map(([n,i,right,fy,bw,sway,bend])=>{
   const sec=secs[i],w=bw*k*(n==='falls'?small?.9:1.12:1),h=w*SIZE[n][1]/SIZE[n][0],top=n==='bamboo';
-  return{n,w,h,sway,bend,flip:right?0:1,drift:n==='may'?(right?-1:1):0,x:n==='may'?(right?W-w*(small?.72:.66):-w*.2):right?W-w*(n==='falls'?(small?.8:.96):top?(small?.6:.74):.86):-w*(top&&small?.4:.14),y:n==='falls'?sec.top+sec.h*(small?.62:.5)-h*.5:top?sec.top+sec.h*fy-h*(small?.3:.08):sec.top+sec.h*fy-h*(small&&n==='rocks'?.66:1),night:sec.classList.contains('night')?n==='lotus'?2:1:0}});
+  return{n,w,h,sway,bend,flip:right?0:1,drift:n==='may'?(right?-1:1):0,back:n==='may'?1:0,x:n==='may'?(right?W-w*(small?.72:.66):-w*.2):right?W-w*(n==='falls'?(small?.8:.96):top?(small?.6:.74):.86):-w*(top&&small?.4:.14),y:n==='falls'?sec.top+sec.h*(small?.62:.5)-h*.5:top?sec.top+sec.h*fy-h*(small?.3:.08):sec.top+sec.h*fy-h*(small&&n==='rocks'?.66:1),night:sec.classList.contains('night')?n==='lotus'?2:1:0}});
  //      far hills lie under the water and drift slower than the page
  for(const[i,fy,al]of[[2,.72,.95],[3,.7,.62]]){const sec=secs[i],w=Math.max(W*1.16,small?860:0),h=w*.35;places.push({n:'hills',deep:1,w,h,sway:0,bend:.5,flip:i===3?1:0,al,mid:sec.top+sec.h/2,x:(W-w)/2+(small?(i===3?.2:-.18)*W:0),y:sec.top+sec.h*fy-h/2,night:sec.classList.contains('night')?1:0})}
  $$('.paint').forEach(e=>{const r=e.getBoundingClientRect();places.push({n:e.dataset.art,x:r.left,y:r.top+scrollY,w:r.width,h:r.height,sway:0,bend:.55,flip:0,night:2,soak:1})});
@@ -1075,7 +1053,7 @@ function draw(){
 /* ---------- loop ---------- */
 let t0=performance.now(),slow=0,frames=0;
 function frame(t){
- const raw=(t-t0)/1000,dt=clamp(raw,0,.034);t0=t;glideStep(Math.min(raw,auto?.1:.05));cam=clamp(goalY===null?scrollY:Math.round(curY*devicePixelRatio)/devicePixelRatio,0,1e7);
+ const raw=(t-t0)/1000,dt=clamp(raw,0,.034);t0=t;glideStep(Math.min(raw,auto?1:.05));cam=clamp(goalY===null?scrollY:Math.round(curY*devicePixelRatio)/devicePixelRatio,0,1e7);
  if(!zen&&t-last>150000)setZen(2);
  update(dt);clock();draw();
  if(raw<.2&&++frames>30){slow=slow*.95+raw*.05;if(slow>.03&&quality>.55&&frames>90){quality*=.75;frames=0;slow=0;size();draw()}}   // drop resolution on slow devices
