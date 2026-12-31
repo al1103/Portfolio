@@ -3,5 +3,5 @@ Vuốt, thân, bờm và mây lấy từ tranh "Dragon emerging from clouds", ch
 Freer Gallery of Art, National Museum of Asian Art, Smithsonian Institution, Gift of Charles Lang Freer, F1904.276.
 Giấy phép: CC0 1.0 (phạm vi công cộng).
 https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1904.276/
-Đã sửa: tách nền giấy, bỏ màu, tăng tương phản, cắt rời vuốt, thay đầu rồng bằng đầu tự vẽ kiểu phương Tây.
+Đã sửa: tách nền giấy, bỏ màu, tăng tương phản, cắt rời vuốt, thay đầu rồng bằng đầu tự vẽ kiểu phương Tây (sừng, gai và nanh dài uốn từ nét vuốt trong tranh).
 File là một tờ gồm các phần rời: thân cùng bờm và mây, hai vuốt, sọ, hàm dưới, lưỡi. Shader pRoar ghép và cho từng phần cử động.
