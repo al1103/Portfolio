@@ -79,7 +79,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-
 #ao{min-height:100svh;padding-block:110px 9vh}
 #ao .txt{max-width:min(720px,58vw)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.hint{font-size:15px;font-weight:500}.nogl #moon .hint,.dung #moon .hint{display:none}.finger{display:none}@media(hover:none){.finger{display:inline}.mouse{display:none}}
+.hint{font-size:15px;font-weight:500}.nogl #moon .hint,.dung #moon .hint{display:none}#gam-tieng{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}#gam-tieng:focus-visible{outline:2px solid currentColor;outline-offset:2px}.finger{display:none}@media(hover:none){.finger{display:inline}.mouse{display:none}}
 @media(max-width:820px){#ao{align-content:end}#ao .txt{max-width:none;gap:16px}section{min-height:150vh;align-content:start;padding-top:24vh}}
 </style>
 <main>
@@ -175,7 +175,7 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:5
   <h2>Liên hệ</h2>
   <a href="https://github.com/al1103" target="_blank" rel="noopener">github.com/al1103</a>
    <span class="seal" aria-hidden="true">Ao<br>cá</span>
-   <p class="hint">Chạm vào rồng, nó sẽ gầm.</p>
+   <p class="hint">Chạm vào rồng, nó sẽ gầm. <button id="gam-tieng" type="button">Tắt tiếng gầm</button></p>
  </div>
 </section>
 </main>
@@ -652,18 +652,38 @@ o=vec4(vec3(1.,1.,.985)*lum,1.)*side*end*al;}`);
 const pHead=prog(`#version 300 es
 in vec2 p;uniform vec2 res,c,dir;uniform float z,ro;out vec2 q;void main(){q=vec2(p.x*.5+.5,p.y*.5+.5);vec2 v=vec2(p.x*380.,p.y*260.*ro)*z;v=vec2(v.x*dir.x-v.y*dir.y,v.x*dir.y+v.y*dir.x)+c;gl_Position=vec4(v.x/res.x*2.-1.,1.-v.y/res.y*2.,0,1);}`,
 N+`uniform sampler2D t;uniform vec3 ink,bare,red;uniform float al;in vec2 q;out vec4 o;void main(){vec4 h=texture(t,q);float a=h.a*al;vec3 c=mix(ink,bare,smoothstep(.06,.9,h.g));o=vec4(mix(c,red,clamp((h.r-h.g)*1.25,0.,1.))*a,a);}`);
-// the roar: the old dragon (anh/rong-gam.webp, see anh/nguon.txt) blooms out of the mouth, the lower jaw swings on its hinge, everything shivers with the breath, then the water takes it back
+// the roar: an old brush dragon (anh/rong-gam.webp, see anh/nguon.txt) cut into parts like a shadow puppet. Skull, jaw, tongue and claws turn on their joints, the body and the mane ripple, breath pours out, then the water takes it all back
 const pRoar=prog(`#version 300 es
 in vec2 p;uniform vec2 res,c;uniform float z,tilt;out vec2 q,uv;void main(){vec2 k=p*vec2(961.,695.)*z;q=(p*1.2)*.5+.5;q.y=1.-q.y;vec2 v=vec2(k.x*cos(tilt)-k.y*sin(tilt),k.x*sin(tilt)+k.y*cos(tilt));v=vec2(c.x+v.x,c.y-v.y);uv=vec2(v.x/res.x,1.-v.y/res.y);gl_Position=vec4(uv*2.-1.,0,1);}`,
-N+`uniform sampler2D t,e;uniform float T,rv,open,life,force,night;uniform vec3 red;in vec2 q,uv;out vec4 o;
+N+`uniform sampler2D t,e;uniform float T,rv,life,force,night,bolt;uniform vec2 lunge;uniform vec4 jt,cl,wv,br;uniform vec3 red;in vec2 q,uv;out vec4 o;
+vec2 rot(vec2 v,float a){float s=sin(a),c=cos(a);return vec2(v.x*c-v.y*s,v.x*s+v.y*c);}
+vec4 part(vec2 p,vec4 b,vec2 at,float lod){vec2 m2=min(p-b.xy,b.zw-p);float m=smoothstep(0.,7.,min(m2.x,m2.y));if(m<=0.)return vec4(0);vec4 h=textureLod(t,(at+p-b.xy)/vec2(1602.,2048.),lod);h.rgb=mix(h.rgb,red,clamp((h.r-h.g)*1.5,0.,1.)*.8);h.a*=m;return vec4(h.rgb*h.a,h.a);}
+vec4 over(vec4 a,vec4 b){return a+b*(1.-a.a);}
 void main(){vec2 w=q*vec2(1602.,1158.),e0=(q-vec2(.49,.58))*vec2(1.,.78);float d=length(e0),n1=fb(w/150.+T*.1);
 float seen=smoothstep(0.,.3,rv*1.35-d*.9-(n1-.4)*.5)*smoothstep(0.,.34,life*1.3-fb(w/70.+T*.12)*.95);{vec2 m=smoothstep(vec2(-.1),vec2(.1),q)*smoothstep(vec2(1.1),vec2(.9),q);seen*=m.x*m.y;}if(seen<.004){o=vec4(0);return;}
-vec2 u=q,ez=texture(e,uv).xy;{vec2 v=w-vec2(967.,746.);float r=length(v),a=atan(v.y,-v.x);if(a>0.&&a<1.75){a=a<.95*open?a/open:.95+(a-.95*open)*.8/(1.75-.95*open);u=(vec2(967.,746.)+vec2(-cos(a),sin(a))*r)/vec2(1602.,1158.);}}
-u-=vec2(ez.x,-ez.y)*.2/vec2(1602.,1158.);u+=normalize(e0+1e-4)*sin(d*46.-T*24.)*.0035*force;u+=(vec2(fb(w/64.+T*.25),fb(w/64.+9.-T*.2))-.5)*(.006+.05*(1.-rv)+.07*(1.-life));
-float soft=(1.-rv)*4.+(1.-life)*3.+.7*smoothstep(.42,.66,fb(w/120.+4.));vec2 in_=smoothstep(vec2(0.),vec2(.03),u)*smoothstep(vec2(1.),vec2(.97),u);
-vec4 h=textureLod(t,u,soft);float a=h.a*in_.x*in_.y;vec3 c=h.rgb;c=mix(c,red,clamp((h.r-h.g)*1.5,0.,1.)*.8);a*=mix(1.,.45+.8*fb(w/46.+2.),.22);                      // washes thick and thin
-float fogy=exp(-d*d*(5.6-1.4*force))*(.35+1.1*fb(w/170.-vec2(0.,T*.12)))*(1.-.16*night)*.9;vec3 mist=mix(vec3(.93,.93,.91),vec3(.8,.8,.78),night);                 // breath and lit cloud behind it
-vec4 k=vec4(mist*fogy,fogy);k=vec4(c*a+k.rgb*(1.-a),a+k.a*(1.-a));o=k*seen;}`);
+vec2 NK=vec2(1070.,640.),HG=vec2(967.,746.),ez=texture(e,uv).xy,mouth=NK+lunge+rot(vec2(-330.,70.),jt.y),dir=rot(vec2(-1.,.16),jt.y);
+vec2 p=w-vec2(ez.x,-ez.y)*.2;p+=(vec2(fb(w/64.+T*.25),fb(w/64.+9.-T*.2))-.5)*(5.+80.*(1.-rv)+110.*(1.-life));
+{vec2 v=w-mouth;float l=length(v),f=br.y*1500.,k=(l-f)/90.;p-=v/max(l,1.)*exp(-k*k)*26.*br.z*exp(-br.y*1.6);p+=v/max(l,1.)*sin(l/21.-T*34.)*2.6*force*exp(-l/700.);}                    // the blast runs out through the paper
+float lo=(1.-rv)*3.+(1.-life)*3.,wet=.6*smoothstep(.42,.66,fb(w/120.+4.));
+// cloud, body and mane are one sheet that bends
+float s=clamp((p.x-1000.)/340.,0.,1.),mb=smoothstep(1130.,1230.,p.x)*smoothstep(640.,470.,p.y),mm=smoothstep(840.,900.,p.x)*smoothstep(1500.,1290.,p.x)*smoothstep(440.,500.,p.y)*smoothstep(810.,730.,p.y);
+vec2 b=p;b.x-=(sin(p.y/74.+T*3.6)+.35*sin(p.y/31.+T*6.1))*wv.x*mb*smoothstep(-20.,330.,p.y);b.y-=sin(p.y/118.+T*2.7)*wv.x*.5*mb;
+b-=lunge*(1.-s)*mm+vec2(wv.z*s*62.,0.)*mm;b.y-=(sin(p.x/47.-T*11.+p.y/80.)*s*1.2+sin(p.x/24.-T*17.+p.y/33.)*.45*s)*wv.y*mm;
+b+=(vec2(fb(w/92.+vec2(T*.22,0.)),fb(w/92.+vec2(7.,-T*.2)))-.5)*(18.+34.*force)*(1.-.75*max(mb,mm));
+vec4 k=part(b,vec4(0,0,1602,1158),vec2(0),lo+wet);k*=mix(1.,.5+.8*fb(w/46.+2.),.2*(1.-max(mb,mm)));
+// breath, torn into streaks
+if(br.x>.01){vec2 v=w-mouth;float al=dot(v,dir),pr=dot(v,vec2(-dir.y,dir.x)),wd=34.+max(al,0.)*.42,edge=br.y*1250.;float st=fb(vec2(al/210.-T*5.,pr/46.+fb(vec2(al/130.-T*3.,pr/90.))*2.4));
+ float f=smoothstep(-10.,70.,al)*(1.-smoothstep(edge*.55,edge+30.,al+(st-.5)*260.))*exp(-pr*pr/(wd*wd))*smoothstep(.3,.62,st)*br.x;k=over(vec4(vec3(.95,.94,.9)*f*.86,f*.86),k);}
+vec2 h=rot(p-NK-lunge,-jt.y)+NK,j=rot(h-HG,-jt.x)+HG,l=rot(h-HG,-jt.x*.62)+HG;l.y+=sin(l.x/40.+T*13.)*jt.z*clamp((960.-l.x)/280.,0.,1.);
+float hl=min(3.,lo+wet*.5);
+{vec2 a=p-vec2(1290.,806.)-cl.zw*.3;float r=length(a);a=rot(a,-(cl.y+.1*cl.w/40.*smoothstep(60.,330.,r)));a/=1.+.12*cl.w/40.;k=over(part(a+vec2(1290.,806.),vec4(916,740,1352,1096),vec2(432,1174),hl),k);}
+k=over(part(j,vec4(612,520,1068,960),vec2(884,1174),hl),k);
+k=over(part(l,vec4(650,660,960,800),vec2(800,1640),hl),k);
+{vec4 hd=part(h,vec4(590,300,1370,818),vec2(0,1530),hl);vec2 ey=(h-vec2(921.,571.))/vec2(34.,26.);hd.rgb+=red*exp(-dot(ey,ey))*jt.w*hd.a*.9;k=over(hd,k);}
+{vec2 P1=vec2(655.,535.),a=p-P1-vec2(cl.z*1.7,cl.z*.7);float r=length(a);a=rot(a,-(cl.x-.3*cl.w/40.*smoothstep(70.,370.,r)));a.y/=1.+.32*cl.w/40.;k=over(part(a+P1,vec4(296,376,712,716),vec2(0,1174),hl),k);}
+k.rgb+=k.a*bolt*.16;
+float fogy=exp(-d*d*(5.6-1.4*force))*(.3+1.1*fb(w/170.-vec2(0.,T*.12)))*(1.-.16*night)*.72;vec3 mist=mix(vec3(.93,.93,.91),vec3(.8,.8,.78),night);                 // lit cloud behind it
+o=over(k,vec4(mist*fogy,fogy))*seen;}`);
 // silk with a wet wash
 const pBed=prog(VQ,N+`uniform sampler2D dye;uniform vec2 res;uniform float cam,T,ca,night;uniform vec3 A,B;in vec2 uv;out vec4 o;
 void main(){vec2 s=vec2(uv.x,1.-uv.y)*res,w=vec2(s.x,s.y+cam*.9);
@@ -1064,6 +1084,14 @@ const setSound=m=>{tone=m;label();
 $('#tieng').onclick=()=>{if(performance.now()-shy<700)return;const m=(tone+1)%3;try{localStorage.setItem('ao-tieng',m)}catch{}setSound(m)};
 addEventListener('ngam',e=>{let m=0;try{m=+localStorage.getItem('ao-tieng')||0}catch{}if(e.detail){if(m)setSound(m%3)}else if(ac)setSound(0)});
 document.addEventListener('visibilitychange',()=>{if(ac&&tone)document.hidden?ac.suspend():ac.resume()});
+/* the dragon's own voice (am-thanh/rong-gam.mp3). A browser lets a page speak only after the visitor has clicked or typed, so until then it roars in silence */
+const bellow=(()=>{let ctx=null,buf=null,ask=null,src=null,vol=null,off=false;try{off=localStorage.getItem('ao-gam')==='0'}catch{}
+ const wake=()=>{const A=window.AudioContext||window.webkitAudioContext;if(off||!A)return;ctx||=new A();if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx},load=()=>ask||=fetch('am-thanh/rong-gam.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ctx.decodeAudioData(b,y,n))).then(b=>buf=b).catch(()=>{ask=null});
+ for(const n of['pointerup','keydown'])addEventListener(n,()=>{if(!ctx||ctx.state==='suspended')wake()},{passive:true});
+ const hush=(s=.25)=>{if(!src)return;const a=src;src=null;vol.gain.setTargetAtTime(0,ctx.currentTime,s);setTimeout(()=>{try{a.stop()}catch{}},s*5e3)};
+ const play=()=>{if(off||!ctx||document.hidden)return;const mine=roar;load().then(()=>{if(!buf||roar!==mine||off||ctx.state!=='running'||roar.t>ROAR-1||document.hidden)return;hush(.05);vol=ctx.createGain();vol.gain.value=.8*mix(.75,1,roar.s);vol.connect(ctx.destination);src=ctx.createBufferSource();src.buffer=buf;src.connect(vol);src.start(0,Math.min(roar.t,buf.duration))})};
+ const b=$('#gam-tieng'),show=()=>b.textContent=off?'Bật tiếng gầm':'Tắt tiếng gầm';show();b.onclick=()=>{off=!off;try{localStorage.setItem('ao-gam',off?'0':'1')}catch{}if(off)hush(.1);else wake();show()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)hush(.05)});return{play,hush,near:()=>{if(ctx&&!off)load()}}})();
 const skin=koiSkin();
 const INKY={hills:1,rocks:.75,bamboo:.5,lotus:.55,may:.7,thuyen:.35,nhan:.3,co:.3},art={falls:1},SIZE={rocks:[760,560],bamboo:[560,900],lotus:[700,620],hills:[1600,560],falls:[760,1980],may:[1000,460],thuyen:[640,240],nhan:[900,380],but:[1000,1100],co:[520,460],xuan:[460,780],ha:[460,780],thu:[460,780],dong:[460,780]};
 let places=[];
@@ -1151,13 +1179,23 @@ const flurry=dt=>{const i=cur(),day=i<3&&!solo?(small?7:15)*mix(1,gz.petal,gz.e)
  if(gz.on&&gz.fly>.3&&bits.length<(small?12:26)&&rr()<dt*3)bits.push({k:3,red:0,x:rr()*W,y:cam+rr()*H,vx:0,vy:0,a:0,sp:0,s:rr()*99,z:(20+rr()*18)*mix(S,1,.5),f:1,al:0,life:9+rr()*9});
  if(hero.g>.45&&hero.P&&!gentle)for(let e=dt*(bolt>0?70:6);e>0;e--)if(rr()<e){const q=hero.P[hero.P.length*(bolt>0?rr():.15+.85*rr())|0];if(q[1]>cam-40&&q[1]<cam+H+40)bits.push({k:2,red:1,x:q[0]+(rr()-.5)*hero.W*2.4,y:q[1]+(rr()-.5)*hero.W*2.4,vx:(rr()-.5)*60,vy:-10-rr()*40,a:0,sp:0,s:rr()*99,z:(6+rr()*12)*mix(S,1,.5),f:1,al:1,life:1.4+rr()*2.2})}
 };
-/* the dragon roars once as it is born from the carp, and again whenever someone touches it */
-let roar={t:9,x:0,y:0,s:1,cam:0};
-const ROAR=5.6,roars=(x,y,s)=>{if(roar.t<ROAR*.7||!art.gam)return;roar={t:0,x,y,s,cam}};
-function breathe(dt){if(roar.t>ROAR)return;const a=roar.t;roar.t+=dt;if(gentle||calm)return;const t=roar.t,y=roar.y+cam-(cam-roar.cam)*.5,R=170*roar.s,on=x=>a<x&&t>=x;
- if(on(.95)&&cur()===5){bolt=.92;boltX=clamp(roar.x+(roar.x>W/2?-1:1)*W*.2,W*.1,W*.9)}
- if(t>.9&&t<3.3){for(let i=0;i<6;i++){const b=i*1.047+t*1.7,k=1+.6*Math.sin(t*9+i);stir.unshift([roar.x+Math.cos(b)*R*k,y+R*.3+Math.sin(b)*R*k,70*roar.s+20,Math.cos(b)*560,Math.sin(b)*560,.34])}
-  for(const x of[.95,1.4,1.85,2.35,2.9])if(on(x))for(const q of[.9,1.7])ripple(roar.x,y+R*.3,R*q,1)}}
+/* the dragon roars once as it is born from the carp, and again whenever someone touches it. It draws back, strikes, roars, snaps once more and goes */
+let roar={t:99,x:0,y:0,s:1,cam:0};
+const ROAR=7.8,roars=(x,y,s)=>{if(roar.t<ROAR*.8||!art.gam)return;roar={t:0,x,y,s,cam};bellow.play()};
+const kick=(t,a,w,d)=>{const x=t-a;return x<0?0:1-Math.exp(-d*x)*(Math.cos(w*x)+d/w*Math.sin(w*x))};                      // a blow that overshoots and rings
+function pose(t,still){
+ if(still)return{jaw:0,head:0,lunge:[0,0],tongue:0,eye:0,claw:[0,0,0,0],body:0,mane:0,wind:0,breath:[0,0,0],cry:0};
+ const A=ss(.4,1.02,t),B=kick(t,1.1,13,4.6),C=ss(3.35,4,t),D=kick(t,4.42,15,6),E=ss(5.15,5.8,t),cry=clamp(B,0,1)*(1-C),snap=clamp(D,0,1)*(1-E),s=Math.sin,m=(a,b,k)=>a+(b-a)*k;
+ let jaw=m(.14+.03*s(t*2.2),.35,A);jaw=m(m(m(m(jaw,-.25,B),.24,C),-.13,D),.26,E)+.022*s(t*43)*cry+.02*s(t*51)*snap;
+ let head=m(0,.15,A);head=m(m(m(m(head,-.1,B),.07,C),-.13,D),.02,E)+(.05*s((t-1.1)*3.1)+.012*s(t*37))*cry+.012*s(t*1.7);
+ const run=(a,b,c,d)=>m(m(m(m(m(0,a,A),b,B),c,C),d,D),0,E),x=run(70,-78,18,-60),y=run(-34,34,-12,24);
+ const B1=kick(t,1.2,10,4.2),D1=kick(t,4.36,12,5),c1=m(m(m(m(.3*A,-.2,B1),.3,ss(3,4.1,t)),-.26,D1),0,E),c2=m(m(m(m(.16*A,-.14,B1),.12,ss(3.1,4.2,t)),-.16,D1),0,E),grip=m(m(m(m(-26*A,40,B1),-22,ss(2.9,4.1,t)),40,D1),0,E);
+ return{jaw,head,lunge:[x,y],tongue:7+15*cry+8*snap,eye:Math.max(cry,snap)*(.75+.25*s(t*29)),claw:[c1+.05*s(t*2.9)+.03*s(t*7.3)*cry,c2+.045*s(t*2.5+1),run(26,-46,10,-40),grip+6*s(t*3.7)],
+  body:13+13*cry+7*snap,mane:7+12*cry+8*snap,wind:cry+.6*snap+.12*s(t*2),breath:[Math.max(cry,snap*.8)*ss(0,.12,Math.max(t-1.1,0)),clamp(t>4.42&&t<6?(t-4.42)*1.25:(t-1.1)*.95,0,1.3),t>4.42?snap*.6:cry],cry:Math.max(cry,snap*.7)}}
+function breathe(dt){if(cur()>3)bellow.near();if(roar.t>ROAR)return;if(Math.abs(cam-roar.cam)>H*.8)bellow.hush();const a=roar.t;roar.t+=dt;if(calm)return;const t=roar.t,y=roar.y+cam-(cam-roar.cam)*.5,R=170*roar.s,on=x=>a<x&&t>=x;
+ if(!gentle&&(on(1.1)||on(4.42))&&cur()===5){bolt=.92;boltX=clamp(roar.x+(roar.x>W/2?-1:1)*W*(t>4?.3:.2),W*.1,W*.9)}
+ if(t>1.1&&t<3.5||t>4.4&&t<5.2){for(let i=0;i<6;i++){const b=i*1.047+t*1.7,k=1+.6*Math.sin(t*9+i);stir.unshift([roar.x+Math.cos(b)*R*k,y+R*.3+Math.sin(b)*R*k,70*roar.s+20,Math.cos(b)*560,Math.sin(b)*560,.34])}
+  for(const x of[1.12,1.55,2,2.5,3.05,4.44,4.85])if(on(x))for(const q of[.9,1.7])ripple(roar.x-R*.6,y+R*.3,R*q,1)}}
 let night_=0,bolt=0,boltX=0,muteA=0;
 function update(dt){
  T+=dt;stain=[];stir=[];step_=dt;opening(dt);gaze(dt);night_=mood()[5];muteA+=((mute?1:0)-muteA)*Math.min(1,dt*2);zenA+=((zen?1:0)-zenA)*Math.min(1,dt*(gz.on?1.1:2.6));
@@ -1228,9 +1266,10 @@ function brushDown(A,B){const t=op.t,x=op.x,k=Math.min(1.1,Math.max(.62,Math.min
    gl.uniform1f(u.al,.13);gl.uniform4f(u.b,bx+(46+far*160)*k,by+(74+far*160)*k,w,h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.uniform1f(u.al,1);gl.uniform4f(u.b,bx,by,w,h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
 let low=false,half_=0;
 let gamQ=0;const gamIn=()=>{if(gamQ)return;gamQ=1;fetch('anh/rong-gam.webp').then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>createImageBitmap(b,{premultiplyAlpha:'none'})).then(i=>{gamQ=0;if(!lost)hang_('gam',i)}).catch(()=>{const i=new Image;i.onload=()=>{try{if(!lost)hang_('gam',i);gamQ=0}catch{gamQ=2}};i.onerror=()=>gamQ=2;i.src='anh/rong-gam.webp'})};   // fetched only when the falls come near
-function face(A,B,night,red){if(!art.gam&&cur()>2)gamIn();const st=calm&&cur()===5&&turn()>.3&&!zen;if(!art.gam||!st&&roar.t>ROAR)return;const t=st?2:roar.t,g=gentle||st?0:1,z=Math.min(cw*(small?1.7:.88)/1602,ch*(small?.64:1.08)/1158)*(st?1:roar.s)*(1+.05*ss(.8,1.3,t)*g),off=st?0:cam-roar.cam,
-  life=(1-ss(3.5,ROAR,t))*(1-ss(ch*.35,ch*.85,Math.abs(off))),q=1-Math.exp(-Math.max(0,t-.85)*7),open=st?1:mix(.72,1.1,q)*(1-.3*ss(3,3.9,t))+.02*Math.sin(t*31)*g*q*(1-ss(2.6,3.2,t));if(life<.01)return;
- const u=use(pRoar);gl.bindVertexArray(quad);tex(u.t,0,art.gam);tex(u.e,5,e0.t);gl.uniform2f(u.res,cw,ch);gl.uniform2f(u.c,(st?cw*(small?.5:.57):roar.x)+Math.sin(t*47)*3*g*(t>.9&&t<2.8?1:0),(st?ch*(small?.73:.5):roar.y)-off*.5);gl.uniform1f(u.z,z);gl.uniform1f(u.tilt,-.03);gl.uniform1f(u.T,st?0:T);gl.uniform1f(u.rv,st?1:ss(0,1.15,t));gl.uniform1f(u.open,open);gl.uniform1f(u.life,life);gl.uniform1f(u.force,g*q*(1-ss(2.8,3.6,t)));gl.uniform1f(u.night,night);gl.uniform3fv(u.red,red);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function face(A,B,night,red){if(!art.gam&&cur()>2)gamIn();const st=calm&&cur()===5&&turn()>.3&&!zen;if(!art.gam||!st&&roar.t>ROAR)return;
+ const t=st?2:roar.t,m=pose(t,st),sh=gentle||st?0:m.cry*5*roar.s,z=Math.min(cw*(small?1.7:.88)/1602,ch*(small?.64:1.08)/1158)*(st?1:roar.s)*(1+(st?0:.07*kick(t,1.1,9,4)*(1-ss(3.3,4.4,t))+.05*kick(t,4.42,10,5)*(1-ss(5.1,6.2,t)))),off=st?0:cam-roar.cam,life=(1-ss(5.7,ROAR,t))*(1-ss(ch*.35,ch*.85,Math.abs(off)));if(life<.01)return;
+ const u=use(pRoar);gl.bindVertexArray(quad);tex(u.t,0,art.gam);tex(u.e,5,e0.t);gl.uniform2f(u.res,cw,ch);gl.uniform2f(u.c,(st?cw*(small?.5:.57):roar.x)+Math.sin(t*47)*sh,(st?ch*(small?.73:.5):roar.y)-off*.5+Math.cos(t*39)*sh*.7);gl.uniform1f(u.z,z);gl.uniform1f(u.tilt,-.03);gl.uniform1f(u.T,st?0:T);gl.uniform1f(u.rv,st?1:ss(0,1,t));gl.uniform1f(u.life,life);gl.uniform1f(u.force,m.cry);gl.uniform1f(u.night,night);gl.uniform1f(u.bolt,gentle?0:bolt);
+ gl.uniform2f(u.lunge,...m.lunge);gl.uniform4f(u.jt,m.jaw,m.head,m.tongue,m.eye);gl.uniform4f(u.cl,...m.claw);gl.uniform4f(u.wv,m.body,m.mane,m.wind,0);gl.uniform4f(u.br,...m.breath,0);gl.uniform3fv(u.red,red);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 function draw(){
  const[A,B,ca,li,glint,night]=mood();gl.disable(gl.BLEND);gl.bindVertexArray(quad);
  if(op.on&&op.go&&op.x<=0){prevCam=cam;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);brushDown(A,B);return}                 // nothing shows behind the blank sheet yet
