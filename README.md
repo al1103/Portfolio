@@ -19,7 +19,7 @@ Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và b
 - Cánh hoa và tàn lửa: `flurry()`. Gạt bèo: `hand` trong `update()`. Mây: `PAINT.may()`.
 - Nét mực theo chuột: `pen` trong `update()`, tan nhanh hay chậm ở `pDye`. Mực thấm vào cá: `tear` và `run` trong `pKoi`, `pKoiUp`.
 - Đoạn thác kể tích cá chép vượt Vũ Môn: `climb()` đưa cá lên ba bậc theo cuộn trang, `turn()` là lúc hóa rồng.
-- Rồng gầm: mặt rồng vẽ trong `PAINT.gam()`, nhịp gầm ở `roar`, `breathe()` (sóng, mực dạt ra, sét) và `face()` (há miệng, hiện, tan) với shader `pRoar`. Gầm một lần lúc hóa rồng, và mỗi khi chạm vào con rồng. Khi dừng chuyển động hoặc máy xin giảm chuyển động thì chỉ hiện hình, không rung.
+- Rồng gầm: con rồng vẽ bằng code trong `PAINT.gam()`, bố cục vuốt, thân và mây dựa theo tranh "Dragon emerging from clouds" (cho là của Hokusai, Freer Gallery of Art F1904.276, CC0), đầu tự vẽ kiểu rồng phương Tây, nhịp gầm ở `roar`, `breathe()` (sóng, mực dạt ra, sét) và `face()` (há miệng, hiện, tan) với shader `pRoar`. Gầm một lần lúc hóa rồng, và mỗi khi chạm vào con rồng. Khi dừng chuyển động hoặc máy xin giảm chuyển động thì chỉ hiện hình, không rung.
 - Cá mờ hay rõ: chỉnh `clear` trong `DEF`, hoặc kéo thanh **Độ rõ** ở nút **Chỉnh cá**.
 
 Vercel tự deploy khi `main` thay đổi (`vercel.json`).
