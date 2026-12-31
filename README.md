@@ -14,6 +14,8 @@ Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và b
 - Bắt đầu bơi: `swim()` cuộn đều tới cuối, `halt()` dừng khi có người chạm. Trong lúc bơi chữ tự ẩn (`setMute(true,true)`, lớp `boi`), bốn bức tranh vẫn còn; dừng hoặc tới cuối trang thì chữ hiện lại. Bấm nút Aa thì chữ hiện mà trang vẫn bơi.
 - Tiếng: bật sẵn, kêu từ lần chạm, bấm hoặc gõ phím đầu tiên vì trình duyệt chặn trước đó. Nút loa góc trái (`#loa`) tắt hết, lựa chọn nhớ trong `ao-tieng`. `hum()` chỉnh nước, mưa, chim, dế theo từng cảnh.
 - Pháo hoa mực: `firework(n, giãn cách, lời chúc)`, shader `pHoa`, bóng soi dưới nước. Tự bắn lúc giao thừa theo giờ máy khách (đếm ngược mười giây cuối), một loạt ngắn khi khách mở trang từ 18 giờ ngày 31/12 đến hết 1/1, và mỗi khi bấm Bắn pháo hoa ở Liên hệ.
+- Đàn trên mặt nước: chạm vào ao gảy một nốt đàn tranh (`pluck()`), trái trầm phải cao, ba con cá gần nhất quẫy theo. Vẫn thả mồi như cũ.
+- Hoa đăng: nút Thả hoa đăng ở Liên hệ và trong lúc ngắm ao. `release(chữ)` thả đèn, `float_()` cho đèn trôi rồi tan sau bốn phút. Điều ước chỉ nằm trong trang đang mở, không gửi, không lưu.
 - Chỉ ngắm ao: `gaze()` cho một ngày trôi qua trong 400 giây (`HOURS` là giờ và bảng màu), cứ vài nhịp có một việc nhỏ xảy ra. `gz.plan` xếp lại thuyền, nhạn cho mỗi ngày.
 - Âm thanh: `makeSound()` phát bản thu trong `am-thanh/`, chỉ tải khi người xem bấm **Bật tiếng**. Câu đàn nằm trong `PHRASES`. Nguồn và giấy phép ở `am-thanh/nguon.txt`, đừng xoá vì tiếng mưa bắt buộc ghi công.
 - Ẩn chữ: nút `#mute`, lớp `mute` trên `body`.
