@@ -79,7 +79,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-
 #ao{min-height:100svh;padding-block:110px 9vh}
 #ao .txt{max-width:min(720px,58vw)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.hint{font-size:15px;font-weight:500}.nogl #moon .hint,.dung #moon .hint{display:none}main>section>*{transition:opacity 1.3s}.xe main>section>*{opacity:0;transition-duration:.16s}.ve,.ve *{user-select:none;-webkit-user-select:none}#ban-phao,#goi-rong{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}#ban-phao:focus-visible,#goi-rong:focus-visible{outline:2px solid currentColor;outline-offset:2px}.finger{display:none}@media(hover:none){.finger{display:inline}.mouse{display:none}}
+.hint{font-size:15px;font-weight:500}.nogl #moon .hint,.dung #moon .hint{display:none}main>section>*{transition:opacity 1.3s}.xe main>section>*{opacity:0;transition-duration:.16s}.ve,.ve *{user-select:none;-webkit-user-select:none}#ban-phao,#goi-rong,.hint .tha-den{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}#ban-phao:focus-visible,.hint .tha-den:focus-visible,#goi-rong:focus-visible{outline:2px solid currentColor;outline-offset:2px}.finger{display:none}@media(hover:none){.finger{display:inline}.mouse{display:none}}
 @media(max-width:820px){#ao{align-content:end}#ao .txt{max-width:none;gap:16px}section{min-height:150vh;align-content:start;padding-top:24vh}}
 </style>
 <main>
@@ -165,7 +165,7 @@ figcaption span{display:block;padding-left:1em;text-indent:-1em}figcaption cite{
 footer{color:var(--ink);padding:0 max(6vw,20px) 84px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-size:15px}
 footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:5px}footer span{margin-right:auto}
 .nogl footer,.nogl #lien-he{background:#b9b8b4}
-#ngam{position:fixed;z-index:9;right:20px;bottom:20px;display:flex;gap:10px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity 1.2s}#ngam button{background:var(--moon);color:var(--ink)}body:not(.ngam) #tieng{display:none}
+#ngam{position:fixed;z-index:9;right:20px;bottom:20px;display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 40px);gap:10px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity 1.2s}#ngam button{white-space:nowrap;background:var(--moon);color:var(--ink)}body:not(.ngam) #tieng{display:none}
 #swimming{position:fixed;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
 .seal{display:grid;place-items:center;width:46px;height:46px;margin-top:4px;border-radius:7px 9px 6px 10px;background:#c0301c;color:#f7f3ea;font:700 17px/.95 Charm,cursive;text-align:center;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px #c0301c,inset 0 0 0 3.5px rgba(247,243,234,.85)}
 .zen #ngam{opacity:1;pointer-events:auto;visibility:visible}.ngam,.ngam *{touch-action:none}.ngam.lang{cursor:none}.ngam.lang #ngam:not(:has(:focus-visible)){opacity:0;pointer-events:none}.nogl #tieng{display:none}
@@ -175,13 +175,13 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:5
   <h2>Liên hệ</h2>
   <a href="https://github.com/al1103" target="_blank" rel="noopener">github.com/al1103</a>
    <span class="seal" aria-hidden="true">Ao<br>cá</span>
-   <p class="hint">Chạm vào rồng, nó xé tranh ra gầm. <button id="goi-rong" type="button">Gọi rồng</button> <button id="ban-phao" type="button">Bắn pháo hoa</button></p>
+   <p class="hint">Chạm vào rồng, nó xé tranh ra gầm. <button id="goi-rong" type="button">Gọi rồng</button> <button id="ban-phao" type="button">Bắn pháo hoa</button> <button class="tha-den" type="button">Thả hoa đăng</button></p>
  </div>
 </section>
 </main>
 <footer><span>© Zilong</span><a href="#ao">Bơi lại từ đầu</a><a href="#tu-binh">Tứ bình</a><button class="line" data-zen>Chỉ ngắm ao</button><a class="src" href="am-thanh/nguon.txt">Nguồn âm thanh</a></footer>
 <p id="swimming" role="status"></p>
-<div id="ngam"><button id="tieng" type="button">Bật tiếng</button><button id="out" type="button">Quay lại trang</button></div>
+<div id="ngam"><button id="tieng" type="button">Bật tiếng</button><button class="tha-den" type="button">Thả hoa đăng</button><button id="out" type="button">Quay lại trang</button></div>
 
 <style>
 #tune-open,#tune{position:fixed;left:20px;z-index:6;font:500 14px/1.3 "Be Vietnam Pro",sans-serif}
@@ -205,18 +205,21 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:5
 #loa{position:fixed;left:20px;bottom:20px;z-index:6;width:44px;min-height:44px;padding:0;border:0;border-radius:99px;background:var(--moon);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .7s}#loa .ko,#loa.off .co{display:none}#loa.off .ko{display:inline}#loa.off{color:#6b6a66}
 .mute #loa{opacity:.65}.mute #loa:hover,.mute #loa:focus-visible{opacity:1}.zen #loa{opacity:0;visibility:hidden}
 #tune-open{left:74px}#pause{left:182px}#mute{left:236px}.mute #mute{left:74px}@media(max-width:345px){#mute{padding:0 9px}}
+#uoc{position:fixed;z-index:10;left:50%;bottom:84px;transform:translateX(-50%);width:min(360px,calc(100vw - 40px));padding:18px 20px;border-radius:22px;background:var(--moon);color:var(--ink);box-shadow:0 12px 40px rgb(0 0 0/.3);display:grid;gap:10px;font:500 15px/1.4 "Be Vietnam Pro",sans-serif}#uoc[hidden]{display:none}#uoc label{font:700 24px/1.2 Charm,cursive}#uoc input{width:100%;min-height:46px;padding:0 14px;border:1.5px solid #b9b7b0;border-radius:12px;background:#fff;color:#161616;font:500 16px/1.3 "Be Vietnam Pro",sans-serif}#uoc input:focus-visible{outline:none;border-color:#161616;box-shadow:0 0 0 1.5px #161616}#uoc small{font-size:13px;color:#5b5a56}#uoc .row{display:flex;gap:10px;margin:2px 0 0}#uoc button{min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid #161616;background:none;color:#161616;font:600 14px/1.3 "Be Vietnam Pro",sans-serif;cursor:pointer}#uoc button.fill{background:#161616;color:#f2f1ed}
+.dieu-uoc{position:fixed;left:0;top:0;z-index:2;max-width:230px;pointer-events:none;color:var(--c);font:700 21px/1.2 Charm,cursive;text-align:center;opacity:0;transition:opacity 1.6s;text-shadow:0 0 3px var(--h),0 0 9px var(--h),0 0 16px var(--h)}.mute .dieu-uoc,.xe .dieu-uoc{opacity:0!important}
 #chuc{position:fixed;z-index:4;inset:0;display:grid;place-items:center;margin:0;padding:0 6vw;text-align:center;pointer-events:none;color:var(--c);font:700 clamp(2.6rem,8.4vw,7rem)/1.15 Charm,cursive;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 0s 1.4s}#chuc.hien{opacity:1;visibility:visible;transition:opacity .5s}
 .phao main>section>*{opacity:0;transition-duration:.6s}
 #pause i{width:12px;height:14px;border:solid currentColor;border-width:0 4px}#pause.off i{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor;margin-left:3px}
-.nogl :is(#tune-open,#pause,#mute,#loa,#chuc,#ban-phao,#clock,[data-zen],.water){display:none}
+.nogl :is(#tune-open,#pause,#mute,#loa,#chuc,#ban-phao,.tha-den,#clock,[data-zen],.water){display:none}
 @media(max-height:480px){#ao{padding-block:70px 84px}#ao h1{font-size:clamp(2.2rem,11vh,3.4rem)}}
-@media print{#pond,header,.time,#tune-open,#pause,#mute,#loa,#chuc,#ngam,#tune,.row,.hint,.paint,footer button{display:none!important}html,section,footer,#moon{background:#fff!important;color:#161616!important}section{min-height:0!important;padding:14pt 0!important;break-inside:avoid}.soft{opacity:1!important;filter:none!important;transform:none!important}.gl h1,.gl h2{color:#161616!important}*{text-shadow:none!important}.panels{gap:12pt!important}}
+@media print{#pond,header,.time,#tune-open,#pause,#mute,#loa,#chuc,#uoc,.dieu-uoc,#ngam,#tune,.row,.hint,.paint,footer button{display:none!important}html,section,footer,#moon{background:#fff!important;color:#161616!important}section{min-height:0!important;padding:14pt 0!important;break-inside:avoid}.soft{opacity:1!important;filter:none!important;transform:none!important}.gl h1,.gl h2{color:#161616!important}*{text-shadow:none!important}.panels{gap:12pt!important}}
 </style>
 <button id="tune-open" aria-expanded="false" aria-controls="tune">Chỉnh cá</button>
 <button id="pause" type="button" aria-label="Dừng chuyển động"><i></i></button>
 <button id="mute" type="button">Ẩn chữ</button>
 <button id="loa" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><g class="co"><path d="M15.5 9.2c1.4 1.6 1.4 4 0 5.6"/><path d="M18.2 6.8c2.7 2.9 2.7 7.5 0 10.4"/></g><path class="ko" d="M16 9.5l5 5m0-5l-5 5"/></svg></button>
 <p id="chuc" role="status"></p>
+<form id="uoc" class="keep" hidden autocomplete="off"><label for="uoc-chu">Viết điều ước lên đèn</label><input id="uoc-chu" maxlength="40" placeholder="Một điều bạn mong" enterkeyhint="done"><small>Chỉ hiện trên máy bạn, không gửi đi đâu.</small><div class="row"><button class="fill">Thả đèn</button><button id="uoc-dong" type="button">Đóng</button></div></form>
 <div id="tune" hidden>
  <label class="solo"><input type="checkbox" id="tune-solo">Chỉ xem một con cá</label>
  <div id="tune-rows"></div>
@@ -1303,7 +1306,7 @@ function hatch(P,len){                                                          
  f.ch=c;f.life=.25;shoal.push(f);born++;const own=shoal.filter(f=>f.own&&f.bye===undefined),cap=small||lite>1?2:4;if(own.length>cap)own[0].bye=1;for(const k of[0,8,16])ripple(c[k][0],c[k][1],30,.9)}
 let torn=false,night_=0,bolt=0,boltX=0,muteA=0;
 function update(dt){
- T+=dt;stain=[];stir=[];step_=dt;opening(dt);gaze(dt);hum(dt);phao(dt);night_=mood()[5];muteA+=((mute||gala?1:0)-muteA)*Math.min(1,dt*(gala?4:2));zenA+=((zen?1:0)-zenA)*Math.min(1,dt*(gz.on?1.1:2.6));
+ T+=dt;stain=[];stir=[];step_=dt;opening(dt);gaze(dt);hum(dt);phao(dt);float_(dt);night_=mood()[5];muteA+=((mute||gala?1:0)-muteA)*Math.min(1,dt*(gala?4:2));zenA+=((zen?1:0)-zenA)*Math.min(1,dt*(gz.on?1.1:2.6));
  for(const i of inks){const c=i.y+i.hh/2-cam,on=c>-i.hh*.1&&c<H*.93;i.rv+=((on?1:0)-i.rv)*Math.min(1,dt*(on?1.15:2.2));if(calm||gentle)i.rv=1;if(op.on&&op.x<.5)i.rv=0}
  for(const p of places){const c=p.y+p.h/2-cam,on=art[p.n]&&c>-p.h*.4&&c<H+p.h*(p.soak?.12:.4);p.rv=calm?(art[p.n]?1:0):p.rv+((on?1:0)-p.rv)*Math.min(1,dt*(on?p.soak?.75:1.6:1.2));if(op.on&&op.x<.35)p.rv=0}
  climb();const a=secs[5].top+secs[5].h-H,m=cam+H/2,g=mix(turn(),gz.drg,gz.e),was=hero.g;
@@ -1421,7 +1424,7 @@ function draw(){
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  scenery(1);
  if(canFloat&&!calm){u=use(pWisp);gl.bindVertexArray(quad);tex(u.t,0,d0.t);gl.uniform2f(u.sz,cw,ch);gl.uniform1f(u.T,T);gl.uniform1f(u.cam,cam);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
- const mid=A.map((v,i)=>(v+B[i])/2),seen=(solo?[]:[...things,...(gz.e>.3?gz.lamps:[])]).filter(t=>t.y+t.r*1.6>cam&&t.y-t.r*1.6<cam+ch);
+ const mid=A.map((v,i)=>(v+B[i])/2),seen=(solo?[]:[...things,...(gz.e>.3?gz.lamps:[]),...wishes]).filter(t=>t.y+t.r*1.6>cam&&t.y-t.r*1.6<cam+ch);
  const obj=(t,sha,ox,oy)=>{const w=calm?0:1,bx=Math.sin(T*.5+t.s)*3*w+gz.pan[0]*gz.e*.6,by=Math.cos(T*.43+t.s)*3*w+gz.pan[1]*gz.e*.6;gl.uniform2f(u.c,t.x+bx+ox,t.y+by-cam+oy);gl.uniform1f(u.r,t.r);gl.uniform1f(u.ang,t.a+Math.sin(T*.2+t.s)*.08*w);gl.uniform1f(u.kind,t.k);gl.uniform1f(u.sd,t.s);gl.uniform1f(u.sha,sha);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
  const lay0=()=>{u=use(pObj);gl.bindVertexArray(quad);tex(u.e,5,e0.t);gl.uniform2f(u.res,cw,ch);gl.uniform3fv(u.tint,mid);gl.uniform3fv(u.light,li);gl.uniform1f(u.T,T)};lay0();
  seen.forEach(t=>obj(t,mix(.17,.3,night),14*S,24*S));
@@ -1450,8 +1453,9 @@ function draw(){
  if(dots.length){u=use(pDot);gl.bindVertexArray(dvao);gl.bindBuffer(gl.ARRAY_BUFFER,dbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(dots),gl.DYNAMIC_DRAW);gl.uniform2f(u.res,cw,ch);gl.uniform1f(u.cam,cam);gl.uniform1f(u.dpr,dpr);gl.uniform3fv(u.light,li);
   gl.uniform2f(u.off,3,5);gl.uniform1f(u.sha,.16);gl.drawArrays(gl.POINTS,0,dots.length/4);gl.uniform2f(u.off,0,0);gl.uniform1f(u.sha,0);gl.drawArrays(gl.POINTS,0,dots.length/4)}
  gl.bindVertexArray(quad);
- u=use(pGlow);gl.uniform2f(u.res,cw,ch);seen.forEach(t=>{if(t.k===2){const f=.36+.035*Math.sin(T*2.4+t.s)*Math.sin(T*1.1+t.s*2);gl.uniform2f(u.c,t.x+gz.pan[0]*gz.e*.6,t.y-cam+gz.pan[1]*gz.e*.6);gl.uniform1f(u.r,t.r*5.4);gl.uniform3f(u.col,f*.62,f*.62,f*.6);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}});if(gz.boat&&gz.boat.lamp>0&&art.thuyen){const q=gz.boat,f=(.5+.05*Math.sin(T*2.1)*Math.sin(T*1.3))*q.lamp*gz.e;gl.uniform2f(u.c,q.x+q.w*(q.dir>0?.7:.3),q.y+q.w*.19-cam);gl.uniform1f(u.r,q.w*.62);gl.uniform3f(u.col,f*.8,f*.77,f*.69);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ u=use(pGlow);gl.uniform2f(u.res,cw,ch);seen.forEach(t=>{if(t.k===2){const f=(.36+.035*Math.sin(T*2.4+t.s)*Math.sin(T*1.1+t.s*2))*(t.wish?.1+.95*Math.min(1,night_+gz.e*.5):1);gl.uniform2f(u.c,t.x+gz.pan[0]*gz.e*.6,t.y-cam+gz.pan[1]*gz.e*.6);gl.uniform1f(u.r,t.r*5.4);gl.uniform3f(u.col,f*.62,f*(t.wish?.5:.62),f*(t.wish?.3:.6));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}});if(gz.boat&&gz.boat.lamp>0&&art.thuyen){const q=gz.boat,f=(.5+.05*Math.sin(T*2.1)*Math.sin(T*1.3))*q.lamp*gz.e;gl.uniform2f(u.c,q.x+q.w*(q.dir>0?.7:.3),q.y+q.w*.19-cam);gl.uniform1f(u.r,q.w*.62);gl.uniform3f(u.col,f*.8,f*.77,f*.69);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  lay0();seen.forEach(t=>obj(t,0,0,0));
+ if(wishes.length&&!solo){u=use(pGlow);gl.bindVertexArray(quad);gl.uniform2f(u.res,cw,ch);for(const t of wishes)if(t.y>cam-90&&t.y<cam+ch+90){const f=mix(.62,1,Math.min(1,night_*1.4))+.14*Math.sin(T*9+t.s)*Math.sin(T*5.3+t.s*2);gl.uniform2f(u.c,t.x+Math.sin(T*.5+t.s)*3+gz.pan[0]*gz.e*.6,t.y-cam+Math.cos(T*.43+t.s)*3+gz.pan[1]*gz.e*.6);for(const[q,a,b,c]of[[1.25,.42,.2,.05],[.5,.6,.44,.2]]){gl.uniform1f(u.r,t.r*q);gl.uniform3f(u.col,a*f,b*f,c*f);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}}                     // the flame in the paper
  scenery(0);
  if(bits.length&&!solo){u=use(pBit);gl.bindVertexArray(bvao);gl.bindBuffer(gl.ARRAY_BUFFER,bbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(bits.flatMap(b=>[b.x,b.y,b.z,0,b.a,b.f,b.al*(1-zenA*.3*(1-gz.e)),b.k||b.red])),gl.DYNAMIC_DRAW);gl.uniform2f(u.res,cw,ch);gl.uniform1f(u.cam,cam);gl.uniform1f(u.dpr,dpr);gl.uniform3fv(u.light,li);gl.uniform3fv(u.red,RED.map(v=>Math.min(1,v*1.12)));
   gl.uniform2f(u.off,5,9);gl.uniform1f(u.sha,.15);gl.drawArrays(gl.POINTS,0,bits.length);gl.uniform2f(u.off,0,0);gl.uniform1f(u.sha,0);gl.drawArrays(gl.POINTS,0,bits.length)}
@@ -1498,7 +1502,24 @@ addEventListener('pointermove',e=>{if(zen===2&&Math.hypot(e.movementX,e.movement
  const d=Math.hypot(e.clientX-ptr.x,e.clientY-ptr.y);{const h=Math.max(8,e.timeStamp-(ptr.t||0))/1000;if(d<400){ptr.dx=clamp((e.clientX-ptr.x)/h,-600,600);ptr.dy=clamp((e.clientY-ptr.y)/h,-600,600)}ptr.t=e.timeStamp}ptr.x=e.clientX;ptr.y=e.clientY;ptr.m=Math.min(1,ptr.m+d/60);if(d>5&&d<400)ripple(ptr.x,ptr.y+cam,15,Math.min(.42,d*.014))},{passive:true});
 for(const n of['pointerleave','pointercancel'])document.documentElement.addEventListener(n,()=>{ptr.x=-1e4});addEventListener('pointerup',e=>{if(e.pointerType==='touch')ptr.x=-1e4});
 const onWords=e=>{const n=e.target.closest?.('p,figcaption,li');if(!n)return false;const r=document.createRange();r.selectNodeContents(n);return[...r.getClientRects()].some(b=>e.clientX>b.left-4&&e.clientX<b.right+4&&e.clientY>b.top-2&&e.clientY<b.bottom+2)};   // small text can still be selected; the empty rest of its box is water
-let eaten=0;const blank=e=>!calm&&!lost&&!solo&&!op.on&&!e.target.closest?.('a,button,nav,#tune,label,input')&&!onWords(e);
+/* the pond is an instrument: low strings on the left bank, high ones on the right. The nearest fish flick their tails in turn */
+let struck=0,chain=0;
+const pluck=(x,y)=>{const now=performance.now(),n=Math.round(2+clamp(x/W,0,1)*12);chain=now-struck<1100?chain+1:0;struck=now;const pan=x/W*1.4-.7,hit=()=>{if(!heard()||performance.now()-now>3200)return;if(tone===2)return sound.drip(.16,pan);
+  sound.string(n,.66,0,pan);if(chain%4===3)sound.string(Math.min(15,n+3),.34,.16,-pan);gz.song=Math.max(gz.song,5)};                                                        // every fourth note of a run is answered by a higher one
+ if(want===1)setTimeout(()=>sound?.tune().then(hit).catch(()=>{}));else if(want)setTimeout(hit,60);
+ if(calm)return;const near=shoal.filter(f=>f.y>cam-40&&f.y<cam+H+40).map(f=>[Math.hypot(f.x-x,f.y-y),f]).filter(q=>q[0]<Math.max(520,W*.45)).sort((a,b)=>a[0]-b[0]).slice(0,3);
+ near.forEach(([,f],i)=>setTimeout(()=>{f.v=Math.max(f.v,Math.min(330,f.v+170-40*i));ripple(f.x,f.y,15,.5)},90+i*150))};
+/* lanterns with a wish on them. The words stay in this page: nothing is sent or kept */
+const wishes=[],unhang=w=>{if(w?.el)w.el.replaceWith()};
+const release=txt=>{if(wishes.length>=(small?5:8))unhang(wishes.shift());const w={k:2,wish:1,x:W*rnd(.4,.6),y:cam+H*.64,r:.01,z:small?46:62,a:rnd(6),s:Math.random()*60|0,t:0,vx:rnd(5,11)*(Math.random()<.5?-1:1),el:null};
+ if(txt){w.el=document.createElement('span');w.el.className='dieu-uoc';w.el.textContent=txt;document.body.append(w.el)}wishes.push(w);ripple(w.x,w.y,30,.9);if(heard()){sound.plop(.14,0);if(tone===1)for(const[i,n]of[5,8,10,13].entries())sound.string(n,.4-.05*i,.3+i*.26,(i-1.5)*.25)}};
+function float_(dt){for(let i=wishes.length;i--;){const w=wishes[i];w.t+=dt;for(const o of wishes)if(o!==w){const dx=w.x-o.x,dy=w.y-o.y,d=Math.hypot(dx,dy)||1,g=w.z*3-d;if(g>0){w.x+=dx/d*g*dt*.8;w.y+=dy/d*g*dt*.5}}w.r+=(w.z-w.r)*Math.min(1,dt*1.3);w.x+=(w.vx+Math.sin(w.t*.23+w.s)*9)*dt;w.y-=(9*Math.exp(-w.t*.03)+2.5+Math.sin(w.t*.31+w.s)*3)*dt;if((w.rp=(w.rp||2)-dt)<0){w.rp=rnd(2.5,5);ripple(w.x,w.y+w.r*.5,12,.3)}
+  const gone=w.x<-90||w.x>W+90||w.t>240;if(w.el){const on=!gone&&w.t>1.4&&w.y>cam-60&&w.y<cam+H+60;w.el.style.opacity=on?1:0;if(on)w.el.style.transform=`translate(${(w.x+Math.sin(T*.5+w.s)*3+gz.pan[0]*gz.e*.6).toFixed(1)}px,${(w.y-cam+w.r*1.02+Math.cos(T*.43+w.s)*3+gz.pan[1]*gz.e*.6).toFixed(1)}px) translateX(-50%)`}
+  if(gone){unhang(w);wishes.splice(i,1)}}}
+{const f=$('#uoc'),q=$('#uoc input');let by_=null;const close=()=>{if(f.hidden)return;f.hidden=true;by_?.focus({preventScroll:true})};
+ $$('.tha-den').forEach(b=>b.onclick=()=>{by_=b;f.hidden=false;q.value='';q.focus({preventScroll:true})});$('#uoc-dong').onclick=close;
+ f.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close()});f.onsubmit=e=>{e.preventDefault();release(q.value.trim().slice(0,40));close()};addEventListener('ngam',e=>{if(!e.detail)f.hidden=true})}
+let eaten=0;const blank=e=>!calm&&!lost&&!solo&&!op.on&&!e.target.closest?.('a,button,nav,#tune,#uoc,label,input')&&!onWords(e);
 addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary||!blank(e))return;pull_={id:e.pointerId,x:e.clientX,y:e.clientY,t:0,len:0,P:[[e.clientX,e.clientY+scrollY]],free:e.pointerType!=='touch'||document.body.classList.contains('ngam')};document.body.classList.add('ve')});
 addEventListener('pointermove',e=>{const p=pull_;if(!p||e.pointerId!==p.id||p.gone)return;const far=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(call.k>.12){if(far>46)p.gone=true;return}
  if(!p.draw&&far>14){if(p.free)p.draw=true;else p.gone=true}if(p.draw){const l=p.P.at(-1),y=e.clientY+scrollY,d=Math.hypot(e.clientX-l[0],y-l[1]);if(d>6){p.P.push([e.clientX,y]);p.len+=d;if(p.P.length>400)p.P.shift()}}},{passive:true});
@@ -1506,8 +1527,8 @@ const letGo=ok=>{const p=pull_;pull_=null;document.body.classList.remove('ve');i
 addEventListener('pointerup',e=>{if(e.pointerId===pull_?.id)letGo(true)});addEventListener('pointercancel',e=>{if(e.pointerId===pull_?.id)letGo(false)});addEventListener('blur',()=>letGo(false));
 addEventListener('contextmenu',e=>{if(pull_&&call.k>0)e.preventDefault()});
 $('#goi-rong').onclick=()=>{if(!art.gam)gamIn();call.x=W*(small?.6:.62);call.y=H*.52;call.k=.01;call.due=6};
-addEventListener('click',e=>{last=performance.now();if(performance.now()-eaten<60)return;if(zen===2)return setZen(0);if(e.target.closest('a,button,nav,#tune'))return;
- const y=e.clientY+scrollY;if(hero.g>.6&&!calm&&!zen&&hero.P?.some(q=>Math.hypot(q[0]-e.clientX,q[1]-y)<hero.W*1.6+26)){roars(clamp(e.clientX,W*.3,W*.7),clamp(e.clientY,H*.25,H*.75),.62);return}ripple(e.clientX,y,26,.85);for(let i=0;i<5;i++)food.push({x:e.clientX+rnd(-34,34),y:y+rnd(-34,34),t:14});food=food.slice(-40);if(calm)still()});
+addEventListener('click',e=>{last=performance.now();if(performance.now()-eaten<60)return;if(zen===2)return setZen(0);if(e.target.closest('a,button,nav,#tune,#uoc'))return;
+ const y=e.clientY+scrollY;if(hero.g>.6&&!calm&&!zen&&hero.P?.some(q=>Math.hypot(q[0]-e.clientX,q[1]-y)<hero.W*1.6+26)){roars(clamp(e.clientX,W*.3,W*.7),clamp(e.clientY,H*.25,H*.75),.62);return}ripple(e.clientX,y,26,.85);pluck(e.clientX,y);for(let i=0;i<5;i++)food.push({x:e.clientX+rnd(-34,34),y:y+rnd(-34,34),t:14});food=food.slice(-40);if(calm)still()});
 {const F=[['speed','Tốc độ bơi',.4,1.8],['freq','Nhịp quẫy đuôi',.4,2],['bend','Độ uốn thân',.3,2],['wave','Số khúc uốn',2.5,9],['soft','Độ mềm',.5,2.5],['tail','Độ xòe đuôi',.5,1.8],['fin','Cỡ vây',.4,1.8],['clear','Độ rõ',0,1],['rain','Mưa',0,2]],panel=$('#tune'),open=$('#tune-open'),one=$('#tune-solo');
  const save=()=>{try{localStorage.setItem('ao-ca',JSON.stringify(TUNE))}catch{}};
  const show=()=>{for(const[k]of F){const i=$('#t-'+k);i.value=TUNE[k];i.nextElementSibling.textContent=(+TUNE[k]).toFixed(2)}$$('#tune-color button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===TUNE.kind))};
