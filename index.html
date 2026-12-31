@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" id="phong" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Charm:wght@700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Charm:wght@700&display=swap"><style>section{background:#e4e3df}.noon{background:#cfcecb}.dusk{background:#434241}.late{background:#1a1a1a}#lien-he,footer{background:#b9b8b4}#moon{background:#efeeea}#pond,[data-zen],#clock,#tune-open,#pause,#mute,.water{display:none!important}</style></noscript>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Charm:wght@700&display=swap"><style>section{background:#e4e3df}.noon{background:#cfcecb}.dusk{background:#434241}.late{background:#1a1a1a}#lien-he,footer{background:#b9b8b4}#moon{background:#efeeea}#pond,[data-zen],#clock,#tune-open,#pause,#mute,#loa,#chuc,.water{display:none!important}</style></noscript>
 <style>
 /* One fixed palette: the page's own dawn-to-midnight light, the same in both viewer themes. */
 :root{color-scheme:light;--ink:#161616;--foam:#f2f1ed;--moon:#efeeea;--c:var(--ink);--h:#e6e5e1}
@@ -79,7 +79,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-
 #ao{min-height:100svh;padding-block:110px 9vh}
 #ao .txt{max-width:min(720px,58vw)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.hint{font-size:15px;font-weight:500}.nogl #moon .hint,.dung #moon .hint{display:none}main>section>*{transition:opacity 1.3s}.xe main>section>*{opacity:0;transition-duration:.16s}.ve,.ve *{user-select:none;-webkit-user-select:none}#gam-tieng,#goi-rong{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}#gam-tieng:focus-visible,#goi-rong:focus-visible{outline:2px solid currentColor;outline-offset:2px}.finger{display:none}@media(hover:none){.finger{display:inline}.mouse{display:none}}
+.hint{font-size:15px;font-weight:500}.nogl #moon .hint,.dung #moon .hint{display:none}main>section>*{transition:opacity 1.3s}.xe main>section>*{opacity:0;transition-duration:.16s}.ve,.ve *{user-select:none;-webkit-user-select:none}#ban-phao,#goi-rong{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}#ban-phao:focus-visible,#goi-rong:focus-visible{outline:2px solid currentColor;outline-offset:2px}.finger{display:none}@media(hover:none){.finger{display:inline}.mouse{display:none}}
 @media(max-width:820px){#ao{align-content:end}#ao .txt{max-width:none;gap:16px}section{min-height:150vh;align-content:start;padding-top:24vh}}
 </style>
 <main>
@@ -175,7 +175,7 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:5
   <h2>Liên hệ</h2>
   <a href="https://github.com/al1103" target="_blank" rel="noopener">github.com/al1103</a>
    <span class="seal" aria-hidden="true">Ao<br>cá</span>
-   <p class="hint">Chạm vào rồng, nó xé tranh ra gầm. <button id="goi-rong" type="button">Gọi rồng</button> <button id="gam-tieng" type="button">Tắt tiếng gầm</button></p>
+   <p class="hint">Chạm vào rồng, nó xé tranh ra gầm. <button id="goi-rong" type="button">Gọi rồng</button> <button id="ban-phao" type="button">Bắn pháo hoa</button></p>
  </div>
 </section>
 </main>
@@ -202,14 +202,21 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:5
 .mute #mute{left:20px;width:44px;padding:0;justify-content:center;font:700 19px/1 Charm,cursive;opacity:.65;transform:none!important}.mute #mute:hover,.mute #mute:focus-visible{opacity:1}
 @media screen{main>section>*,footer{transition:opacity .9s}.mute :is(header,main>section>*,footer,#clock,#tune,#tune-open,#pause),.boi #tu-binh :is(h2,.txt>p,figcaption){opacity:0!important;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
 .mute.boi #tu-binh>*{opacity:1!important;visibility:visible;transition:none}}   /* swimming by itself: only the words go, the four paintings stay */
+#loa{position:fixed;left:20px;bottom:20px;z-index:6;width:44px;min-height:44px;padding:0;border:0;border-radius:99px;background:var(--moon);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .7s}#loa .ko,#loa.off .co{display:none}#loa.off .ko{display:inline}#loa.off{color:#6b6a66}
+.mute #loa{opacity:.65}.mute #loa:hover,.mute #loa:focus-visible{opacity:1}.zen #loa{opacity:0;visibility:hidden}
+#tune-open{left:74px}#pause{left:182px}#mute{left:236px}.mute #mute{left:74px}@media(max-width:345px){#mute{padding:0 9px}}
+#chuc{position:fixed;z-index:4;inset:0;display:grid;place-items:center;margin:0;padding:0 6vw;text-align:center;pointer-events:none;color:var(--c);font:700 clamp(2.6rem,8.4vw,7rem)/1.15 Charm,cursive;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 0s 1.4s}#chuc.hien{opacity:1;visibility:visible;transition:opacity .5s}
+.phao main>section>*{opacity:0;transition-duration:.6s}
 #pause i{width:12px;height:14px;border:solid currentColor;border-width:0 4px}#pause.off i{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor;margin-left:3px}
-.nogl :is(#tune-open,#pause,#mute,#clock,[data-zen],.water){display:none}
+.nogl :is(#tune-open,#pause,#mute,#loa,#chuc,#ban-phao,#clock,[data-zen],.water){display:none}
 @media(max-height:480px){#ao{padding-block:70px 84px}#ao h1{font-size:clamp(2.2rem,11vh,3.4rem)}}
-@media print{#pond,header,.time,#tune-open,#pause,#mute,#ngam,#tune,.row,.hint,.paint,footer button{display:none!important}html,section,footer,#moon{background:#fff!important;color:#161616!important}section{min-height:0!important;padding:14pt 0!important;break-inside:avoid}.soft{opacity:1!important;filter:none!important;transform:none!important}.gl h1,.gl h2{color:#161616!important}*{text-shadow:none!important}.panels{gap:12pt!important}}
+@media print{#pond,header,.time,#tune-open,#pause,#mute,#loa,#chuc,#ngam,#tune,.row,.hint,.paint,footer button{display:none!important}html,section,footer,#moon{background:#fff!important;color:#161616!important}section{min-height:0!important;padding:14pt 0!important;break-inside:avoid}.soft{opacity:1!important;filter:none!important;transform:none!important}.gl h1,.gl h2{color:#161616!important}*{text-shadow:none!important}.panels{gap:12pt!important}}
 </style>
 <button id="tune-open" aria-expanded="false" aria-controls="tune">Chỉnh cá</button>
 <button id="pause" type="button" aria-label="Dừng chuyển động"><i></i></button>
 <button id="mute" type="button">Ẩn chữ</button>
+<button id="loa" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><g class="co"><path d="M15.5 9.2c1.4 1.6 1.4 4 0 5.6"/><path d="M18.2 6.8c2.7 2.9 2.7 7.5 0 10.4"/></g><path class="ko" d="M16 9.5l5 5m0-5l-5 5"/></svg></button>
+<p id="chuc" role="status"></p>
 <div id="tune" hidden>
  <label class="solo"><input type="checkbox" id="tune-solo">Chỉ xem một con cá</label>
  <div id="tune-rows"></div>
@@ -229,7 +236,7 @@ let mute=false,boi=false,zen=0,last=performance.now();                       // 
 const setZen=z=>{zen=z;document.body.classList.toggle('zen',!!z);if(!z){dispatchEvent(new Event('zenoff'));leave()}last=performance.now()};
 let from=0,door=null,doze=0,awake=null;                    // watching: the page steps aside, the buttons fade once the hand rests
 const hush=e=>{const c=document.body.classList;if(!c.contains('ngam'))return;if(e?.type==='pointerdown'&&c.contains('lang'))shy=performance.now();c.remove('lang');clearTimeout(doze);doze=setTimeout(()=>c.add('lang'),4200)};
-const aside=(on,all=true)=>$$('header,main,footer,#pause,#mute'+(all?',#tune-open,#tune':'')).forEach(e=>e.inert=on);
+const aside=(on,all=true)=>$$('header,main,footer,#pause,#mute'+(all?',#tune-open,#tune,#loa':'')).forEach(e=>e.inert=on);
 let rested=false,shy=0;                                     // the pond was paused before watching; a tap that only wakes the buttons
 const lock=()=>navigator.wakeLock?.request('screen').then(l=>document.body.classList.contains('ngam')?awake=l:l.release()).catch(()=>{});
 const enter=b=>{door=b;from=scrollY;halt();{rested=calm;if(calm)setCalm(false,false);goalY=null;if(from>4){scrollTo({top:0,behavior:'instant'});$('#pond').animate?.([{opacity:0},{opacity:1}],1800)}}
@@ -686,7 +693,7 @@ const pRoar=prog(`#version 300 es
 in vec2 p;uniform vec2 res,c;uniform float z,tilt,fx;out vec2 q,uv;void main(){vec2 k=p*vec2(961.,695.)*z;q=(p*1.2)*.5+.5;q.y=1.-q.y;vec2 v=vec2(k.x*cos(tilt)-k.y*sin(tilt),k.x*sin(tilt)+k.y*cos(tilt));v=vec2(c.x+v.x*fx,c.y-v.y);uv=vec2(v.x/res.x,1.-v.y/res.y);gl_Position=vec4(uv*2.-1.,0,1);}`,
 N+HOLE+`uniform sampler2D t,e;uniform vec2 res;uniform float T,vis,force,night,bolt;uniform vec4 rk;uniform vec2 lunge;uniform vec4 jt,cl,wv,br;uniform vec3 red;in vec2 q,uv;out vec4 o;
 vec2 rot(vec2 v,float a){float s=sin(a),c=cos(a);return vec2(v.x*c-v.y*s,v.x*s+v.y*c);}
-vec4 part(vec2 p,vec4 b,vec2 at,float lod){vec2 m2=min(p-b.xy,b.zw-p);float m=smoothstep(0.,7.,min(m2.x,m2.y));if(m<=0.)return vec4(0);vec4 h=textureLod(t,(at+p-b.xy)/vec2(1602.,2048.),lod);h.rgb=mix(h.rgb,red,clamp((h.r-h.g)*1.5,0.,1.)*.8);h.a*=m;return vec4(h.rgb*h.a,h.a);}
+vec4 part(vec2 p,vec4 b,vec2 at,float lod){vec2 m2=min(p-b.xy,b.zw-p);float m=smoothstep(0.,7.,min(m2.x,m2.y));if(m<=0.)return vec4(0);vec4 h=textureLod(t,(at+p-b.xy)/vec2(1602.,2048.),lod);h.a*=m;return vec4(h.rgb*h.a,h.a);}
 vec4 over(vec4 a,vec4 b){return a+b*(1.-a.a);}
 void main(){vec2 w=q*vec2(1602.,1158.),e0=(q-vec2(.49,.58))*vec2(1.,.78);float d=length(e0),n1=fb(w/150.+T*.1);
 float H=hole(hv(vec2(uv.x,1.-uv.y)*res)),hm=smoothstep(0.,.03,H),fr=mix(hm,1.,rk.z),fc=mix(hm,1.,rk.w);vec2 e1=smoothstep(vec2(-.1),vec2(.08),q)*smoothstep(vec2(1.1),vec2(.92),q);
@@ -708,7 +715,7 @@ float hl=min(3.,lo+wet*.5);
 {vec2 a=p-vec2(1290.,806.)-cl.zw*.3;float r=length(a);a=rot(a,-(cl.y+.1*cl.w/40.*smoothstep(60.,330.,r)));a/=1.+.12*cl.w/40.;F=over(fr*part(a+vec2(1290.,806.),vec4(916,740,1352,1096),vec2(432,1174),hl),F);}
 F=over(fr*part(j,vec4(612,520,1068,960),vec2(884,1174),hl),F);
 F=over(fr*part(l,vec4(650,660,960,800),vec2(800,1640),hl),F);
-{vec4 hd=part(h,vec4(590,300,1370,818),vec2(0,1530),hl);vec2 ey=(h-vec2(921.,571.))/vec2(34.,26.);hd.rgb+=red*exp(-dot(ey,ey))*jt.w*hd.a*.9;F=over(hd*fr,F);}
+{vec4 hd=part(h,vec4(590,300,1370,818),vec2(0,1530),hl);vec2 ey=(h-vec2(921.,571.))/vec2(34.,26.);hd.rgb+=red*exp(-dot(ey,ey)*1.6)*jt.w*hd.a*.3;F=over(hd*fr,F);}
 float sh=0.;{vec2 P1=vec2(655.,535.),a=p-P1-vec2(cl.z*1.7,cl.z*.7)-rk.xy;float r=length(a);a=rot(a,-(cl.x-.3*cl.w/40.*smoothstep(70.,370.,r)));a.y/=1.+.32*cl.w/40.;F=over(fc*part(a+P1,vec4(296,376,712,716),vec2(0,1174),hl),F);sh=part(a+P1-vec2(16.,34.),vec4(296,376,712,716),vec2(0,1174),4.).a*fc;}
 {vec2 g=h-vec2(18.,40.),y=j-vec2(18.,40.);sh=max(sh,fr*max(part(g,vec4(590,300,1370,818),vec2(0,1530),4.5).a,part(y,vec4(612,520,1068,960),vec2(884,1174),4.5).a));}
 F.rgb+=F.a*bolt*.16;k.rgb+=k.a*bolt*.2;
@@ -868,6 +875,24 @@ if(x>0.)for(int i=0;i<3;i++){float q=d-(x*230.-float(i)*46.),f=exp(-q*q/90.)*exp
 float life=1.-smoothstep(.1,.9,R/far),blot=(1.-smoothstep(R*.4,R,rr))*exp(-max(0.,R-70.)/150.),rim=exp(-pow((rr-R+34.*g)/(16.+R*.13),2.))*life*(.35+.9*fb(s/38.+T*.08)),ink=clamp(blot+rim*smoothstep(4.,60.,R),0.,.97)*step(.5,R);
 vec2 q=(s-dp.xy)*vec2(1.,1./dp.w);float drop=dp.z>0.?1.-smoothstep(dp.z-1.2,dp.z+.8,length(q)):0.,hi=dp.z>0.?1.-smoothstep(0.,dp.z*.3,length(q+dp.z*vec2(.35,.4))):0.;
 float a=max(hide,0.);vec4 k=vec4(p*a,a);k=mix(k,vec4(vec3(.045),1.),ink);k=mix(k,vec4(vec3(.04)+hi*.5,1.),drop);o=k;}`);
+// a firework as a brush would leave it: loaded strokes flung from one point, heads that bleed, a wash that drifts off
+const pHoa=prog(`#version 300 es
+in vec2 p;uniform vec2 res,c,sz;uniform float mir;out vec2 q;void main(){q=p;vec2 k=c+p*sz*vec2(1.,mir>.5?1.:-1.);gl_Position=vec4(k.x/res.x*2.-1.,1.-k.y/res.y*2.,0,1);}`,N+`uniform float a,sd,kd,op,T,mir;uniform vec3 c1,c2;in vec2 q;out vec4 o;
+void main(){vec2 p=q;if(mir>.5)p.x+=(sin(p.y*19.+T*2.7)*.6+ns(vec2(p.y*31.,T*1.7))-.5)*.05;
+if(kd>8.5){float v=q.y*.5+.5,w=.1+.3*v*v,x=p.x+(ns(vec2(v*7.+sd,T*2.))-.5)*1.1*(1.-v);float b=smoothstep(w,w*.35,abs(x)+(ns(vec2(q.x*9.+sd,v*70.))-.5)*.34)*smoothstep(0.,.8,v)*smoothstep(1.,.985,v)*smoothstep(.9,.45,ns(vec2(v*46.,q.x*7.+sd))*(1.25-v));o=vec4(c1*b,b)*op;return;}
+p*=1.62;float eg=smoothstep(1.,.86,max(abs(q.x),abs(q.y)));float wl=step(.5,kd)*step(kd,1.5),rg=step(1.5,kd)*step(kd,2.5),sp=step(2.5,kd);
+p+=(vec2(fb(p*2.3+sd),fb(p*2.3+sd+9.))-.5)*.16*smoothstep(.4,3.,a);p.y+=min(.42,(.035+.07*wl)*a*a)*dot(p,p);
+float r=length(p),R=1.-exp(-a*2.8),A=atan(p.y,p.x)/6.2831853+.5+sd*.137,ink=0.,hot=0.;
+for(int j=0;j<2;j++){float J=float(j),n=floor((mix(mix(mix(27.,19.,wl),30.,rg),13.,sp))*(1.-.4*J)),rr=mix(1.,mix(.6,.55,rg),J),f=(A+J*.37)*n,i0=floor(f);
+for(int k=-1;k<2;k++){float id=mod(i0+float(k),n);vec2 h=h2(vec2(id+3.7+sd*17.,J*31.+sd*5.));float da=(f-(i0+float(k)+.5+(h.x-.5)*1.15))/n*6.2831853+(h.y-.5)*.3*r*r,l=rr*mix(mix(.5,.88,rg),1.05,sqrt(h.y)),hd=l*R,tl=hd*max(rg*.74,smoothstep(.3,2.5,a+h.x*.6)*.93),s=(r-tl)/(hd-tl+.001),d=abs(da)*r;
+float w=mix(.0035,mix(.02,.034,sp),s*s)*(.45+1.1*ns(vec2(r*11.+h.x*50.,id+J*9.)))*(1.+.8*mir);
+float dry=smoothstep(.72,.42,ns(vec2(r*15.+h.y*40.,da*r*230.))*(.45+.85*(1.-s)));
+float st=smoothstep(w+.005,w*.4,d+(ns(p*70.)-.5)*.006)*step(0.,s)*step(s,1.)*mix(dry,1.,s*s)*step(0.,cos(da));
+float bw=(.012+.02*h.y*h.y)*(1.+1.1*sp)+.03*smoothstep(.8,3.4,a),bl=smoothstep(bw,bw*.5,length(vec2(r-hd,d))+(fb(p*26.+id)-.5)*bw*1.3)*step(0.,cos(da));
+float v=max(st,bl*(1.-.45*smoothstep(1.,3.,a)))*mix(.5,1.,fract(h.x*13.7+h.y*5.));if(v>ink){ink=v;hot=step(.62,fract(h.x*7.3+sd));}}}
+{float bc=(.1+.17*sp)+.12*R,cb=smoothstep(bc,bc*.45,r+(fb(p*7.+sd)-.5)*.24)*exp(-a*1.9);if(cb*.92>ink){ink=cb*.92;hot=1.-sp;}}
+float cl=smoothstep(.42,.72,fb(p*2.7+sd+vec2(a*.04,-a*.03))+.34-r*.62)*smoothstep(0.,.6,a)*mix(.26,.11,step(.5,c1.x)),fd=1.-smoothstep(1.9,3.9,a+(fb(p*4.+sd*3.)-.5)*1.7);
+float al=max(ink*.96*(.74+.4*ns(p*44.)),cl)*fd*op*eg;vec3 col=mix(c1,c2,ink>cl?hot:.25);o=vec4(col*al,al);}`);
 const pRain=prog(`#version 300 es
 in vec2 p;uniform vec2 res;void main(){gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,0,1);}`,`#version 300 es
 precision highp float;uniform vec4 col;out vec4 o;void main(){o=vec4(col.rgb*col.a,col.a);}`);
@@ -1099,23 +1124,34 @@ const makeSound=(ac,out,get)=>{
  let dan=null,asked=null;bed('suoi');const tune=()=>asked||=get('dan-tranh').then(b=>dan=b).catch(e=>{asked=null;throw e}),zither=v=>bridge.gain.setTargetAtTime(v?1:0,ac.currentTime,.5);
  const string=(i,v,w=0,x=0,rate=.84)=>{if(!dan)return;const[a,l]=DAN[i],t=ac.currentTime+.03+w,g=node('Gain',{gain:v}),p=ac.createStereoPanner?node('StereoPanner',{pan:x},g):g,s=node('BufferSource',{buffer:dan},p);s.playbackRate.value=rate;g.connect(harp);s.start(t,a,l);s.onended=()=>{s.disconnect();p.disconnect();g.disconnect()}};
  const bell=(f0,f1,s,v,x)=>{const t=ac.currentTime,g=ac.createGain(),o=node('Oscillator',{},g);g.connect(room);const d=node('Gain',{gain:.6},end);g.connect(d);o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+s*.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(1e-4,t+s);o.start(t);o.stop(t+s+.02);o.onended=()=>{o.disconnect();g.disconnect();d.disconnect()}};
+ let noise=null;const hiss=()=>{if(noise)return noise;const n=sr*2|0;noise=ac.createBuffer(1,n,sr);const d=noise.getChannelData(0);for(let i=0;i<n;i++)d[i]=R()*2-1;return noise};
  let lastP=-1;const level=(k,v,s=2)=>{if(v>.004)bed(k);if(Math.abs(v-want[k])<.004)return;want[k]=v;beds[k]?.g.setTargetAtTime(v,ac.currentTime,s)};
  return{tune,zither,string,drip:(v,x)=>{const f=620+R()*600;bell(f,f*1.6,.2,v*.7,x)},plop:(v,x)=>{bell(210,520,.3,v*.8,x);bell(420,860,.2,v*.3,x)},
-  air(rain,gust,night,day,boat,x){level('mua',rain*.42);level('gio',.05+gust*.5,1.2);level('de',night*(1-rain)*.2,4);level('chim',day*.3,4);level('mai-cheo',boat?.34:0,3);level('suoi',.36-.16*rain,3);beds['mai-cheo']?.p?.setTargetAtTime(clamp(x*2-1,-1,1)*.7,ac.currentTime,.5)},
+  air(rain,gust,night,day,boat,x,fall=0){level('mua',rain*.42);level('gio',.05+gust*.5,1.2);level('de',night*(1-rain)*.2,4);level('chim',day*.3,4);level('mai-cheo',boat?.34:0,3);level('suoi',.36-.16*rain+.5*fall,3);beds['mai-cheo']?.p?.setTargetAtTime(clamp(x*2-1,-1,1)*.7,ac.currentTime,.5)},
+  fizz(x){const t=ac.currentTime,g=node('Gain',{gain:0}),p=ac.createStereoPanner?node('StereoPanner',{pan:x},g):g,f=node('BiquadFilter',{type:'bandpass',frequency:700,Q:2.2},p),s=node('BufferSource',{buffer:hiss()},f);g.connect(end);f.frequency.exponentialRampToValueAtTime(2600,t+.85);g.gain.linearRampToValueAtTime(.035,t+.3);g.gain.linearRampToValueAtTime(0,t+.9);s.start(t,R()*.5,1);s.onended=()=>g.disconnect()},
+  boom(v,x){const t=ac.currentTime,p=ac.createStereoPanner?node('StereoPanner',{pan:x}):node('Gain');p.connect(end);p.connect(room);                             // a drum skin far off, then paper crackling
+   {const g=node('Gain',{gain:0},p),f=node('BiquadFilter',{type:'lowpass',frequency:900},g),s=node('BufferSource',{buffer:hiss()},f);f.frequency.exponentialRampToValueAtTime(90,t+.5);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(1e-4,t+1.1);s.start(t,R()*.4,1.2);
+    const o=node('Oscillator',{frequency:92}),k=node('Gain',{gain:v*.8},p);o.connect(k);o.frequency.exponentialRampToValueAtTime(38,t+.3);k.gain.exponentialRampToValueAtTime(1e-4,t+.55);o.start(t);o.stop(t+.6)}
+   for(let i=0;i<13;i++){const w=t+.28+R()*1.1,g=node('Gain',{gain:0},p),f=node('BiquadFilter',{type:'highpass',frequency:2400+R()*2400},g),s=node('BufferSource',{buffer:hiss()},f);g.gain.setValueAtTime(v*.16*R(),w);g.gain.exponentialRampToValueAtTime(1e-4,w+.03+R()*.03);s.start(w,R(),.07)}setTimeout(()=>p.disconnect(),6000)},
   mark(k){if(k==='rong'){string(34,.5,0,0,.8);string(32,.32,1.6,.2)}if(k==='sang')string(33,.34,0,-.2);if(k==='trang')string(34,.32,0,0,1)},                       // gong for the moon and the dragon, a slow slide for the dawn
   phrase(h){const L=WHEN[h];let i;do i=L[R()*L.length|0];while(i===lastP&&L.length>1);lastP=i;const beat=.92+R()*.3;let e=0;for(const[n,b,v,s]of PHRASES[i]){const w=b*beat+(R()-.5)*.05;string(s?n+16:n,v*(.8+R()*.3)*.85,Math.max(0,w),(n/15-.5)*.7);e=Math.max(e,w)}return e+(R()<.25?13:5)+R()*7}}};
+let want=navigator.connection?.saveData?0:1;try{const v=localStorage.getItem('ao-tieng');if(v!==null)want=+v%3||0}catch{}        // on from the start; a visitor who turned it off is remembered
 let sound=null,ac=null,vol=null,tone=0;                                              // 0 silent, 1 zither and water, 2 water alone
 const heard=()=>sound&&tone&&ac.state==='running'&&!document.hidden;
 const getSound=k=>fetch(`am-thanh/${k}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n)));
 const label=()=>$('#tieng').textContent=['Bật tiếng','Chỉ nghe nước','Tắt tiếng'][tone];
 const setSound=m=>{tone=m;label();
  if(m&&!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A){tone=0;$('#tieng').hidden=true;return}ac=new A();vol=ac.createGain();vol.gain.value=0;vol.connect(ac.destination);sound=makeSound(ac,vol,getSound)}
- if(!ac)return;if(m)sound.zither(m===1);if(m===1)sound.tune().then(()=>gz.song=Math.min(gz.song,1.5)).catch(()=>{if(tone===1){$('#tieng').textContent='Chưa tải được tiếng đàn';setTimeout(()=>tone===1&&label(),4000)}});const t=ac.currentTime;vol.gain.cancelScheduledValues(t);vol.gain.setTargetAtTime(m?.95:0,t,m?1.2:.3);if(m){if(!document.hidden)ac.resume()}else setTimeout(()=>{if(!tone)ac.suspend()},2200)};
-$('#tieng').onclick=()=>{if(performance.now()-shy<700)return;const m=(tone+1)%3;try{localStorage.setItem('ao-tieng',m)}catch{}setSound(m)};
-addEventListener('ngam',e=>{let m=0;try{m=+localStorage.getItem('ao-tieng')||0}catch{}if(e.detail){if(m)setSound(m%3)}else if(ac)setSound(0)});
+ if(!ac)return;if(m)sound.zither(m===1);if(m===1)sound.tune().then(()=>gz.song=Math.min(gz.song,1.5)).catch(()=>{if(tone===1){$('#tieng').textContent='Chưa tải được tiếng đàn';setTimeout(()=>tone===1&&label(),4000)}});const t=ac.currentTime;vol.gain.cancelScheduledValues(t);vol.gain.setTargetAtTime(m?document.body.classList.contains('ngam')?.95:.55:0,t,m?1.2:.3);if(m){if(!document.hidden)ac.resume()}else setTimeout(()=>{if(!tone)ac.suspend()},2200)};
+const loa=()=>{const b=$('#loa');b.classList.toggle('off',!want);b.title=want?'Tắt tiếng':'Bật tiếng';b.setAttribute('aria-label',b.title)};loa();
+const choose=m=>{want=m;try{localStorage.setItem('ao-tieng',m)}catch{}loa();bellow.set(m>0);setSound(m)};
+$('#tieng').onclick=()=>{if(performance.now()-shy<700)return;choose((tone+1)%3)};$('#loa').onclick=()=>choose(want?0:1);
+for(const n of['pointerup','touchend','keydown'])addEventListener(n,e=>{if(want&&(!ac||!tone||ac.state==='suspended')&&!e.target.closest?.('#loa,#tieng'))setSound(want)},{passive:true});       // a browser stays silent until the first touch, click or key
+addEventListener('ngam',()=>{if(ac||want)setSound(want)});
+const hum=dt=>{if(gz.on||!heard())return;const i=cur(),rain=Math.min(1,wet_),night=i===4||i===6?1:0;sound.air(rain,i===5?.3:0,night,i<3?.7:0,false,.5,i===5?1:0);if(tone===1&&(gz.song-=dt)<0)gz.song=sound.phrase(rain>.3?'mua':night?'dem':'sang')+3};   // the page's own weather, heard softly while reading
 document.addEventListener('visibilitychange',()=>{if(ac&&tone)document.hidden?ac.suspend():ac.resume()});
 /* the dragon's own voice (am-thanh/rong-gam.mp3). A browser lets a page speak only after the visitor has clicked or typed, so until then it roars in silence */
-const bellow=(()=>{let ctx=null,buf=null,ask=null,src=null,vol=null,off=false;try{off=localStorage.getItem('ao-gam')==='0'}catch{}
+const bellow=(()=>{let ctx=null,buf=null,ask=null,src=null,vol=null,off=false;off=!want;try{off||=localStorage.getItem('ao-gam')==='0'}catch{}
  const wake=()=>{const A=window.AudioContext||window.webkitAudioContext;if(off||!A)return;ctx||=new A();if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx},load=()=>ask||=fetch('am-thanh/rong-gam.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ctx.decodeAudioData(b,y,n))).then(b=>buf=b).catch(()=>{ask=null});
  for(const n of['pointerup','keydown'])addEventListener(n,()=>{if(!ctx||ctx.state==='suspended')wake()},{passive:true});
  const hush=(s=.25)=>{if(!src)return;const a=src;src=null;vol.gain.setTargetAtTime(0,ctx.currentTime,s);setTimeout(()=>{try{a.stop()}catch{}},s*5e3)};
@@ -1123,8 +1159,8 @@ const bellow=(()=>{let ctx=null,buf=null,ask=null,src=null,vol=null,off=false;tr
   if(!rag){const n=ctx.sampleRate*1.2|0;rag=ctx.createBuffer(1,n,ctx.sampleRate);const d=rag.getChannelData(0);let g=0;for(let i=0;i<n;i++){if(Math.random()<.0035)g=.35+Math.random()*.65;g*=.9988;d[i]=(Math.random()*2-1)*(g*.85+.08)}}
   for(const[at,len,v,f,to]of[[.2,.52,.34,1900,3600],[1,.62,.62,2600,1100],[6.05,.7,.1,1500,2600]]){const w=at-t0;if(w<0)continue;const a=ctx.createBufferSource(),b=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime+w;a.buffer=rag;b.type='bandpass';b.Q.value=.55;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setTargetAtTime(0,t+len*.6,len*.18);a.connect(b).connect(g).connect(vol);a.start(t,Math.random()*.3,len+.25)}};
  const play=()=>{if(off||!ctx||document.hidden)return;const mine=roar;load().then(()=>{if(!buf||roar!==mine||off||ctx.state!=='running'||roar.t>ROAR-1||document.hidden)return;hush(.05);vol=ctx.createGain();vol.gain.value=.8*mix(.75,1,roar.s);vol.connect(ctx.destination);src=ctx.createBufferSource();src.buffer=buf;src.connect(vol);src.start(0,Math.min(roar.t,buf.duration));tear(roar.t)})};
- const b=$('#gam-tieng'),show=()=>b.textContent=off?'Bật tiếng gầm':'Tắt tiếng gầm';show();b.onclick=()=>{off=!off;try{localStorage.setItem('ao-gam',off?'0':'1')}catch{}if(off)hush(.1);else wake();show()};
- document.addEventListener('visibilitychange',()=>{if(document.hidden)hush(.05)});return{play,hush,near:()=>{if(ctx&&!off)load()}}})();
+ const set=v=>{off=!v;try{localStorage.setItem('ao-gam',v?'1':'0')}catch{}if(off)hush(.1);else wake()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)hush(.05)});return{play,hush,set,near:()=>{if(ctx&&!off)load()}}})();
 const skin=koiSkin();
 const INKY={hills:1,rocks:.75,bamboo:.5,lotus:.55,may:.7,thuyen:.35,nhan:.3,co:.3},art={falls:1},SIZE={rocks:[760,560],bamboo:[560,900],lotus:[700,620],hills:[1600,560],falls:[760,1980],may:[1000,460],thuyen:[640,240],nhan:[900,380],but:[1000,1100],co:[520,460],xuan:[460,780],ha:[460,780],thu:[460,780],dong:[460,780]};
 let places=[];
@@ -1234,6 +1270,27 @@ function breathe(dt){if(cur()>3||call.k>0)bellow.near();{const b=!calm&&roar.t<R
  if(!gentle&&(on(1.1)||on(4.42))&&cur()===5){bolt=.92;boltX=clamp(roar.x+(roar.x>W/2?-1:1)*W*(t>4?.3:.2),W*.1,W*.9)}
  if(t>1.1&&t<3.5||t>4.4&&t<5.2){for(let i=0;i<6;i++){const b=i*1.047+t*1.7,k=1+.6*Math.sin(t*9+i);stir.unshift([roar.x+Math.cos(b)*R*k,y+R*.3+Math.sin(b)*R*k,70*roar.s+20,Math.cos(b)*560,Math.sin(b)*560,.34])}
   for(const x of[1.12,1.55,2,2.5,3.05,4.44,4.85])if(on(x))for(const q of[.9,1.7])ripple(roar.x-R*.6,y+R*.3,R*q,1)}}
+/* fireworks: a volley over the pond, mirrored in the water. At the turn of the year by itself, any time from the button */
+const hoa=[],volley=[];let hoaN=0,gala=false;
+const word=(t,ms)=>{const c=$('#chuc');clearTimeout(word.t);gala=!!t;if(!t){c.classList.remove('hien');document.body.classList.remove('phao');return}c.textContent=t;c.classList.add('hien');document.body.classList.add('phao');word.t=setTimeout(()=>word(''),ms)};
+const firework=(n=11,gap=.85,wish='')=>{let t=.05,l=.5;volley.length=0;for(let i=0;i<n;i++){let x;do x=rnd(.13,.87);while(Math.abs(x-l)<.2);l=x;const last=i>n-4;volley.push({t,x,y:rnd(.16,small?.4:.44),z:rnd(.75,1.1)*(last?1.15:1),k:i%5===3?1:i%5===1?2:i%7===4?3:0});t+=last?.22:gap*rnd(.6,1.4)}if(wish&&!(mute&&!boi))setTimeout(()=>word(wish,Math.min(14,t+1.6)*1e3),1300)};
+function phao(dt){
+ for(let i=volley.length;i--;){const v=volley[i];if((v.t-=dt)<0){volley.splice(i,1);if(hoa.length<by(8,7,5,3)){const f={x:v.x*W,y:v.y*H,R:clamp(Math.min(W,H*1.1)*.33,150,360)*v.z,k:v.k,s:hoaN++*1.618%9,a:-.95};hoa.push(f);heard()&&sound.fizz(v.x*1.4-.7)}}}
+ for(let i=hoa.length;i--;){const f=hoa[i],was=f.a;f.a+=dt;if(was<0){const k=1-Math.max(0,-f.a)/.95,y=mix(H*1.04,f.y,1-(1-k)**2);f.h=y;if(canFloat&&lite<2)stain.push([f.x+Math.sin(y*.03+f.s)*5,y+cam,9,.16,f.c||[.1,.1,.1]])
+   if(f.a>=0){heard()&&sound.boom(.34*Math.min(1.2,f.R/260),f.x/W*1.4-.7);const m=2*H*.62-f.y;for(const q of[26,14])ripple(f.x,Math.min(H-20,m)+cam,q,.8);if(canFloat)for(let j=0;j<by(6,5,3,0);j++){const a=j*1.047+f.s;stir.push([f.x+Math.cos(a)*f.R*.4,f.y+cam+Math.sin(a)*f.R*.4,f.R*.3,Math.cos(a)*300,Math.sin(a)*300,.3])}}}
+  if(f.a>4.6)hoa.splice(i,1)}}
+function sky(A,B){if(!hoa.length)return;const dark=(A[0]+B[0])/2<.45,c1=dark?[.95,.94,.89]:[.055,.05,.05],reds=dark?[[.86,.27,.17],[.88,.69,.38]]:[[.66,.14,.09],[.66,.14,.09]];
+ if(dark&&!gentle){const u=use(pGlow);gl.bindVertexArray(quad);gl.uniform2f(u.res,cw,ch);for(const f of hoa)if(f.a>0&&f.a<1.6){const g=.34*Math.exp(-f.a*3)+.07*Math.max(0,1-f.a/1.6);gl.uniform2f(u.c,f.x,f.y);gl.uniform1f(u.r,f.R*2.1);gl.uniform3f(u.col,g,g*.93,g*.84);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
+ const u=use(pHoa);gl.bindVertexArray(quad);gl.uniform2f(u.res,cw,ch);gl.uniform1f(u.T,T);gl.uniform3fv(u.c1,c1);
+ for(const f of hoa){f.c=dark?[.8,.8,.77]:[.06,.055,.055];gl.uniform1f(u.sd,f.s);gl.uniform1f(u.a,Math.max(0,f.a));gl.uniform3fv(u.c2,reds[f.s*10&1]);
+  if(f.a<.16){const y=f.h??H,l=Math.min(H*.3,H*1.04-y)+2;gl.uniform1f(u.kd,9);gl.uniform1f(u.mir,0);gl.uniform1f(u.op,.8*(1-ss(0,.16,f.a)));gl.uniform2f(u.c,f.x,y+l/2);gl.uniform2f(u.sz,9,l/2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+  if(f.a>0){gl.uniform1f(u.kd,f.k);if(lite<2){gl.uniform1f(u.mir,1);gl.uniform1f(u.op,.3);gl.uniform2f(u.c,f.x,2*H*.62-f.y);gl.uniform2f(u.sz,f.R*1.62,f.R*1.27);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}gl.uniform1f(u.mir,0);gl.uniform1f(u.op,1);gl.uniform2f(u.c,f.x,f.y);gl.uniform2f(u.sz,f.R*1.62,f.R*1.62);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}}
+const newYear=()=>{const d=new Date,m=d.getMonth(),n=d.getDate();return{eve:m===11&&n===31,day:m===0&&n===1,y:d.getFullYear()+(m===11?1:0),d}},wishFor=()=>{const q=newYear();return q.eve||q.day?`Chúc mừng năm mới ${q.y}`:''};
+let rang=false,greeted=false;setInterval(()=>{if(document.hidden||calm||lost||solo)return;const q=newYear(),h=q.d.getHours(),m=q.d.getMinutes(),c=q.d.getSeconds();
+ if(q.eve&&h===23&&m===59&&c>=50){if(!(mute&&!boi))word(String(60-c),1600)}                                 // the last ten seconds of the year
+ else if(q.day&&!h&&!m&&!rang){rang=greeted=true;word('');firework(44,1.25,wishFor())}
+ else if(!greeted&&!op.on&&T>9&&(q.eve&&h>=18||q.day)){greeted=true;firework(6,.8,q.day?wishFor():'')}},1000);
+$('#ban-phao').onclick=()=>firework(13,.8,wishFor());
 /* press and hold: the water darkens and cracks; let go, and the dragon breaks out right there */
 let born=0;
 function summon(dt){const p=pull_;if(p&&!p.gone){p.t+=dt;if(!p.draw&&p.t>.32&&roar.t>ROAR*.8){if(!call.k){call.x=p.x;call.y=p.y;navigator.vibrate?.(12)}call.k=Math.min(1,call.k+dt/1.05);if(!art.gam)gamIn();const R=60+130*call.k;for(let i=0;i<5;i++){const a=i*1.257+T*2;stir.unshift([call.x+Math.cos(a)*R,call.y+cam+Math.sin(a)*R,46,-Math.sin(a)*420*call.k,Math.cos(a)*420*call.k,.3])}if(Math.random()<dt*9)ripple(call.x,call.y+cam,20+90*call.k,.6)}}
@@ -1246,7 +1303,7 @@ function hatch(P,len){                                                          
  f.ch=c;f.life=.25;shoal.push(f);born++;const own=shoal.filter(f=>f.own&&f.bye===undefined),cap=small||lite>1?2:4;if(own.length>cap)own[0].bye=1;for(const k of[0,8,16])ripple(c[k][0],c[k][1],30,.9)}
 let torn=false,night_=0,bolt=0,boltX=0,muteA=0;
 function update(dt){
- T+=dt;stain=[];stir=[];step_=dt;opening(dt);gaze(dt);night_=mood()[5];muteA+=((mute?1:0)-muteA)*Math.min(1,dt*2);zenA+=((zen?1:0)-zenA)*Math.min(1,dt*(gz.on?1.1:2.6));
+ T+=dt;stain=[];stir=[];step_=dt;opening(dt);gaze(dt);hum(dt);phao(dt);night_=mood()[5];muteA+=((mute||gala?1:0)-muteA)*Math.min(1,dt*(gala?4:2));zenA+=((zen?1:0)-zenA)*Math.min(1,dt*(gz.on?1.1:2.6));
  for(const i of inks){const c=i.y+i.hh/2-cam,on=c>-i.hh*.1&&c<H*.93;i.rv+=((on?1:0)-i.rv)*Math.min(1,dt*(on?1.15:2.2));if(calm||gentle)i.rv=1;if(op.on&&op.x<.5)i.rv=0}
  for(const p of places){const c=p.y+p.h/2-cam,on=art[p.n]&&c>-p.h*.4&&c<H+p.h*(p.soak?.12:.4);p.rv=calm?(art[p.n]?1:0):p.rv+((on?1:0)-p.rv)*Math.min(1,dt*(on?p.soak?.75:1.6:1.2));if(op.on&&op.x<.35)p.rv=0}
  climb();const a=secs[5].top+secs[5].h-H,m=cam+H/2,g=mix(turn(),gz.drg,gz.e),was=hero.g;
@@ -1404,7 +1461,7 @@ function draw(){
   go(boltX,-10,e[0],e[1]-cam,24,3.7,2);u=use(pRain);gl.bindVertexArray(rvao);gl.bindBuffer(gl.ARRAY_BUFFER,rbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.DYNAMIC_DRAW);gl.uniform2f(u.res,cw,ch);const z=ss(0,.35,bolt)*ss(1,.94,bolt)*.95;gl.uniform4f(u.col,.98,.97,.93,z);gl.drawArrays(gl.LINES,0,v.length/2)}
  if(wet_>.02&&!calm){const n=Math.min(150,wet_*130|0),lean=.12+.1*Math.sin(T*.21),far=[],v=[];for(let i=0;i<n;i++){const d=drips[i],q=i%3,x=d.x*(cw+240)-d.y*ch*lean,y=d.y*(ch+120)-60,l=q?7+d.v*9:26+d.v*26*(1+(i%7)*.12);(q?far:v).push(x,y,x-l*lean,y+l)}
   u=use(pRain);gl.bindVertexArray(rvao);gl.bindBuffer(gl.ARRAY_BUFFER,rbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.DYNAMIC_DRAW);gl.uniform2f(u.res,cw,ch);gl.uniform4f(u.col,.9,.9,.88,.36*Math.min(1,wet_));gl.drawArrays(gl.LINES,0,v.length/2);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(far),gl.DYNAMIC_DRAW);gl.uniform4f(u.col,.9,.9,.88,.16*Math.min(1,wet_));gl.drawArrays(gl.LINES,0,far.length/2)}
- if(!solo)face(1-lit,RED);if(op.on)brushDown(A,B);
+ if(!solo)sky(A,B);if(!solo)face(1-lit,RED);if(op.on)brushDown(A,B);
 }
 
 /* ---------- loop ---------- */
