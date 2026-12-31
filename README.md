@@ -19,6 +19,7 @@ Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và b
 - Cánh hoa và tàn lửa: `flurry()`. Gạt bèo: `hand` trong `update()`. Mây: `PAINT.may()`.
 - Nét mực theo chuột: `pen` trong `update()`, tan nhanh hay chậm ở `pDye`. Mực thấm vào cá: `tear` và `run` trong `pKoi`, `pKoiUp`.
 - Đoạn thác kể tích cá chép vượt Vũ Môn: `climb()` đưa cá lên ba bậc theo cuộn trang, `turn()` là lúc hóa rồng.
+- Rồng gầm: `anh/rong-gam.webp` là một tờ gồm các phần rời lấy từ một bức tranh cổ CC0 (thân, bờm, mây, hai vuốt) và đầu tự vẽ kiểu phương Tây (sọ, hàm, lưỡi), nguồn ở `anh/nguon.txt`, chỉ tải khi cuộn gần tới thác. `pose(t)` là nhịp diễn: lùi lại, chồm tới gầm, táp thêm một cú rồi tan; `breathe()` lo sóng, mực dạt và sét; shader `pRoar` xoay từng khớp, uốn thân, thổi bờm, phun hơi. Tiếng ở `am-thanh/rong-gam.mp3`, trình duyệt chỉ cho phát sau khi khách đã bấm vào trang, tắt được ở phần Liên hệ. Gầm một lần lúc hóa rồng và mỗi khi chạm vào rồng. Máy xin giảm chuyển động vẫn thấy rồng gầm nhưng không có sét và không rung màn hình; bấm dừng thì chỉ hiện hình tĩnh.
 - Cá mờ hay rõ: chỉnh `clear` trong `DEF`, hoặc kéo thanh **Độ rõ** ở nút **Chỉnh cá**.
 
 Vercel tự deploy khi `main` thay đổi (`vercel.json`).

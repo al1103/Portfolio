@@ -12,4 +12,8 @@ gio.mp3         Tiếng gió, felix.blume. CC0. https://freesound.org/people/fel
 mai-cheo.mp3    Tiếng thuyền, Falcet. CC0. https://freesound.org/people/Falcet/sounds/439365/
 de.mp3          Tiếng dế đêm, Lisa Redfern. Public Domain. https://soundbible.com/2083-Crickets-Chirping-At-Night.html
 
+rong-gam.mp3    Tiếng rồng gầm, trộn và hạ giọng từ hai bản thu:
+                "CC0 Deep Monster Roar", trazzz123. CC0. https://opengameart.org/content/cc0-deep-monster-roar
+                "Lions screaming during the night", felix.blume. CC0. https://freesound.org/people/felix.blume/sounds/405211/
+
 Bản suối, chim, gió, thuyền, mưa và dế lấy qua ứng dụng Blanket (https://github.com/rafaelmardojai/blanket).
