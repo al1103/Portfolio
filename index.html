@@ -200,7 +200,8 @@ footer a{min-height:44px;display:flex;align-items:center;text-underline-offset:5
 #pause.tuck:not(:focus-visible),#mute.tuck:not(:focus-visible){transform:translateY(80px)}
 #mute{position:fixed;left:182px;bottom:20px;z-index:6;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--moon);color:var(--ink);font:600 14px/1.3 "Be Vietnam Pro",sans-serif;transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .9s}
 .mute #mute{left:20px;width:44px;padding:0;justify-content:center;font:700 19px/1 Charm,cursive;opacity:.65;transform:none!important}.mute #mute:hover,.mute #mute:focus-visible{opacity:1}
-@media screen{.mute :is(header,main>section>*,footer,#clock,#tune,#tune-open,#pause){opacity:0!important;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}}
+@media screen{main>section>*,footer{transition:opacity .9s}.mute :is(header,main>section>*,footer,#clock,#tune,#tune-open,#pause),.boi #tu-binh :is(h2,.txt>p,figcaption){opacity:0!important;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+.mute.boi #tu-binh>*{opacity:1!important;visibility:visible;transition:none}}   /* swimming by itself: only the words go, the four paintings stay */
 #pause i{width:12px;height:14px;border:solid currentColor;border-width:0 4px}#pause.off i{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor;margin-left:3px}
 .nogl :is(#tune-open,#pause,#mute,#clock,[data-zen],.water){display:none}
 @media(max-height:480px){#ao{padding-block:70px 84px}#ao h1{font-size:clamp(2.2rem,11vh,3.4rem)}}
@@ -224,7 +225,7 @@ const nav=$('#nav'),menu=$('#menu');
 const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Đóng':'Menu'};
 menu.onclick=()=>setMenu(!nav.classList.contains('open'));
 nav.onclick=()=>setMenu(false);
-let mute=false,zen=0,last=performance.now();                       // 0 off, 1 asked for, 2 started by idling
+let mute=false,boi=false,zen=0,last=performance.now();                       // 0 off, 1 asked for, 2 started by idling
 const setZen=z=>{zen=z;document.body.classList.toggle('zen',!!z);if(!z){dispatchEvent(new Event('zenoff'));leave()}last=performance.now()};
 let from=0,door=null,doze=0,awake=null;                    // watching: the page steps aside, the buttons fade once the hand rests
 const hush=e=>{const c=document.body.classList;if(!c.contains('ngam'))return;if(e?.type==='pointerdown'&&c.contains('lang'))shy=performance.now();c.remove('lang');clearTimeout(doze);doze=setTimeout(()=>c.add('lang'),4200)};
@@ -250,8 +251,9 @@ let goalY=null,curY=0,velY=0,pull=150;                    // a damped spring car
 const maxY=()=>document.documentElement.scrollHeight-innerHeight;
 const glide=(y,k=150)=>{if(gentle||calm)return scrollTo(0,y);if(goalY===null){curY=scrollY;velY=0}pull=k;goalY=Math.max(0,Math.min(maxY(),y))};
 let auto=0,pace=0;                                          // the page swims by itself, even all the way down
-const halt=e=>{if(!auto||e?.target?.closest?.('#mute'))return;auto=0;goalY=null;document.body.classList.remove('swim');$('#swimming').textContent=''};
-const swim=()=>{if(scrollY>=maxY()-4)scrollTo({top:0,behavior:'instant'});auto=1;pace=0;curY=scrollY;velY=0;document.body.classList.add('swim');$('#swimming').textContent='Trang đang tự cuộn, chạm hoặc cuộn để dừng'};
+const halt=e=>{if(!auto||e?.target?.closest?.('#mute')&&(!e.key||/^(Enter| |Tab|Shift)$/.test(e.key)))return;auto=0;goalY=null;document.body.classList.remove('swim');$('#swimming').textContent='';if(boi)setMute(false)};
+const setMute=(on,tour=false)=>{mute=on;boi=on&&tour;const b=$('#mute');document.body.classList.toggle('mute',on);document.body.classList.toggle('boi',boi);b.textContent=on?'Aa':'Ẩn chữ';b.classList.remove('tuck');if(on){b.setAttribute('aria-label','Hiện chữ');b.title='Hiện chữ'}else{b.removeAttribute('aria-label');b.removeAttribute('title')}if(calm&&!lost)still()};
+const swim=()=>{if(scrollY>=maxY()-4)scrollTo({top:0,behavior:'instant'});auto=1;pace=0;curY=scrollY;velY=0;document.body.classList.add('swim');$('#swimming').textContent='Trang đang tự cuộn và tạm ẩn chữ, chạm hoặc cuộn để dừng';if(!mute)setMute(true,true)};
 const glideStep=dt=>{if(auto){pace+=(innerHeight*.14*Math.min(1,.12+(maxY()-curY)/(innerHeight*.12))-pace)*Math.min(1,dt*1.6);curY=Math.min(maxY(),curY+pace*dt);goalY=curY;velY=0;last=performance.now();scrollTo({top:Math.round(curY*devicePixelRatio)/devicePixelRatio,behavior:'instant'});if(curY>=maxY()-1)halt();return}
  if(goalY===null)return;for(let i=0;i<4;i++){velY+=((goalY-curY)*pull-velY*2*Math.sqrt(pull))*dt/4;curY+=velY*dt/4}
  if(Math.abs(goalY-curY)<.4&&Math.abs(velY)<4){curY=goalY;goalY=null}scrollTo({top:Math.round(curY*devicePixelRatio)/devicePixelRatio,behavior:'instant'})};
@@ -267,8 +269,8 @@ if(!gentle&&!calm)$$('.txt>*:not(h1,h2,.panels),figcaption,#moon>*:not(h2)').for
 $$('a[href^="#"]').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const s=$(a.getAttribute('href')),b=s.querySelector('.txt,#moon').getBoundingClientRect(),h=innerHeight;   // land with the text in view
  e.preventDefault();glide(s.id==='ao'?0:scrollY+(innerWidth>820||s.id==='lien-he'?Math.min(b.top+b.height/2-h/2,b.top-90):b.top-100),7);history.replaceState(null,'',a.getAttribute('href'));s.tabIndex=-1;s.focus({preventScroll:true})});
 
-$('#swim').onclick=e=>{if(document.documentElement.classList.contains('nogl'))return;e.preventDefault();if(calm)setCalm(false,false);swim()};
-$('#mute').onclick=()=>{mute=!mute;const b=$('#mute');document.body.classList.toggle('mute',mute);b.textContent=mute?'Aa':'Ẩn chữ';b.classList.remove('tuck');if(mute){b.setAttribute('aria-label','Hiện chữ');b.title='Hiện chữ'}else{b.removeAttribute('aria-label');b.removeAttribute('title')}if(calm&&!lost)still()};
+$('#swim').onclick=e=>{if(document.documentElement.classList.contains('nogl'))return;e.preventDefault();if(calm)setCalm(false,false);swim();if(!e.detail)$('#mute').focus({preventScroll:true})};
+$('#mute').onclick=()=>setMute(!mute);
 
 /* ---------- layout read from the DOM ---------- */
 const cv=$('#pond'),secs=$$('section');
@@ -1366,7 +1368,7 @@ function draw(){
  const obj=(t,sha,ox,oy)=>{const w=calm?0:1,bx=Math.sin(T*.5+t.s)*3*w+gz.pan[0]*gz.e*.6,by=Math.cos(T*.43+t.s)*3*w+gz.pan[1]*gz.e*.6;gl.uniform2f(u.c,t.x+bx+ox,t.y+by-cam+oy);gl.uniform1f(u.r,t.r);gl.uniform1f(u.ang,t.a+Math.sin(T*.2+t.s)*.08*w);gl.uniform1f(u.kind,t.k);gl.uniform1f(u.sd,t.s);gl.uniform1f(u.sha,sha);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
  const lay0=()=>{u=use(pObj);gl.bindVertexArray(quad);tex(u.e,5,e0.t);gl.uniform2f(u.res,cw,ch);gl.uniform3fv(u.tint,mid);gl.uniform3fv(u.light,li);gl.uniform1f(u.T,T)};lay0();
  seen.forEach(t=>obj(t,mix(.17,.3,night),14*S,24*S));
- const s4=secs[4],hang=mute||zen?0:ss(s4.top-H*.1,s4.top+H*.25,cam+H*.5)*(1-ss(s4.top+s4.h-H*.25,s4.top+s4.h+H*.1,cam+H*.5));       // among the four paintings the fish keep in the background
+ const s4=secs[4],hang=mute&&!boi||zen?0:ss(s4.top-H*.1,s4.top+H*.25,cam+H*.5)*(1-ss(s4.top+s4.h-H*.25,s4.top+s4.h+H*.1,cam+H*.5));       // among the four paintings the fish keep in the background
  const up=ss(.72,.95,hero.g);                                       // the dragon rises out of the water
  const all=(solo?[hero]:[...shoal,hero]).map(f=>[f,f.build()]);
  const lit=ss(.3,.46,(A[0]+B[0])/2),inkC=[0,1,2].map(i=>mix(.88,.035,lit)),bare=mid.map(v=>mix(v*.8,Math.min(1,v*1.06),lit));
@@ -1432,7 +1434,7 @@ if(!calm)raf=requestAnimationFrame(frame);
 {const b=$('#pause'),show=()=>{document.body.classList.toggle('dung',calm);b.classList.toggle('off',calm);b.setAttribute('aria-label',calm?'Cho ao chuyển động':'Dừng chuyển động');b.title=b.getAttribute('aria-label')};show();
  setCalm=(v,save=true)=>{if(lost)return;calm=v;if(v){op.on=false;document.body.classList.remove('mo')}if(save)try{localStorage.setItem('ao-dung',calm?'1':'0')}catch{}show();cancelAnimationFrame(raf);goalY=null;if(!calm){t0=performance.now();cam=prevCam=scrollY;raf=requestAnimationFrame(frame)}};b.onclick=()=>setCalm(!calm)}
 paintNext();
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);if(mute)$('#mute').click();if(zen)setZen(0);flat();document.documentElement.classList.remove('gl')});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);if(mute)setMute(false);if(zen)setZen(0);flat();document.documentElement.classList.remove('gl')});
 cv.addEventListener('webglcontextrestored',()=>location.reload());                              // the browser gave the graphics back: start again, at the same place
 
 addEventListener('pointermove',e=>{if(zen===2&&Math.hypot(e.movementX,e.movementY)>2)setZen(0);last=performance.now();

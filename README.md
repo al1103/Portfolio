@@ -11,7 +11,7 @@ Một trang tĩnh, mở `index.html` là chạy. Nước, cá, núi, thác và b
 - Chữ, tranh, sen nhòe như mực: `pTear` ghi chỗ nào đang bị cuốn, `pInk`, `pArt`, `pObj` kéo và rửa nét theo đó, `pDye` lấy mực vừa rời ra làm khói. Độ loang của từng bức nằm trong `INKY`. Tựa đề luôn giữ hình chữ để đọc được, chỉ mềm viền và nhả khói (`wash`), còn chữ nhỏ là chữ thường, không nhòe.
 - Mở trang bằng bút lông: `opening()` là nhịp thời gian, `pOpen` là tờ giấy trắng và vệt mực, bút vẽ trong `PAINT.but()`. Chỉ chạy khi vào từ đầu trang, chạm hoặc cuộn thì nhanh hơn, không máy nào phải chờ quá 11 giây.
 - Ánh nước: `pool` và `web` trong `pTop`.
-- Bắt đầu bơi: `swim()` cuộn đều tới cuối, `halt()` dừng khi có người chạm.
+- Bắt đầu bơi: `swim()` cuộn đều tới cuối, `halt()` dừng khi có người chạm. Trong lúc bơi chữ tự ẩn (`setMute(true,true)`, lớp `boi`), bốn bức tranh vẫn còn; dừng hoặc tới cuối trang thì chữ hiện lại. Bấm nút Aa thì chữ hiện mà trang vẫn bơi.
 - Chỉ ngắm ao: `gaze()` cho một ngày trôi qua trong 400 giây (`HOURS` là giờ và bảng màu), cứ vài nhịp có một việc nhỏ xảy ra. `gz.plan` xếp lại thuyền, nhạn cho mỗi ngày.
 - Âm thanh: `makeSound()` phát bản thu trong `am-thanh/`, chỉ tải khi người xem bấm **Bật tiếng**. Câu đàn nằm trong `PHRASES`. Nguồn và giấy phép ở `am-thanh/nguon.txt`, đừng xoá vì tiếng mưa bắt buộc ghi công.
 - Ẩn chữ: nút `#mute`, lớp `mute` trên `body`.
